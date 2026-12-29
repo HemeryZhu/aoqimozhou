@@ -1569,7 +1569,7 @@ function renderCabinet() {
       <p class="pc-meta">${esc(metaBits.join(' · '))}</p>
       <div class="pc-actions">
         <button type="button" class="btn btn-primary btn-sm" data-cab-action="open" data-id="${esc(p.id)}">打开笔记</button>
-        ${isPreset ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-cab-action="ask" data-id="${esc(p.id)}">问精灵</button>`}
+        <button type="button" class="btn btn-ghost btn-sm" data-cab-action="ask" data-id="${esc(p.id)}">问精灵</button>
         <button type="button" class="btn btn-ghost btn-sm" data-cab-action="export" data-id="${esc(p.id)}">导出离线 HTML</button>
         <button type="button" class="btn btn-ghost btn-sm pc-del" data-cab-action="delete" data-id="${esc(p.id)}" title="倒掉这瓶药水">删除</button>
       </div>
@@ -1645,7 +1645,8 @@ async function onCabinetClick(e) {
     closeDrawer('cabinetDrawer');
     await openPotion(id);
   } else if (act === 'ask') {
-    if (potion.kind === 'preset') { toast('预设药水是离线笔记，熬出自己的药水后就能问精灵。', 'info'); return; }
+    await ensurePresetChunks(potion);
+    if (!(potion.chunks || []).length) { toast('这瓶药水的知识库没能加载，刷新页面后再试。', 'err'); return; }
     await openAgent(id);
   } else if (act === 'recolor') {
     const nextId = btn.dataset.theme;
@@ -1917,6 +1918,31 @@ function saveAgentChat(potion) {
   putPotion(potion).catch(() => { /* 对话保存失败不阻塞问答 */ });
 }
 
+async function ensurePresetChunks(potion) {
+  if (!potion) return [];
+  if (Array.isArray(potion.chunks) && potion.chunks.length) return potion.chunks;
+  if (!potion.chunksPath) return [];
+  try {
+    const res = await fetch(encodeURI(potion.chunksPath));
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    potion.chunks = Array.isArray(data) ? data : [];
+    const titles = [];
+    for (const c of potion.chunks) {
+      if (c.chapter > 0 && c.chapterTitle && !titles.includes(c.chapterTitle)) titles.push(c.chapterTitle);
+    }
+    if (!potion.note) potion.note = { course: potion.course, subjectType: 'stem', chapters: [] };
+    if (!(potion.note.chapters || []).length) {
+      potion.note.chapters = titles.map((title, i) => ({ title, importance: titles.length - i }));
+    }
+    putPotion(potion).catch(() => { /* 缓存失败不影响本次问答 */ });
+    return potion.chunks;
+  } catch (e) {
+    console.warn('预设知识库加载失败', e);
+    return [];
+  }
+}
+
 async function openAgent(id) {
   let potion = state.potions.find((p) => p.id === id);
   if (!potion) {
@@ -1924,6 +1950,7 @@ async function openAgent(id) {
     if (!potion) { toast('找不到这瓶药水，无法召唤药水精灵。', 'err'); return; }
     state.potions.push(potion);
   }
+  await ensurePresetChunks(potion);
   if (state.agent.potionId !== id) {
     state.agent.potionId = id;
     state.agent.busy = false;
@@ -2021,25 +2048,41 @@ function bindAgent() {
    ============================================================ */
 async function seedPresetPotions() {
   const flagKey = 'aoqimozhou.presets.seeded.v2';
-  try { if (localStorage.getItem(flagKey) === '1') return; } catch { return; }
+  let seeded = false;
+  try { seeded = localStorage.getItem(flagKey) === '1'; } catch { return; }
+  if (!seeded) {
+    try {
+      for (const preset of PRESET_POTIONS) {
+        if (state.potions.some((p) => p.id === preset.id || p.presetKey === preset.presetKey)) continue;
+        const copy = JSON.parse(JSON.stringify(preset));
+        await putPotion(copy);
+        state.potions.push(copy);
+      }
+      state.potions.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      localStorage.setItem(flagKey, '1');
+    } catch (e) {
+      console.warn('预设药水写入失败', e);
+    }
+  }
+  // 老版本写入的预设药水没有知识库路径，补上后才能问精灵
   try {
     for (const preset of PRESET_POTIONS) {
-      if (state.potions.some((p) => p.id === preset.id || p.presetKey === preset.presetKey)) continue;
-      const copy = JSON.parse(JSON.stringify(preset));
-      await putPotion(copy);
-      state.potions.push(copy);
+      const p = state.potions.find((x) => x.id === preset.id || x.presetKey === preset.presetKey);
+      if (!p) continue;
+      let changed = false;
+      if (!p.chunksPath && preset.chunksPath) { p.chunksPath = preset.chunksPath; changed = true; }
+      if (!p.htmlPath && preset.htmlPath) { p.htmlPath = preset.htmlPath; changed = true; }
+      if (changed) await putPotion(p);
     }
-    state.potions.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    localStorage.setItem(flagKey, '1');
   } catch (e) {
-    console.warn('预设药水写入失败', e);
+    console.warn('预设药水知识库迁移失败', e);
   }
 }
 
 function bindPresetReader() {
   const pr = $('#presetReader');
   if (!pr) return;
-  pr.addEventListener('click', (e) => {
+  pr.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-preset-action]');
     if (!btn) return;
     const potion = currentPotion();
@@ -2047,6 +2090,8 @@ function bindPresetReader() {
     if (btn.dataset.presetAction === 'back') {
       closeNotes();
       openDrawer('cabinetDrawer');
+    } else if (btn.dataset.presetAction === 'ask') {
+      await openAgent(potion.id);
     } else if (btn.dataset.presetAction === 'export') {
       exportPotionHTML(potion.id);
     }
