@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#161a17">
+<title>熬期末粥 · 魔法学院期末药水工坊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b211d'/%3E%3Cpath d='M14 28h36c0 13-7 21-18 21S14 41 14 28Z' fill='%23b08442'/%3E%3Cpath d='M20 28c0-5 5-8 12-8s12 3 12 8' fill='%23e8dcc5'/%3E%3Ccircle cx='27' cy='24' r='3' fill='%237a4a52'/%3E%3Ccircle cx='37' cy='21' r='2.5' fill='%232f5068'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/notes.css">
+</head>
+<body>
+<div id="app">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar" id="topbar">
+    <button class="brand" id="brandBtn" aria-label="回到坩埚">
+      <span class="brand-crest" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 4 42 11v13c0 11-8 17-18 20C14 41 6 35 6 24V11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 25h18c0 7-4 11-9 11s-9-4-9-11Z" fill="currentColor" opacity=".9"/><path d="M18 19c2-3 10-3 12 0M21 15h6M24 9v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>熬期末粥</b><small>END-TERM PORRIDGE ACADEMY</small></span>
+    </button>
+    <div class="topbar-mid" id="topbarMid">
+      <span class="term-pill">魔法学院 · 期末炼金系</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="tb-btn" id="apiBtn">
+        <span class="status-dot" id="apiDot"></span><span class="tb-label">魔法源</span><span class="tb-sub" id="apiBtnSub">未接入</span>
+      </button>
+      <button class="tb-btn" id="cabinetBtn">
+        <svg viewBox="0 0 24 24" class="tb-icon" aria-hidden="true"><path d="M9 3h6M10 3v5l-5 8.5A3 3 0 0 0 7.6 21h8.8a3 3 0 0 0 2.6-4.5L14 8V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span class="tb-label">药水柜</span><span class="count-badge" id="cabinetCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ 首页：坩埚 ============ -->
+  <main id="homeView" class="view home-view">
+    <section class="hero-head">
+      <div class="hero-kicker"><span></span>熬 制 一 瓶 期 末 救 命 药 水<span></span></div>
+      <h1 class="hero-title">熬期末粥</h1>
+      <p class="hero-sub">把教材、笔记、课件与考题投进坩埚，剩下的交给火候与魔法。</p>
+    </section>
+
+    <section class="scene" id="scene">
+      <!-- 左侧材料架 -->
+      <aside class="shelf shelf-left" aria-label="四味材料">
+        <div class="shelf-cap"><span>四 味 材 料</span></div>
+        <div class="shelf-items" id="shelfLeft">
+          <div class="ingredient" data-cat="textbook">
+            <div class="ing-glyph">书</div>
+            <div class="ing-meta"><b>教材</b><small>课本 · 讲义</small></div>
+            <div class="ing-seal">未投</div>
+          </div>
+          <div class="ingredient" data-cat="notes">
+            <div class="ing-glyph">笔</div>
+            <div class="ing-meta"><b>笔记</b><small>课堂 · 手写</small></div>
+            <div class="ing-seal">未投</div>
+          </div>
+        </div>
+        <div class="shelf-board"></div>
+      </aside>
+
+      <!-- 坩埚主体 -->
+      <div class="cauldron-col">
+        <div class="course-plaque" id="coursePlaque">
+          <span class="plaque-kicker">今日熬制</span>
+          <b id="plaqueCourse">等待命名……</b>
+        </div>
+        <div class="cauldron-wrap" id="cauldronWrap">
+          <div class="brew-aura" aria-hidden="true"></div>
+          <svg class="cauldron-svg" id="cauldronSvg" viewBox="0 0 620 570" role="img" aria-label="一口正在熬煮的魔法坩埚">
+            <defs>
+              <radialGradient id="cgAura" cx="50%" cy="48%" r="50%">
+                <stop offset="0%" stop-color="var(--brew)" stop-opacity=".28"/>
+                <stop offset="55%" stop-color="var(--brew)" stop-opacity=".08"/>
+                <stop offset="100%" stop-color="var(--brew)" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="cgIron" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4a4f52"/>
+                <stop offset="22%" stop-color="#2a2e31"/>
+                <stop offset="68%" stop-color="#15181a"/>
+                <stop offset="100%" stop-color="#0b0d0f"/>
+              </linearGradient>
+              <linearGradient id="cgIronEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7b8083"/>
+                <stop offset="35%" stop-color="#303538"/>
+                <stop offset="100%" stop-color="#0d0f11"/>
+              </linearGradient>
+              <linearGradient id="cgRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6b7073"/>
+                <stop offset="45%" stop-color="#272b2e"/>
+                <stop offset="100%" stop-color="#3b4043"/>
+              </linearGradient>
+              <radialGradient id="cgLiquid" cx="46%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="var(--brew-light)"/>
+                <stop offset="48%" stop-color="var(--brew)"/>
+                <stop offset="100%" stop-color="var(--brew-dark)"/>
+              </radialGradient>
+              <radialGradient id="cgBubble" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff" stop-opacity=".85"/>
+                <stop offset="45%" stop-color="var(--brew-light)" stop-opacity=".7"/>
+                <stop offset="100%" stop-color="var(--brew-dark)" stop-opacity=".3"/>
+              </radialGradient>
+              <linearGradient id="cgWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6d4a2c"/>
+                <stop offset="100%" stop-color="#2c1c10"/>
+              </linearGradient>
+              <radialGradient id="cgFire" cx="50%" cy="72%" r="60%">
+                <stop offset="0%" stop-color="#fff3bf" stop-opacity=".95"/>
+                <stop offset="35%" stop-color="#ffb347" stop-opacity=".65"/>
+                <stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cgBlur8"><feGaussianBlur stdDeviation="8"/></filter>
+              <filter id="cgBlur3"><feGaussianBlur stdDeviation="3"/></filter>
+              <filter id="cgGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <clipPath id="cgLiquidClip"><ellipse cx="310" cy="277" rx="152" ry="30"/></clipPath>
+            </defs>
+
+            <!-- 光晕 -->
+            <ellipse cx="310" cy="300" rx="290" ry="250" fill="url(#cgAura)"/>
+            <!-- 魔法阵 -->
+            <g class="magic-circle" opacity=".32" stroke="var(--brew-light)" fill="none" stroke-width="1.2">
+              <circle cx="310" cy="318" r="236" stroke-dasharray="3 9"/>
+              <circle cx="310" cy="318" r="212" stroke-dasharray="1 13"/>
+              <circle cx="310" cy="318" r="188" stroke-dasharray="24 10 2 10"/>
+              <g class="circle-spin">
+                <path d="M310 82 330 124 310 118 290 124Z"/><path d="M310 554 330 512 310 518 290 512Z" opacity=".5"/>
+                <circle cx="310" cy="82" r="4"/><circle cx="310" cy="554" r="4"/><circle cx="74" cy="318" r="4"/><circle cx="546" cy="318" r="4"/>
+              </g>
+            </g>
+
+            <!-- 蒸汽 -->
+            <g class="steam" fill="none" stroke-linecap="round" filter="url(#cgBlur3)">
+              <path class="steam s1" d="M250 238c-24-35 18-52-4-92s6-62 22-80" stroke="var(--brew-light)" stroke-width="14" opacity=".26"/>
+              <path class="steam s2" d="M310 230c-28-42 22-58-2-104s10-70 24-92" stroke="var(--brew-light)" stroke-width="17" opacity=".22"/>
+              <path class="steam s3" d="M370 240c-22-34 16-50-6-88s8-58 20-76" stroke="var(--brew-light)" stroke-width="12" opacity=".22"/>
+              <path class="steam s4" d="M204 250c-16-24 10-36-4-64" stroke="var(--brew-light)" stroke-width="9" opacity=".16"/>
+              <path class="steam s5" d="M416 250c14-24-10-36 4-62" stroke="var(--brew-light)" stroke-width="9" opacity=".16"/>
+            </g>
+
+            <!-- 火星 / 光点 -->
+            <g class="sparks" fill="var(--brew-light)">
+              <circle class="sp sp1" cx="232" cy="212" r="2.6"/><circle class="sp sp2" cx="388" cy="188" r="2"/><circle class="sp sp3" cx="302" cy="168" r="2.4"/>
+              <circle class="sp sp4" cx="356" cy="230" r="1.8"/><circle class="sp sp5" cx="270" cy="192" r="1.6"/><circle class="sp sp6" cx="410" cy="238" r="2.2"/>
+            </g>
+
+            <!-- 柴火 -->
+            <g class="fire-group">
+              <ellipse cx="310" cy="516" rx="190" ry="30" fill="url(#cgFire)" filter="url(#cgBlur8)" opacity=".75"/>
+              <g class="flames">
+                <path class="flame f1" d="M238 512c-14-24 10-36 6-58 20 16 28 34 22 58Z" fill="#ff8c2b"/>
+                <path class="flame f2" d="M282 514c-10-18 8-28 4-44 14 12 20 26 16 44Z" fill="#ffc857"/>
+                <path class="flame f3" d="M380 512c-14-24 10-36 6-58 20 16 28 34 22 58Z" fill="#ff8c2b"/>
+                <path class="flame f4" d="M332 514c-10-16 8-26 4-40 14 10 18 24 14 40Z" fill="#ffd978"/>
+                <path class="flame f5" d="M306 514c-12-22 8-34 4-56 18 16 24 34 18 56Z" fill="#ff9e3d"/>
+              </g>
+              <g class="logs" fill="url(#cgWood)" stroke="#1a1009" stroke-width="2">
+                <rect x="188" y="508" width="244" height="22" rx="11" transform="rotate(-7 310 519)"/>
+                <rect x="192" y="510" width="238" height="21" rx="10.5" transform="rotate(8 310 520)"/>
+                <ellipse cx="198" cy="526" rx="10" ry="9" fill="#8a623c"/><ellipse cx="422" cy="523" rx="10" ry="9" fill="#7b5631"/>
+              </g>
+            </g>
+
+            <!-- 三条腿 -->
+            <g fill="url(#cgIronEdge)" stroke="#08090a" stroke-width="2.5">
+              <path d="M208 444c-14 26-26 46-38 62 4 8 18 10 28 5 10-18 22-38 36-56Z"/>
+              <path d="M412 444c14 26 26 46 38 62-4 8-18 10-28 5-10-18-22-38-36-56Z"/>
+              <path d="M288 452c-2 22-3 42-4 60 6 8 46 8 52 0-1-18-2-38-4-60Z"/>
+              <ellipse cx="184" cy="512" rx="22" ry="8"/><ellipse cx="436" cy="512" rx="22" ry="8"/><ellipse cx="310" cy="518" rx="32" ry="10"/>
+            </g>
+
+            <!-- 双耳 -->
+            <g fill="none" stroke="url(#cgIronEdge)" stroke-width="15" stroke-linecap="round">
+              <path d="M142 308c-40 4-46 62-6 78"/>
+              <path d="M478 308c40 4 46 62 6 78"/>
+            </g>
+            <g fill="none" stroke="#7b8083" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+              <path d="M142 305c-37 6-42 58-8 74"/><path d="M478 305c37 6 42 58 8 74"/>
+            </g>
+
+            <!-- 锅身 -->
+            <path d="M128 282c2 104 40 178 182 178s180-74 182-178c-24 22-104 34-182 34s-158-12-182-34Z" fill="url(#cgIron)" stroke="#070809" stroke-width="4"/>
+            <path d="M150 330c14 64 48 106 110 115" fill="none" stroke="#8d9396" stroke-width="5" stroke-linecap="round" opacity=".26"/>
+            <path d="M470 330c-10 46-28 78-58 96" fill="none" stroke="#050607" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+            <g opacity=".55" fill="none" stroke="#a7abad" stroke-width="2">
+              <path d="M196 390c26 40 68 58 114 58s88-18 114-58" stroke-dasharray="4 12"/>
+              <path d="M178 358c30 62 82 90 132 90s102-28 132-90" stroke-dasharray="2 15" opacity=".5"/>
+            </g>
+            <!-- 锅沿 -->
+            <ellipse cx="310" cy="281" rx="190" ry="48" fill="url(#cgRim)" stroke="#070809" stroke-width="4"/>
+            <ellipse cx="310" cy="277" rx="170" ry="39" fill="#0b0d0e" stroke="#4d5356" stroke-width="2"/>
+            <!-- 药汤液面 -->
+            <ellipse id="liquidBase" cx="310" cy="278" rx="153" ry="31" fill="url(#cgLiquid)"/>
+            <g clip-path="url(#cgLiquidClip)">
+              <g class="liquid-swirl">
+                <path d="M160 282c34-18 72-12 104 2s78 16 118-4 64-10 82 2" fill="none" stroke="var(--brew-light)" stroke-width="5" opacity=".42" stroke-linecap="round"/>
+                <path d="M180 296c40-2 68-16 110-4s76 12 130-8" fill="none" stroke="#fff" stroke-width="2.2" opacity=".3" stroke-linecap="round"/>
+                <ellipse cx="252" cy="268" rx="38" ry="7" fill="#fff" opacity=".18"/>
+              </g>
+              <g class="cauldron-bubbles">
+                <circle class="cb cb1" cx="250" cy="286" r="9" fill="url(#cgBubble)"/>
+                <circle class="cb cb2" cx="322" cy="292" r="13" fill="url(#cgBubble)"/>
+                <circle class="cb cb3" cx="382" cy="280" r="8" fill="url(#cgBubble)"/>
+                <circle class="cb cb4" cx="290" cy="272" r="6" fill="url(#cgBubble)"/>
+                <circle class="cb cb5" cx="354" cy="290" r="5" fill="url(#cgBubble)"/>
+              </g>
+            </g>
+            <!-- 飞溅粒子 -->
+            <g id="splashGroup" class="splash-group" fill="var(--brew-light)">
+              <circle cx="278" cy="262" r="4"/><circle cx="308" cy="250" r="5"/><circle cx="344" cy="258" r="3.5"/><circle cx="366" cy="268" r="3"/><circle cx="252" cy="270" r="2.5"/>
+            </g>
+            <!-- 锅口高光 -->
+            <path d="M148 270c34-28 104-40 162-40s128 12 162 40" fill="none" stroke="#c3c7c9" stroke-width="2.2" opacity=".38" stroke-linecap="round"/>
+          </svg>
+
+          <!-- 刻字 -->
+          <div class="cauldron-motto">小火慢熬 · 不焦不躁</div>
+        </div>
+      </div>
+
+      <!-- 右侧材料架 -->
+      <aside class="shelf shelf-right" aria-label="另两味材料">
+        <div class="shelf-cap"><span>另 两 味</span></div>
+        <div class="shelf-items" id="shelfRight">
+          <div class="ingredient" data-cat="courseware">
+            <div class="ing-glyph">课</div>
+            <div class="ing-meta"><b>课件</b><small>PPT · 网页</small></div>
+            <div class="ing-seal">未投</div>
+          </div>
+          <div class="ingredient" data-cat="exams">
+            <div class="ing-glyph">题</div>
+            <div class="ing-meta"><b>题库 / 考卷</b><small>真题 · 习题</small></div>
+            <div class="ing-seal">未投</div>
+          </div>
+        </div>
+        <div class="shelf-board"></div>
+      </aside>
+    </section>
+
+    <!-- 仪式操作台 -->
+    <section class="ritual-dock" id="ritualDock" aria-live="polite">
+      <div class="dock-pin left"></div><div class="dock-pin right"></div>
+      <div class="dock-ribbon"><span id="dockStepLabel">第一味 · 命名</span><span class="dock-progress" id="dockProgress">1 / 6</span></div>
+      <div class="dock-inner" id="dockInner"></div>
+    </section>
+
+    <footer class="home-foot">
+      <span>熬期末粥 · 魔法学院期末药水工坊</span>
+      <span>本地运行 · 资料与密钥只留在你的电脑里</span>
+    </footer>
+  </main>
+
+  <!-- ============ 熬制中 ============ -->
+  <section id="brewingView" class="view brewing-view" hidden>
+    <div class="brew-stage">
+      <div class="brew-copy">
+        <div class="hero-kicker"><span></span>火 候 正 好<span></span></div>
+        <h2 id="brewTitle">正在熬制 <em>—</em></h2>
+        <p id="brewSub">坩埚正在读你的材料，别走开，药水快好了。</p>
+        <div class="brew-clock">
+          <div><small>距考试还有</small><b id="brewExamLeft">—</b></div>
+          <i></i>
+          <div><small>已熬制</small><b id="brewElapsed">00:00</b></div>
+          <i></i>
+          <div><small>已投材料</small><b id="brewMatCount">0 份</b></div>
+        </div>
+        <div class="brew-progress">
+          <div class="brew-bar"><span id="brewBar"></span></div>
+          <div class="brew-pct"><b id="brewPct">0%</b><span id="brewStageName">配伍中……</span></div>
+        </div>
+        <div class="brew-log" id="brewLog" aria-live="polite"></div>
+        <div class="brew-actions" id="brewActions"></div>
+      </div>
+      <div class="brew-pot">
+        <div class="brew-aura big" aria-hidden="true"></div>
+        <div class="mini-cauldron" id="miniCauldron" aria-hidden="true">
+          <div class="mc-steam"><i></i><i></i><i></i><i></i></div>
+          <div class="mc-lip"></div>
+          <div class="mc-liquid"><span class="mc-b1"></span><span class="mc-b2"></span><span class="mc-b3"></span><span class="mc-b4"></span></div>
+          <div class="mc-body"><span class="mc-mark">熬</span></div>
+          <div class="mc-ear l"></div><div class="mc-ear r"></div>
+          <div class="mc-fire"><i></i><i></i><i></i></div>
+          <div class="mc-log l"></div><div class="mc-log r"></div>
+        </div>
+        <div class="mc-shadow" aria-hidden="true"></div>
+        <div class="mc-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <!-- 药水出炉揭晓 -->
+    <div class="reveal" id="reveal" hidden>
+      <div class="reveal-rays" aria-hidden="true"></div>
+      <div class="reveal-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="reveal-copy">
+        <div class="hero-kicker"><span></span>成 汤 啦<span></span></div>
+        <h2>你的期末药水，出锅了。</h2>
+        <p id="revealLine">点击药水瓶，翻开这瓶用一整学期材料熬成的复习笔记。</p>
+      </div>
+      <button class="final-bottle" id="finalBottle" aria-label="打开复习笔记">
+        <span class="fb-glow"></span>
+        <span class="fb-cork"></span>
+        <span class="fb-neck"></span>
+        <span class="fb-body">
+          <span class="fb-liquid"><i></i><i></i><i></i></span>
+          <span class="fb-shine"></span>
+          <span class="fb-label"><small>期末药水</small><b id="fbCourse">课程</b><em id="fbMeta">— 章 · — 题</em></span>
+        </span>
+        <span class="fb-base"></span>
+      </button>
+      <div class="reveal-cta">
+        <button class="btn btn-primary" id="revealOpen">拔开木塞，打开笔记</button>
+        <span class="reveal-note">已自动收入药水柜 · 可离线打开</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 笔记阅读器 ============ -->
+  <section id="notesView" class="view notes-shell" hidden>
+    <div id="notesRoot"></div>
+    <div id="presetReader" hidden>
+      <div class="preset-bar">
+        <button type="button" class="btn btn-ghost btn-sm" data-preset-action="back">← 返回药水柜</button>
+        <div class="preset-bar-title"><b id="presetTitle">预设笔记</b><small id="presetSub">预设离线药水</small></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-preset-action="export">导出离线 HTML</button>
+      </div>
+      <iframe id="presetFrame" title="预设复习笔记"></iframe>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 抽屉：魔法源 ============ -->
+<aside class="drawer" id="apiDrawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close="apiDrawer"></div>
+  <div class="drawer-panel">
+    <header class="drawer-head">
+      <div><small>MAGIC SOURCE</small><h3>接入你的魔法源</h3></div>
+      <button class="icon-btn" data-close="apiDrawer" aria-label="关闭">✕</button>
+    </header>
+    <div class="drawer-body">
+      <p class="drawer-lead">接入你自己的大模型 API。密钥只保存在本机浏览器，并由本机服务转发，不会上传到别处。</p>
+      <div class="field">
+        <label>快速填入服务商</label>
+        <div class="preset-grid" id="providerPresets"></div>
+      </div>
+      <div class="field">
+        <label for="apiProtocol">接口协议</label>
+        <select id="apiProtocol"><option value="openai">OpenAI 兼容（DeepSeek / 通义 / Kimi / OpenAI 等）</option><option value="anthropic">Anthropic Messages</option></select>
+      </div>
+      <div class="field">
+        <label for="apiBaseUrl">API Base URL</label>
+        <input id="apiBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false">
+        <small class="hint" id="apiBaseHint">填到 /v1 即可，程序会自动补全 /chat/completions。</small>
+      </div>
+      <div class="field">
+        <label for="apiKey">API Key</label>
+        <div class="input-eye"><input id="apiKey" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"><button type="button" id="toggleKey">显示</button></div>
+        <small class="hint demo-hint">没有真 Key？填一个以 <code>sk-demo</code> 开头的虚拟密钥（如 <code>sk-demo-2026</code>），走内置演示魔法源，离线也能体验完整熬制流程。</small>
+      </div>
+      <div class="field">
+        <label for="apiModel">模型名称</label>
+        <input id="apiModel" type="text" placeholder="例如 deepseek-chat" autocomplete="off" spellcheck="false" list="modelList">
+        <datalist id="modelList"></datalist>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="maxTokens">单次最大输出 tokens</label>
+          <input id="maxTokens" type="number" min="1500" max="16000" step="500" value="6000">
+        </div>
+        <div class="field">
+          <label for="temperature">想象力（temperature）</label>
+          <input id="temperature" type="number" min="0" max="1" step="0.05" value="0.45">
+        </div>
+      </div>
+      <div class="api-test" id="apiTestResult" hidden></div>
+
+      <div class="soft-rule"><span>联网补充</span></div>
+      <div class="field">
+        <label for="searchProvider">检索方式</label>
+        <select id="searchProvider">
+          <option value="auto">自动 · 内置免费网页检索（Bing）+ 模型自身知识</option>
+          <option value="tavily">Tavily Search API（更稳定，需 Key）</option>
+          <option value="off">关闭 · 只使用本次材料与模型知识</option>
+        </select>
+        <small class="hint">熬制时会按课程与章节自动搜索公开网页，补全考法与例题；检索失败不会中断熬制。</small>
+      </div>
+      <div class="field" id="tavilyField">
+        <label for="tavilyKey">Tavily API Key（可选）</label>
+        <input id="tavilyKey" type="password" placeholder="tvly-…" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+    <footer class="drawer-foot">
+      <button class="btn btn-ghost" id="testApiBtn">测试连接</button>
+      <button class="btn btn-primary" id="saveApiBtn">保存并接通</button>
+    </footer>
+  </div>
+</aside>
+
+<!-- ============ 抽屉：药水柜 ============ -->
+<aside class="drawer" id="cabinetDrawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close="cabinetDrawer"></div>
+  <div class="drawer-panel wide">
+    <header class="drawer-head">
+      <div><small>POTION CABINET</small><h3>药水柜</h3></div>
+      <button class="icon-btn" data-close="cabinetDrawer" aria-label="关闭">✕</button>
+    </header>
+    <div class="drawer-body cabinet-body">
+      <p class="drawer-lead">每一瓶药水都完整保存在这台电脑的浏览器里。断网也能打开笔记；也可以导出成单独的离线 HTML 文件。</p>
+      <div class="cabinet-legend">
+        <span class="cl-title">课程四色</span>
+        <span class="cl-item"><i style="--c:#bd8d20"></i>数值分析·黄</span>
+        <span class="cl-item"><i style="--c:#2f7190"></i>概率论·蓝</span>
+        <span class="cl-item"><i style="--c:#b8433b"></i>常微分方程·红</span>
+        <span class="cl-item"><i style="--c:#4d8a49"></i>大学物理·绿</span>
+        <span class="cl-tip">点每瓶下方的色点，随时换色</span>
+      </div>
+      <div class="cabinet-grid" id="cabinetGrid"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ 抽屉：药水 Agent ============ -->
+<aside class="drawer agent-drawer" id="agentDrawer" aria-hidden="true">
+  <div class="drawer-scrim" data-close="agentDrawer"></div>
+  <div class="drawer-panel wide">
+    <header class="drawer-head agent-head">
+      <div class="agent-title">
+        <span class="agent-flask" id="agentFlask"></span>
+        <div><small>KNOWLEDGE FAMILIAR · 药水精灵</small><h3 id="agentTitle">问这瓶药水</h3></div>
+      </div>
+      <div class="agent-head-actions">
+        <button class="icon-btn soft" id="clearAgentBtn" title="清空对话">清空</button>
+        <button class="icon-btn" data-close="agentDrawer" aria-label="关闭">✕</button>
+      </div>
+    </header>
+    <div class="agent-kb-bar" id="agentKbBar">知识库：— 个片段 · 回答只依据本瓶药水</div>
+    <div class="agent-messages" id="agentMessages"></div>
+    <div class="agent-suggest" id="agentSuggest"></div>
+    <footer class="agent-compose">
+      <textarea id="agentInput" rows="1" placeholder="例如：这章最容易考什么？贝叶斯公式怎么用？"></textarea>
+      <button class="btn btn-primary" id="agentSend">熬问</button>
+    </footer>
+  </div>
+</aside>
+
+<!-- 通用确认框 -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-scrim" data-confirm="cancel"></div>
+  <div class="modal-card">
+    <small>POTION KEEPER</small>
+    <h3 id="confirmTitle">确认？</h3>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-confirm="cancel">再想想</button>
+      <button class="btn btn-danger" data-confirm="ok" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<input type="file" id="hiddenFile" multiple hidden>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

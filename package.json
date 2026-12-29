@@ -1,0 +1,16 @@
+{
+  "name": "aoqimozhou",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "熬期末粥 · 复古魔法学院风格的期末复习药水工坊",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "pdf-parse": "^1.1.1"
+  }
+}

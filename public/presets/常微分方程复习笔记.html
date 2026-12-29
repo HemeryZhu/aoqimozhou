@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>常微分方程 · 期末复习笔记</title>
+<style>
+
+/* ============ 复古纸张配色 ============ */
+:root{
+  --paper:#F2E8D5;
+  --paper-2:#EADCBF;
+  --paper-3:#E3D3B2;
+  --ink:#2C2721;
+  --ink-soft:#5B5145;
+  --ink-faint:#8A7C68;
+  --blue:#2F5068;
+  --blue-soft:#5A7F99;
+  --olive:#67744A;
+  --gold:#B08442;
+  --line:#CBB68F;
+  --line-soft:#DCCBAB;
+  --leather:#26323E;
+  --leather-2:#334452;
+  --cream:#FBF6EA;
+  --warm:#C4762F;
+  --cool:#5E7A86;
+  --plum:#7A4A52;
+  --shadow:rgba(74,58,38,.13);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(176,132,66,.07) 0%, transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(47,80,104,.05) 0%, transparent 38%),
+    repeating-linear-gradient(0deg, rgba(139,116,80,.022) 0px, rgba(139,116,80,.022) 1px, transparent 1px, transparent 3px);
+  background-attachment:fixed;
+}
+
+/* ============ 布局 ============ */
+.layout{display:flex;min-height:100vh;align-items:flex-start}
+
+/* ---- 侧边栏 ---- */
+.side{
+  width:258px;flex:0 0 258px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(178deg,var(--leather) 0%,var(--leather-2) 100%);
+  color:#E8DCC5;padding:26px 0 40px;
+  box-shadow:inset -12px 0 24px -12px rgba(0,0,0,.5);
+  scrollbar-width:thin;
+}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:#46596B;border-radius:3px}
+
+.side-brand{padding:0 22px 18px;border-bottom:1px solid rgba(203,182,143,.22);margin-bottom:14px}
+.side-brand h1{
+  font-size:19px;letter-spacing:.14em;font-weight:600;color:#F2E4C8;
+  font-family:"Kaiti SC","STKaiti",serif;
+}
+.side-brand .sub{
+  font-size:11px;letter-spacing:.2em;color:#9C8C73;margin-top:5px;
+  font-family:ui-monospace,Menlo,monospace;
+}
+.side-brand .exam{margin-top:9px;font-size:11px;color:#B9A785;letter-spacing:.05em;line-height:1.6}
+
+.side nav{padding:0 12px}
+.side nav a{
+  display:flex;align-items:baseline;gap:8px;
+  padding:6px 11px;color:#C9BAA0;text-decoration:none;font-size:13px;
+  border-radius:3px;border-left:2px solid transparent;
+  transition:background .16s,color .16s,border-color .16s;
+  line-height:1.45;
+}
+.side nav a:hover{background:rgba(242,232,213,.08);color:#F5EAD4}
+.side nav a.active{background:rgba(176,132,66,.2);color:#FBF3E2;border-left-color:var(--gold)}
+.side nav a .num{
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8A7A63;
+  flex:0 0 20px;letter-spacing:.04em;
+}
+.side nav a.active .num{color:var(--gold)}
+
+.side-sec{
+  font-size:10px;letter-spacing:.24em;color:#7E6E58;padding:16px 23px 7px;
+  font-family:ui-monospace,Menlo,monospace;
+}
+
+/* ---- 主区 ---- */
+.main{flex:1;min-width:0;max-width:1010px;padding:0 clamp(20px,4vw,62px) 120px}
+
+/* ============ 封面 ============ */
+.cover{padding:72px 0 44px;border-bottom:3px double var(--line);margin-bottom:8px;position:relative}
+.cover .kicker{
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.3em;
+  color:var(--blue);margin-bottom:20px;
+}
+.cover h2{
+  font-size:clamp(34px,5.2vw,52px);line-height:1.16;font-weight:700;
+  letter-spacing:.02em;color:#241F19;margin-bottom:6px;
+}
+.cover h2 .light{color:var(--blue);font-weight:400}
+.cover .tagline{
+  font-size:15.5px;color:var(--ink-soft);margin-top:16px;max-width:620px;
+  line-height:1.9;
+}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:26px;margin-top:30px;
+  padding-top:22px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--ink-faint);
+}
+.cover .meta b{display:block;font-size:18px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+
+/* ============ 章节 ============ */
+.chapter{margin-top:64px;scroll-margin-top:20px}
+.ch-head{
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--line);
+  padding:13px 0 11px;margin-bottom:26px;
+  display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;
+}
+.ch-head .badge{
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.1em;
+  background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:2px;
+  flex:0 0 auto;transform:translateY(-2px);
+}
+.ch-head h3{
+  font-size:clamp(21px,2.7vw,27px);font-weight:700;letter-spacing:.03em;
+  font-family:"Kaiti SC","STKaiti",serif;
+}
+.ch-head .heat{
+  margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:11px;
+  letter-spacing:.08em;color:var(--blue);border:1px solid var(--blue);
+  padding:2px 8px;border-radius:2px;white-space:nowrap;
+}
+
+h4.sub{
+  font-size:17px;margin:32px 0 14px;padding-left:11px;
+  border-left:3px solid var(--gold);letter-spacing:.03em;font-weight:700;
+  color:#33291f;
+}
+h5.minor{
+  font-size:14.5px;margin:20px 0 9px;color:var(--blue);letter-spacing:.06em;
+  font-weight:700;
+}
+
+p{margin:11px 0}
+.lead{color:var(--ink-soft)}
+b{color:#241f19}
+
+/* ============ 卡片 ============ */
+.card{
+  background:linear-gradient(175deg,var(--cream) 0%,#F6EFDF 100%);
+  border:1px solid var(--line-soft);
+  border-radius:3px;padding:17px 20px;margin:17px 0;
+  box-shadow:0 1px 0 #fff inset,0 2px 9px -5px var(--shadow);
+}
+.card.tight{padding:13px 17px}
+
+/* 提示框 */
+.note{border-left:3px solid var(--gold);background:rgba(176,132,66,.07);padding:12px 16px;margin:15px 0;border-radius:0 3px 3px 0;font-size:14.5px}
+.warn{border-left:3px solid var(--blue);background:rgba(47,80,104,.065);padding:12px 16px;margin:15px 0;border-radius:0 3px 3px 0;font-size:14.5px}
+.tip{border-left:3px solid var(--olive);background:rgba(103,116,74,.08);padding:12px 16px;margin:15px 0;border-radius:0 3px 3px 0;font-size:14.5px}
+.note .lbl,.warn .lbl,.tip .lbl{
+  font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.2em;
+  display:block;margin-bottom:5px;font-weight:700;
+}
+.note .lbl{color:var(--gold)}
+.warn .lbl{color:var(--blue)}
+.tip .lbl{color:var(--olive)}
+
+/* 生活化类比框 */
+.analogy{
+  border:1px dashed var(--gold);background:rgba(196,118,47,.06);
+  border-radius:3px;padding:12px 16px;margin:15px 0;font-size:14.6px;
+}
+.analogy .lbl{
+  font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.2em;
+  color:var(--warm);display:block;margin-bottom:5px;font-weight:700;
+}
+
+/* 真题/考频标记 */
+.exam{
+  display:inline-block;font-family:ui-monospace,Menlo,monospace;
+  font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:2px;
+  background:rgba(47,80,104,.1);color:var(--blue);border:1px solid rgba(47,80,104,.3);
+  vertical-align:1px;margin-left:5px;white-space:nowrap;
+}
+.exam.hit3{background:var(--blue);color:#FBF3E2;border-color:var(--blue)}
+.exam.hit0{background:transparent;color:var(--ink-faint);border-color:var(--line)}
+
+/* ============ 数学排版（纯 CSS，无外部依赖） ============ */
+.m{font-family:"Times New Roman",Georgia,serif;font-style:italic;letter-spacing:.01em}
+.mn{font-family:"Times New Roman",Georgia,serif;font-style:normal}
+.formula i,.fml i,.tb i,p i{font-family:"Times New Roman",Georgia,serif;font-style:italic}
+
+sub,sup{
+  font-size:.72em;font-style:normal;
+  line-height:0;position:relative;vertical-align:baseline;
+}
+sup{top:-.44em}
+sub{bottom:-.26em}
+
+.formula{
+  font-family:"Times New Roman",Georgia,serif;
+  background:rgba(203,182,143,.16);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  padding:13px 22px;margin:14px 0;text-align:center;
+  font-size:17.5px;line-height:2.05;overflow-x:auto;
+  display:block;
+}
+.formula.left{text-align:left;padding-left:26px}
+.formula b{font-weight:700;font-style:normal}
+.formula .anno{
+  font-family:"Songti SC","Source Han Serif SC",serif;
+  font-style:normal;font-size:.74em;color:var(--ink-faint);
+  letter-spacing:.02em;
+}
+
+/* 行对齐公式组：等号垂直对齐，右侧说明齐头 */
+.fml{
+  display:grid;
+  grid-template-columns:minmax(0,max-content) 2.1em minmax(0,1fr);
+  column-gap:.3em;row-gap:.1em;align-items:baseline;
+  font-family:"Times New Roman",Georgia,serif;
+  font-size:17px;line-height:2.0;
+  background:rgba(203,182,143,.14);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  padding:11px 20px;margin:14px 0;overflow-x:auto;
+}
+.fml .row{display:contents}
+.fml .l{text-align:right;white-space:nowrap}
+.fml .e{text-align:center;color:var(--ink-soft);font-style:normal;white-space:nowrap}
+.fml .r{text-align:left}
+.fml .cm{
+  font-family:"Songti SC","Source Han Serif SC",serif;font-style:normal;
+  font-size:.72em;color:var(--ink-faint);margin-left:.7em;letter-spacing:.02em;
+}
+.fml .tag{
+  font-family:"Songti SC",serif;font-style:normal;font-size:.72em;
+  color:var(--blue);border:1px solid rgba(47,80,104,.3);border-radius:2px;
+  padding:0 .4em;margin-right:.7em;white-space:nowrap;
+}
+
+/* 分式 */
+.fr{
+  display:inline-flex;flex-direction:column;justify-content:center;
+  vertical-align:middle;position:relative;top:.03em;
+  text-align:center;margin:0 .22em;font-size:.94em;line-height:1.3;
+}
+.fr>i:first-child,.fr>span:first-child{
+  border-bottom:1.3px solid currentColor;padding:0 .3em;font-style:normal;
+  line-height:1.35;
+}
+.fr>i:last-child,.fr>span:last-child{
+  padding:0 .3em;font-style:normal;line-height:1.35;
+}
+.fr em{font-style:italic}
+
+/* 矩阵/行列式 */
+.mat{
+  display:inline-table;vertical-align:middle;margin:0 .4em;
+  border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);
+  border-collapse:collapse;font-size:.94em;background:transparent;
+  table-layout:fixed;
+}
+.mat td{
+  padding:.12em .55em;text-align:center;border:none;line-height:1.4;
+  background:transparent;min-width:1.4em;height:1.7em;vertical-align:middle;
+}
+.mat td:first-child{padding-left:.7em}
+.mat td:last-child{padding-right:.7em}
+
+/* 表格 */
+table.tb{
+  width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;
+  background:var(--cream);
+}
+table.tb th{
+  background:rgba(38,50,62,.09);font-weight:700;letter-spacing:.05em;
+  border-bottom:1.5px solid var(--ink);padding:9px 11px;text-align:left;
+  font-size:13px;
+}
+table.tb td{border-bottom:1px solid var(--line-soft);padding:9px 11px;vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb td.c,table.tb th.c{text-align:center}
+table.tb .hl{background:rgba(47,80,104,.07);font-weight:600}
+table.tb.sm{font-size:13px}
+table.tb.sm th,table.tb.sm td{padding:7px 9px}
+
+/* 手算流程 */
+.steps{counter-reset:s;list-style:none;margin:14px 0}
+.steps li{
+  counter-increment:s;position:relative;padding:8px 0 8px 42px;
+  border-bottom:1px dashed var(--line-soft);font-size:14.5px;
+}
+.steps li:last-child{border-bottom:none}
+.steps li::before{
+  content:counter(s);
+  position:absolute;left:0;top:9px;
+  width:26px;height:26px;border:1.4px solid var(--blue);color:var(--blue);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;
+  background:rgba(47,80,104,.05);
+}
+
+/* 折叠 */
+details.fold{
+  border:1px solid var(--line-soft);border-radius:3px;margin:14px 0;
+  background:rgba(251,246,234,.6);
+}
+details.fold summary{
+  cursor:pointer;padding:11px 16px;font-weight:700;font-size:14px;
+  color:var(--blue);letter-spacing:.03em;list-style:none;
+  display:flex;align-items:center;gap:8px;
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{
+  content:"▸";font-size:12px;transition:transform .2s;display:inline-block;
+}
+details.fold[open] summary::before{transform:rotate(90deg)}
+details.fold[open] summary{border-bottom:1px solid var(--line-soft)}
+details.fold .body{padding:14px 18px}
+.eg details.fold{margin:11px 0 2px;background:rgba(251,246,234,.85)}
+.eg details.fold summary{padding:9px 14px;font-size:13px;color:var(--gold)}
+
+/* 例题 / 自测题 */
+.eg{border:1px solid var(--line-soft);border-left:3px solid var(--olive);background:rgba(251,246,234,.75);padding:13px 17px;margin:16px 0;border-radius:0 3px 3px 0}
+.eg .tag{
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;
+  color:var(--olive);display:block;margin-bottom:6px;font-weight:700;
+}
+.quiz{border:1px solid var(--line-soft);border-left:3px solid var(--plum);background:rgba(122,74,82,.045);padding:13px 17px;margin:15px 0;border-radius:0 3px 3px 0;font-size:14.6px}
+.quiz .tag{
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;
+  color:var(--plum);display:block;margin-bottom:6px;font-weight:700;
+}
+
+/* 徽章组 */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.pill{
+  font-size:12px;padding:3px 10px;border:1px solid var(--line);
+  border-radius:12px;background:var(--cream);color:var(--ink-soft);
+  font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em;
+}
+.pill.b{border-color:rgba(47,80,104,.45);color:var(--blue);background:rgba(47,80,104,.06)}
+
+/* 命中条 */
+.bar{display:flex;gap:3px;align-items:center}
+.bar i{width:13px;height:13px;border:1px solid var(--line);background:transparent;display:block;border-radius:1px}
+.bar i.on{background:var(--blue);border-color:var(--blue)}
+
+/* 链接卡 */
+.linkcard{
+  display:block;text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:3px;padding:13px 16px;margin:14px 0;
+  background:linear-gradient(175deg,var(--cream),#F2EADA);
+  transition:border-color .16s,box-shadow .16s;
+}
+.linkcard:hover{border-color:var(--blue);box-shadow:0 3px 12px -6px var(--shadow)}
+.linkcard .t{font-weight:700;color:var(--blue);font-size:14.5px}
+.linkcard .u{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink-faint);margin-top:4px;word-break:break-all}
+.linkcard .d{font-size:13.6px;color:var(--ink-soft);margin-top:7px}
+
+/* 页脚 */
+.foot{
+  margin-top:80px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--ink-faint);letter-spacing:.05em;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+
+.totop{
+  position:fixed;right:26px;bottom:26px;width:40px;height:40px;
+  border:1px solid var(--line);background:var(--cream);color:var(--blue);
+  border-radius:50%;cursor:pointer;font-size:15px;display:none;
+  align-items:center;justify-content:center;box-shadow:0 3px 12px -4px var(--shadow);
+  z-index:50;font-family:serif;
+}
+.totop.show{display:flex}
+
+/* ============ 响应式 ============ */
+@media(max-width:900px){
+  .side{position:fixed;left:-270px;z-index:80;transition:left .25s}
+  .side.open{left:0}
+  .main{max-width:100%;padding:0 20px 90px}
+  .menu-btn{
+    display:flex;position:fixed;left:16px;top:16px;z-index:90;
+    width:40px;height:40px;border:1px solid var(--line);background:var(--cream);
+    border-radius:3px;align-items:center;justify-content:center;cursor:pointer;
+    color:var(--ink);font-size:16px;
+  }
+  .cover{padding-top:74px}
+  .fml{font-size:15.5px;grid-template-columns:minmax(0,max-content) 1.6em minmax(0,1fr)}
+}
+@media(min-width:901px){.menu-btn{display:none}}
+
+/* ============ 打印 ============ */
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .side,.totop,.menu-btn{display:none!important}
+  .main{max-width:100%;padding:0}
+  .chapter{page-break-inside:auto;margin-top:26px}
+  .ch-head{page-break-after:avoid}
+  .card,details.fold,.note,.warn,.tip,.formula,.fml,.eg,.quiz,.steps li{page-break-inside:avoid}
+  details.fold .body{display:block!important}
+  details.fold::details-content{content-visibility:visible!important;block-size:auto!important}
+  details.fold{display:block}
+  details.fold summary::before{display:none}
+  .cover{padding-top:0}
+}
+
+/* ============ 图示 ============ */
+.fig{margin:22px 0;background:linear-gradient(175deg,var(--cream) 0%,#F6EFDF 100%);border:1px solid var(--line-soft);border-radius:3px;padding:13px 16px 12px;box-shadow:0 1px 0 #fff inset}
+.fig > .k{display:block;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:6px}
+.fig svg{display:block;width:100%;height:auto;max-width:660px;margin:0 auto}
+.fig .cap{font-size:12.5px;color:var(--ink-faint);line-height:1.75;margin-top:10px;padding-top:9px;border-top:1px dotted var(--line-soft)}
+.fig .cap b{color:var(--ink-soft)}
+.fig .cap em{font-style:normal;color:var(--warm);font-weight:600}
+@keyframes fxIn{from{opacity:0}to{opacity:1}}
+@keyframes fxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fxPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fxPulse2{0%,100%{opacity:.18}50%{opacity:.44}}
+@keyframes fxGrow{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+@media print{.fig *{animation:none!important}}
+
+/* 含矩阵的段落：用 div 包住 table，避免 <p> 被自动闭合 */
+.p{margin:11px 0}
+.p i{font-family:"Times New Roman",Georgia,serif;font-style:italic}
+@media print{#toggleAns{display:none!important}}
+
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="document.querySelector('.side').classList.toggle('open')">☰</button>
+
+<div class="layout">
+
+<aside class="side">
+  <div class="side-brand">
+    <h1>常微分方程</h1>
+    <div class="sub">FINAL REVIEW · ZJUT</div>
+    <div class="exam">浙江工业大学 · 常微分方程 · 期末复习<br>覆盖教材第 1–8 章 · 47 张板书</div>
+  </div>
+
+  <div class="side-sec">先看这里</div>
+  <nav>
+    <a href="#map"><span class="num">00</span>材料地图与考试情报</a>
+    <a href="#plan"><span class="num">01</span>冲刺表与题型速查</a>
+  </nav>
+
+  <div class="side-sec">第一编 · 初等积分法</div>
+  <nav>
+    <a href="#ch2"><span class="num">02</span>基本概念</a>
+    <a href="#ch3"><span class="num">03</span>恰当方程与积分因子</a>
+    <a href="#ch4"><span class="num">04</span>四大基本类型</a>
+    <a href="#ch5"><span class="num">05</span>隐式方程·奇解·包络</a>
+    <a href="#ch6"><span class="num">06</span>应用建模</a>
+  </nav>
+
+  <div class="side-sec">第二编 · 存在唯一性</div>
+  <nav>
+    <a href="#ch7"><span class="num">07</span>Picard 定理与解延拓</a>
+  </nav>
+
+  <div class="side-sec">第三编 · 线性方程与方程组</div>
+  <nav>
+    <a href="#ch8"><span class="num">08</span>高阶线性方程一般理论</a>
+    <a href="#ch9"><span class="num">09</span>常系数高阶线性方程</a>
+    <a href="#ch10"><span class="num">10</span>降阶·变系数·欧拉方程</a>
+    <a href="#ch11"><span class="num">11</span>线性方程组一般理论</a>
+    <a href="#ch12"><span class="num">12</span>常系数方程组与矩阵指数</a>
+  </nav>
+
+  <div class="side-sec">第四编 · 幂级数与定性理论</div>
+  <nav>
+    <a href="#ch13"><span class="num">13</span>幂级数解法</a>
+    <a href="#ch14"><span class="num">14</span>相平面与稳定性</a>
+  </nav>
+
+  <div class="side-sec">收尾</div>
+  <nav>
+    <a href="#ch15"><span class="num">15</span>12 道全真模拟大题</a>
+    <a href="#ch16"><span class="num">16</span>易错清单与公式速查</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+<!-- ================= 封面 ================= -->
+<header class="cover">
+  <div class="kicker">浙江工业大学 · 常微分方程 · 期末复习</div>
+  <h2>常微分方程<br><span class="light">期末复习笔记</span></h2>
+  <p class="tagline">
+    这份笔记把<b>教材第 1–8 章、47 张课堂板书和一本 63 页的手写笔记</b>，压缩成一条能在一周内走完的复习路线。
+    每一节都按「一句话记住 → 生活化比喻 → 公式与步骤 → 例题 → 自测」排列，自测答案折叠着，先做再看。
+  </p>
+  <div class="meta">
+    <div><b>16</b>节主干</div>
+    <div><b>30+</b>道带解析例题</div>
+    <div><b>25</b>道自测题</div>
+    <div><b>12</b>道模拟大题</div>
+    <div><button id="toggleAns" style="font:inherit;font-size:12.5px;color:var(--blue);background:var(--cream);border:1px solid var(--blue);border-radius:2px;padding:4px 10px;cursor:pointer">展开全部答案</button></div>
+  </div>
+</header>
+
+<!-- ================= 00 材料地图 ================= -->
+<section class="chapter" id="map">
+  <div class="ch-head">
+    <span class="badge">00</span>
+    <h3>材料地图与考试情报</h3>
+    <span class="heat">先花 5 分钟读完这一节</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>整门课只有三件事：把方程解出来（初等积分、高阶线性、方程组、幂级数）、说清解为什么存在唯一（Picard）、解不出来时直接在相平面上看行为（定性理论）。</b>
+    你手上的教材、板书、笔记，全都挂在这条链子上。
+  </div>
+
+  <h4 class="sub">1. 你的材料清单与去向</h4>
+  <p class="lead">下面这张表是「你放进来的东西 → 本笔记哪一节」的对照，一份都没丢，只是按考频重新排了序。</p>
+  <table class="tb sm">
+    <thead><tr><th style="width:30%">你的材料</th><th style="width:16%">覆盖范围</th><th>落在本笔记</th></tr></thead>
+    <tbody>
+      <tr><td>教材《常微分方程教程》第三版（丁同仁、李承治）</td><td>第 1–8 章</td><td>第 02–14 节，公式与术语逐节对照</td></tr>
+      <tr><td>板书：相空间、轨线、平面自治系统（362–363）</td><td>§8.1</td><td>第 14 节</td></tr>
+      <tr><td>板书：极限环例 <i>x</i>′=−<i>y</i>+<i>x</i>(<i>x</i>²+<i>y</i>²−1)（364–365）</td><td>§8.3</td><td>第 14 节「板书原题」</td></tr>
+      <tr><td>板书：7.1 柯西定理、7.2 常点、Airy 方程在 <i>x</i>=0 / <i>x</i>=1 展开（370–374）</td><td>§7.1–7.2</td><td>第 13 节</td></tr>
+      <tr><td>板书：矩阵指数 <i>e</i><sup><i>Ax</i></sup>、若尔当链、复特征值、非齐次方程组（367–369、385–408）</td><td>§6.2</td><td>第 12 节</td></tr>
+      <tr><td>板书：基解矩阵 Φ、Wronskian 行列式、Liouville 公式、常数变易（376–384、386–388）</td><td>§6.1</td><td>第 11 节</td></tr>
+      <tr><td>板书：全学期复习提纲①–⑥（389–390、398）</td><td>复习课</td><td>第 00、01、16 节，以及各章「考频」标记</td></tr>
+      <tr><td>手写笔记 63 页（2016.9.23–12.28）</td><td>一阶→方程组</td><td>第 03–12 节，例题风格与作业题对齐</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">2. 教材章节对照（PDF 阅读器页码）</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:34%">教材章节</th><th class="c" style="width:12%">PDF 页</th><th>对应本笔记</th></tr></thead>
+    <tbody>
+      <tr><td>第一章 基本概念</td><td class="c">14</td><td>第 02 节</td></tr>
+      <tr><td>§2.1 恰当方程</td><td class="c">24</td><td>第 03 节</td></tr>
+      <tr><td>§2.2 变量分离方程</td><td class="c">28</td><td>第 04 节</td></tr>
+      <tr><td>§2.3 一阶线性方程</td><td class="c">34</td><td>第 04 节</td></tr>
+      <tr><td>§2.4 初等变换法（齐次、伯努利、里卡蒂）</td><td class="c">38</td><td>第 04 节</td></tr>
+      <tr><td>§2.5 积分因子法</td><td class="c">44</td><td>第 03 节</td></tr>
+      <tr><td>§2.6 应用举例</td><td class="c">49</td><td>第 06 节</td></tr>
+      <tr><td class="hl">第三章 存在和唯一性定理</td><td class="c">57</td><td>第 07 节</td></tr>
+      <tr><td>§4.1–4.4 一阶隐式方程、奇解、包络</td><td class="c">84</td><td>第 05 节</td></tr>
+      <tr><td>第五章 高阶微分方程（线性空间、解对初值依赖）</td><td class="c">101</td><td>第 07、08 节（了解）</td></tr>
+      <tr><td>§6.1 线性微分方程组一般理论</td><td class="c">130</td><td>第 11 节</td></tr>
+      <tr><td class="hl">§6.2 常系数线性微分方程组</td><td class="c">139</td><td>第 12 节</td></tr>
+      <tr><td class="hl">§6.3 高阶线性微分方程</td><td class="c">155</td><td>第 08–10 节</td></tr>
+      <tr><td class="hl">§7.1–7.2 柯西定理、幂级数解法</td><td class="c">166</td><td>第 13 节</td></tr>
+      <tr><td>§7.3–7.5 勒让德多项式、广义幂级数、贝塞尔函数</td><td class="c">176</td><td>第 13 节「拓展」（了解）</td></tr>
+      <tr><td class="hl">§8.1–8.3 相空间、稳定性、奇点与极限环</td><td class="c">193</td><td>第 14 节</td></tr>
+      <tr><td>§8.4 结构稳定与分支</td><td class="c">218</td><td>复习提纲未列，本笔记不展开</td></tr>
+      <tr><td>第九–十一章 边值问题、首次积分、一阶偏微分方程</td><td class="c">229–270</td><td>不在本次主线（考前有余力再看）</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">3. 考试情报（来自板书与复习课）</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:24%">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>复习安排</td><td>板书原文：<b>13–15 周讲完新课，第 16 周复习</b>；期末时间以教务系统为准</td></tr>
+      <tr><td>题量分值</td><td>板书原文：<b>大题 12 个左右，每题 8、9、10 分左右</b>——基本就是 12 道大题的综合卷</td></tr>
+      <tr><td>复习提纲</td><td>老师板书列了六块：① 积分因子法、恰当方程；② 一阶隐式方程、克莱罗方程（奇解）；③ 解的存在唯一性定理；④ 高阶方程（常系数、变系数、齐次/非齐次）；⑤ 欧拉方程；⑥ 线性方程组（含常系数）</td></tr>
+      <tr><td>板书强调</td><td><b>积分因子法的 <i>P<sub>y</sub></i> − <i>Q<sub>x</sub></i> 判别式</b>被单独圈出；<b><i>f</i>(<i>x</i>)=1/cos <i>x</i> 只能用常数变易法</b>；幂级数解与定性理论今年也讲了</td></tr>
+      <tr><td>命题风格</td><td>计算为主、证明为辅：约 9–10 道计算题 + 2–3 道短证明（Picard 迭代、唯一性、线性无关、Liouville 公式等）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <span class="lbl">今年与 2016 手写笔记的最大差别</span>
+    手写笔记只写到线性方程组；但今年板书明确出现了<b>第七章幂级数解法</b>和<b>第八章定性理论（相空间、极限环、线性化）</b>。
+    这两块虽然正文篇幅不长，题型却很固定，是最好拿分的两块，千万不要因为「笔记里没有」而跳过。
+  </div>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    复习常微分方程就像<b>学做一桌 12 道菜</b>：菜谱（公式）只有十几套，考试考的是你「看一眼食材就知道上哪口锅」。
+    所以本笔记每节开头都放了「看到什么字眼 → 用哪个方法」的对应句，这比死背证明重要得多。
+  </div>
+</section>
+
+<!-- ================= 01 冲刺表 ================= -->
+<section class="chapter" id="plan">
+  <div class="ch-head">
+    <span class="badge">01</span>
+    <h3>冲刺表与题型速查</h3>
+    <span class="heat">5 天 · 每天 3–4 小时</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>把时间花在「一定会出大题」的四块：一阶方程（积分因子）、高阶常系数、线性方程组、幂级数/定性。</b>
+    存在唯一性只背定理 + 会做 Picard 迭代，性价比最高。
+  </div>
+
+  <table class="tb">
+    <thead><tr><th class="c" style="width:9%">天</th><th style="width:25%">主任务</th><th>具体动作（按顺序做）</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c hl">第 1 天</td>
+        <td>基本概念 + 一阶方程（02–04 节）</td>
+        <td>① 背一阶线性通解公式；② 把变量分离、齐次、伯努利各做 2 题；③ 默写「全微分五大公式」；④ 积分因子三种判别式各做 1 题</td>
+      </tr>
+      <tr>
+        <td class="c hl">第 2 天</td>
+        <td>隐式方程 + 奇解 + 应用（05–06 节）</td>
+        <td>① 克莱罗方程「通解 + 奇解」两步；② 可解出 <i>y</i>、可解出 <i>x</i>、参数法各 1 题；③ 会求 <i>p</i>-判别式与 <i>C</i>-判别式；④ 冷却/混合各 1 题</td>
+      </tr>
+      <tr>
+        <td class="c hl">第 3 天</td>
+        <td>存在唯一性 + 高阶线性（07–09 节）</td>
+        <td>① 背 Picard 定理条件与迭代公式；② 做 2 道 Picard 迭代；③ 背特征根三种情形表；④ 待定系数法做 4 题（含共振）；⑤ 做 1 道 1/cos <i>x</i> 常数变易</td>
+      </tr>
+      <tr>
+        <td class="c hl">第 4 天</td>
+        <td>欧拉方程 + 线性方程组（10–12 节）</td>
+        <td>① 欧拉方程 2 题；② 降阶 2 题；③ 默写基解矩阵与 Liouville 公式；④ 求 <i>e</i><sup><i>Ax</i></sup>：相异、复、重根各 1 题；⑤ 非齐次方程组 1 题</td>
+      </tr>
+      <tr>
+        <td class="c hl">第 5 天</td>
+        <td>幂级数 + 定性 + 模拟卷（13–16 节）</td>
+        <td>① Airy 方程在 <i>x</i>=0 展开；② 背柯西定理与常点定义；③ 背奇点分类表 + 画 4 个相图；④ 限时做第 15 节 12 道模拟大题；⑤ 过一遍第 16 节易错清单</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">题型速查：看到什么，先做什么</h4>
+  <div class="fml">
+    <div class="row"><div class="l">看到 <i>P</i>(<i>x</i>,<i>y</i>)<i>dx</i>+<i>Q</i>(<i>x</i>,<i>y</i>)<i>dy</i>=0</div><div class="e">→</div><div class="r">先算 <i>P<sub>y</sub></i> 与 <i>Q<sub>x</sub></i>；相等就恰当，不等就找积分因子<span class="cm">第 03 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>y</i>′=<i>f</i>(<i>y</i>/<i>x</i>)</div><div class="e">→</div><div class="r">令 <i>u</i>=<i>y</i>/<i>x</i>，化成变量分离<span class="cm">第 04 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)<i>y<sup>n</sup></i></div><div class="e">→</div><div class="r">伯努利：令 <i>z</i>=<i>y</i><sup>1−<i>n</i></sup><span class="cm">第 04 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>y</i>=<i>xp</i>+<i>f</i>(<i>p</i>)</div><div class="e">→</div><div class="r">克莱罗：通解 <i>y</i>=<i>Cx</i>+<i>f</i>(<i>C</i>)，奇解由 <i>x</i>+<i>f</i>′(<i>p</i>)=0 消 <i>p</i><span class="cm">第 05 节</span></div></div>
+    <div class="row"><div class="l">看到「存在唯一」「迭代」「误差」</div><div class="e">→</div><div class="r">Picard 逐次逼近 + Lipschitz 常数<span class="cm">第 07 节</span></div></div>
+    <div class="row"><div class="l">看到常系数 <i>ay</i>″+<i>by</i>′+<i>cy</i>=<i>f</i>(<i>x</i>)</div><div class="e">→</div><div class="r">特征根求 ȳ；再按 <i>f</i> 的两类形式设 <i>y</i>*，共振乘 <i>x<sup>k</sup></i><span class="cm">第 09 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>f</i>(<i>x</i>) 不是多项式×指数×三角</div><div class="e">→</div><div class="r">常数变易公式 <i>y</i>*=−<i>y</i><sub>1</sub>∫<i>y</i><sub>2</sub><i>f</i>/<i>W</i>+<i>y</i><sub>2</sub>∫<i>y</i><sub>1</sub><i>f</i>/<i>W</i><span class="cm">第 09 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>x</i><sup>2</sup><i>y</i>″+<i>a</i><sub>1</sub><i>xy</i>′+<i>a</i><sub>2</sub><i>y</i>=0</div><div class="e">→</div><div class="r">欧拉方程：试 <i>y</i>=<i>x<sup>m</sup></i>，或令 <i>x</i>=<i>e<sup>t</sup></i> 变常系数<span class="cm">第 10 节</span></div></div>
+    <div class="row"><div class="l">看到 <i>y</i>′=A(<i>x</i>)<i>y</i>+<b>f</b>(<i>x</i>)</div><div class="e">→</div><div class="r"><b>y</b>=Φ<b>C</b>+Φ∫Φ<sup>−1</sup><b>f</b><i>dx</i><span class="cm">第 11、12 节</span></div></div>
+    <div class="row"><div class="l">看到「求基解矩阵 / 矩阵指数」</div><div class="e">→</div><div class="r">先求特征值→特征向量；重根补若尔当链；<i>e</i><sup><i>Ax</i></sup>=Φ(<i>x</i>)Φ<sup>−1</sup>(0)<span class="cm">第 12 节</span></div></div>
+    <div class="row"><div class="l">看到「在 <i>x</i><sub>0</sub> 附近求幂级数解」</div><div class="e">→</div><div class="r">先验证 <i>x</i><sub>0</sub> 是常点，设 <i>y</i>=Σ<i>a<sub>n</sub></i>(<i>x</i>−<i>x</i><sub>0</sub>)<sup><i>n</i></sup> 比较系数<span class="cm">第 13 节</span></div></div>
+    <div class="row"><div class="l">看到「平衡点类型 / 稳定性 / 极限环」</div><div class="e">→</div><div class="r">求线性化矩阵 <i>J</i> 的特征值；极限环用极坐标或 Poincaré–Bendixson<span class="cm">第 14 节</span></div></div>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">考场时间分配（按 12 道大题、120 分钟）</span>
+    前 60 分钟拿下 7 道纯计算（一阶、高阶、欧拉、方程组、幂级数）；中间 35 分钟啃定性 + 综合题；最后 25 分钟留给 1–2 道证明题与检查。
+    证明题不要空着：写出「定理条件 + 要用的公式 + 两行推导」通常就能拿到一半分。
+  </div>
+</section>
+
+<!-- ================= 02 基本概念 ================= -->
+<section class="chapter" id="ch2">
+  <div class="ch-head">
+    <span class="badge">02</span>
+    <h3>基本概念：阶、通解、特解</h3>
+    <span class="heat">打底 · 不直接出大题</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>微分方程就是「含未知函数及其导数的方程」；阶数看最高阶导数，通解里独立任意常数的个数 = 阶数。</b>
+    后面所有解法，都是在想办法把 <i>y</i> 和 <i>x</i> 的关系从导数里「拆」出来。
+  </div>
+
+  <h4 class="sub">1. 五个必会名词</h4>
+  <table class="tb">
+    <thead><tr><th style="width:18%">名词</th><th style="width:30%">定义 / 记号</th><th>例子与要点</th></tr></thead>
+    <tbody>
+      <tr><td>阶</td><td>方程中出现的最高阶导数的阶数</td><td><i>y</i>″+<i>xy</i>′=<i>e<sup>x</sup></i> 是二阶；<i>y</i>′=<i>x</i>² 是一阶</td></tr>
+      <tr><td>线性 / 非线性</td><td>关于 <i>y</i>, <i>y</i>′, <i>y</i>″,… 是一次式且系数只含 <i>x</i></td><td><i>y</i>′+<i>xy</i>=<i>x</i>² 线性；<i>y</i>′=<i>y</i>²、<i>y</i>″+sin <i>y</i>=0 非线性</td></tr>
+      <tr><td>通解</td><td>含 <i>n</i> 个独立任意常数的解（<i>n</i> 为阶数）</td><td><i>y</i>″+<i>y</i>=0 的通解 <i>C</i><sub>1</sub>cos <i>x</i>+<i>C</i><sub>2</sub>sin <i>x</i></td></tr>
+      <tr><td>特解</td><td>通解中把常数确定后的解</td><td>由初值 <i>y</i>(<i>x</i><sub>0</sub>)=<i>y</i><sub>0</sub>, <i>y</i>′(<i>x</i><sub>0</sub>)=<i>y</i><sub>0</sub>′ 定 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub></td></tr>
+      <tr><td>通积分</td><td>隐式形状的通解 Φ(<i>x</i>,<i>y</i>)=<i>C</i></td><td>一阶方程常写成这种形式，不必硬解出 <i>y</i></td></tr>
+      <tr><td>奇解</td><td>不能由通解取某个 <i>C</i> 得到的解</td><td><i>y</i>′²=4<i>y</i> 的奇解 <i>y</i>=0（详见第 05 节）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <span class="lbl">「阶」和「次数」别混</span>
+    阶 = 最高导数的阶数；次数 = 方程作为多项式时最高阶导数的幂次。考试问「几阶」，只看最高看到几撇，别被 <i>y</i>³ 或 (<i>y</i>′)² 干扰。
+  </div>
+
+  <h4 class="sub">2. 几何解释：方向场与积分曲线</h4>
+  <p>一阶方程 <i>y</i>′=<i>f</i>(<i>x</i>,<i>y</i>) 的意思很朴素：<b>平面每一点 (<i>x</i>,<i>y</i>) 都规定了一个斜率 <i>f</i>(<i>x</i>,<i>y</i>)</b>，像给整个平面插满了小箭头。</p>
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    把 <i>y</i>′=<i>f</i>(<i>x</i>,<i>y</i>) 想成<b>一张水流地图</b>：每个点告诉你「水往哪个方向流、流得多陡」。方程的解 <i>y</i>=<i>y</i>(<i>x</i>) 就是从某个点出发、顺着箭头漂出来的一条<b>轨迹（积分曲线）</b>。
+    等斜线就是「所有箭头方向相同的点连成的线」，画方向场时先画它。
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 2.1　通解与特解</span>
+    <p>验证 <i>y</i>=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>−<i>x</i></sup> 是 <i>y</i>″−<i>y</i>=0 的通解，并求满足 <i>y</i>(0)=2, <i>y</i>′(0)=0 的特解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l"><i>y</i>′</div><div class="e">=</div><div class="r"><i>C</i><sub>1</sub><i>e<sup>x</sup></i>−<i>C</i><sub>2</sub><i>e</i><sup>−<i>x</i></sup></div></div>
+          <div class="row"><div class="l"><i>y</i>″</div><div class="e">=</div><div class="r"><i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>−<i>x</i></sup> = <i>y</i><span class="cm">所以 <i>y</i>″−<i>y</i>=0 恒成立</span></div></div>
+        </div>
+        <p>方程二阶、通解含两个独立常数 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>，故为通解。代入初值：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>y</i>(0)=2</div><div class="e">⇒</div><div class="r"><i>C</i><sub>1</sub>+<i>C</i><sub>2</sub>=2</div></div>
+          <div class="row"><div class="l"><i>y</i>′(0)=0</div><div class="e">⇒</div><div class="r"><i>C</i><sub>1</sub>−<i>C</i><sub>2</sub>=0</div></div>
+        </div>
+        <p>解得 <i>C</i><sub>1</sub>=<i>C</i><sub>2</sub>=1，特解为 <i>y</i>=<i>e<sup>x</sup></i>+<i>e</i><sup>−<i>x</i></sup>=2cosh <i>x</i>。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 2.2　由曲线族求微分方程</span>
+    <p>求以原点为圆心的同心圆族 <i>x</i>²+<i>y</i>²=<i>C</i> 所满足的微分方程。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>对 <i>x</i> 求导消去 <i>C</i>：2<i>x</i>+2<i>yy</i>′=0，即</p>
+        <div class="formula"><i>y</i>′ = −<span class="fr"><span><i>x</i></span><span><i>y</i></span></span>　<span class="anno">（<i>y</i>≠0；它也是个齐次方程，解回去就是圆族）</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 2-1　（基础）</span>
+    <p>指出下列方程的阶数与线性性：(1) <i>y</i>‴+(<i>y</i>′)⁵+<i>xy</i>=sin <i>x</i>；(2) <i>xy</i>′+<i>y</i>=0；(3) <i>y</i>″+sin <i>y</i>=<i>e<sup>x</sup></i>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>(1) 三阶、非线性（含 (<i>y</i>′)⁵）；(2) 一阶、线性；(3) 二阶、非线性（sin <i>y</i> 关于 <i>y</i> 不是一次）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 2-2　（基础）</span>
+    <p>验证 <i>y</i>=(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)<i>e</i><sup>−<i>x</i></sup> 是 <i>y</i>″+2<i>y</i>′+<i>y</i>=0 的通解。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <div class="fml">
+        <div class="row"><div class="l"><i>y</i>′</div><div class="e">=</div><div class="r">(<i>C</i><sub>2</sub>−<i>C</i><sub>1</sub>−<i>C</i><sub>2</sub><i>x</i>)<i>e</i><sup>−<i>x</i></sup></div></div>
+        <div class="row"><div class="l"><i>y</i>″</div><div class="e">=</div><div class="r">(<i>C</i><sub>1</sub>−2<i>C</i><sub>2</sub>+<i>C</i><sub>2</sub><i>x</i>)<i>e</i><sup>−<i>x</i></sup></div></div>
+      </div>
+      <p>代入：<i>y</i>″+2<i>y</i>′+<i>y</i>=<i>e</i><sup>−<i>x</i></sup>[(<i>C</i><sub>1</sub>−2<i>C</i><sub>2</sub>+<i>C</i><sub>2</sub><i>x</i>)+2(<i>C</i><sub>2</sub>−<i>C</i><sub>1</sub>−<i>C</i><sub>2</sub><i>x</i>)+(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)]=0。二阶方程含两个独立常数，故为通解。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 03 恰当方程与积分因子 ================= -->
+<section class="chapter" id="ch3">
+  <div class="ch-head">
+    <span class="badge">03</span>
+    <h3>恰当方程与积分因子</h3>
+    <span class="heat">必考 · 板书单独圈出 P<sub>y</sub>−Q<sub>x</sub></span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>恰当方程就是「左边恰好是某个函数 <i>F</i>(<i>x</i>,<i>y</i>) 的全微分」；不恰当时乘一个积分因子 μ，把它「配」成恰当。</b>
+    判别只需一对偏导数：<i>P<sub>y</sub></i> = <i>Q<sub>x</sub></i>。
+  </div>
+
+  <h4 class="sub">1. 恰当方程（全微分方程）</h4>
+  <p>方程写成对称形式</p>
+  <div class="formula"><i>P</i>(<i>x</i>,<i>y</i>)<i>dx</i> + <i>Q</i>(<i>x</i>,<i>y</i>)<i>dy</i> = 0</div>
+  <p>若存在 <i>F</i>(<i>x</i>,<i>y</i>) 使 <i>dF</i>=<i>Pdx</i>+<i>Qdy</i>，则称方程为<b>恰当方程</b>，通积分就是 <i>F</i>(<i>x</i>,<i>y</i>)=<i>C</i>。</p>
+
+  <div class="fml">
+    <div class="row"><div class="l">判别（充要）</div><div class="e">⇔</div><div class="r"><span class="fr"><span>∂<i>P</i></span><span>∂<i>y</i></span></span> = <span class="fr"><span>∂<i>Q</i></span><span>∂<i>x</i></span></span><span class="cm">在单连通区域内成立；考试区域基本都是单连通</span></div></div>
+    <div class="row"><div class="l">通积分</div><div class="e">=</div><div class="r"><i>F</i>(<i>x</i>,<i>y</i>) = <i>C</i><span class="cm">其中 <i>F<sub>x</sub></i>=<i>P</i>, <i>F<sub>y</sub></i>=<i>Q</i></span></div></div>
+  </div>
+
+  <h5 class="minor">求 <i>F</i> 的两种手法</h5>
+  <ol class="steps">
+    <li><b>偏积分法（稳）</b>：由 <i>F<sub>x</sub></i>=<i>P</i> 对 <i>x</i> 积分（把 <i>y</i> 当常数），得 <i>F</i>=∫<i>P dx</i>+φ(<i>y</i>)；再对 <i>y</i> 求导令其等于 <i>Q</i>，解出 φ′(<i>y</i>) 与 φ(<i>y</i>)。</li>
+    <li><b>凑微分法（快）</b>：把 <i>Pdx</i>+<i>Qdy</i> 硬拆成几个已知全微分之和，直接读出 <i>F</i>。下面这张表必须背熟。</li>
+  </ol>
+
+  <table class="tb sm">
+    <thead><tr><th style="width:34%">全微分</th><th style="width:34%">全微分</th><th>全微分</th></tr></thead>
+    <tbody>
+      <tr><td><i>d</i>(<i>xy</i>) = <i>y dx</i> + <i>x dy</i></td><td><i>d</i>(<span class="fr"><span><i>y</i></span><span><i>x</i></span></span>) = <span class="fr"><span><i>x dy</i> − <i>y dx</i></span><span><i>x</i>²</span></span></td><td><i>d</i>(sin <i>x</i>) = cos <i>x dx</i></td></tr>
+      <tr><td><i>d</i>(<i>x</i>²+<i>y</i>²) = 2<i>x dx</i> + 2<i>y dy</i></td><td><i>d</i>(arctan <span class="fr"><span><i>y</i></span><span><i>x</i></span></span>) = <span class="fr"><span><i>x dy</i> − <i>y dx</i></span><span><i>x</i>²+<i>y</i>²</span></span></td><td><i>d</i>(<span class="fr"><span>1</span><span>2</span></span>ln(<i>x</i>²+<i>y</i>²)) = <span class="fr"><span><i>x dx</i> + <i>y dy</i></span><span><i>x</i>²+<i>y</i>²</span></span></td></tr>
+      <tr><td><i>d</i>(<i>x</i><sup>α</sup><i>y</i><sup>β</sup>) = <i>x</i><sup>α−1</sup><i>y</i><sup>β−1</sup>(α<i>y dx</i>+β<i>x dy</i>)</td><td><i>d</i>(<i>e</i><sup><i>x</i></sup><i>y</i>) = <i>e</i><sup><i>x</i></sup>(<i>y dx</i>+<i>dy</i>)</td><td><i>d</i>(<i>x e<sup>y</sup></i>) = <i>e<sup>y</sup></i>(<i>dx</i>+<i>x dy</i>)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eg">
+    <span class="tag">例题 3.1　恰当方程（偏积分 + 凑微分）</span>
+    <p>求解 (2<i>xy</i>+3<i>x</i>²)<i>dx</i> + (<i>x</i>²−2<i>y</i>)<i>dy</i> = 0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><b>判别：</b><i>P<sub>y</sub></i>=2<i>x</i>，<i>Q<sub>x</sub></i>=2<i>x</i>，相等，是恰当方程。</p>
+        <p><b>凑微分：</b>原式 = (2<i>xy dx</i>+<i>x</i>²<i>dy</i>) + 3<i>x</i>²<i>dx</i> − 2<i>y dy</i> = <i>d</i>(<i>x</i>²<i>y</i>) + <i>d</i>(<i>x</i>³) − <i>d</i>(<i>y</i>²)。</p>
+        <div class="formula"><i>x</i>²<i>y</i> + <i>x</i>³ − <i>y</i>² = <i>C</i></div>
+        <p>（若用偏积分：<i>F</i>=∫(2<i>xy</i>+3<i>x</i>²)<i>dx</i>=<i>x</i>²<i>y</i>+<i>x</i>³+φ(<i>y</i>)；<i>F<sub>y</sub></i>=<i>x</i>²+φ′=<i>x</i>²−2<i>y</i> ⇒ φ′=−2<i>y</i> ⇒ φ=−<i>y</i>²，结果相同。）</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">2. 积分因子：把不恰当「配」成恰当</h4>
+  <p>若存在 μ(<i>x</i>,<i>y</i>)≠0 使 μ<i>P dx</i>+μ<i>Q dy</i>=0 成为恰当方程，称 μ 为<b>积分因子</b>。它满足的等价方程为</p>
+  <div class="formula">(<i>μP</i>)<sub><i>y</i></sub> = (<i>μQ</i>)<sub><i>x</i></sub>　⇒　<i>P μ<sub>y</sub></i> − <i>Q μ<sub>x</sub></i> = (<i>Q<sub>x</sub></i> − <i>P<sub>y</sub></i>)μ</div>
+  <p>这是个偏微分方程，通常不好解；但考试只考两种「μ 只依赖一个变量」的情形：</p>
+
+  <div class="fml">
+    <div class="row"><div class="l">μ 只含 <i>x</i></div><div class="e">⇔</div><div class="r"><span class="fr"><span><i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i></span><span><i>Q</i></span></span> 只是 <i>x</i> 的函数 <i>g</i>(<i>x</i>)　⇒　μ(<i>x</i>)=e<sup>∫<i>g</i>(<i>x</i>)<i>dx</i></sup><span class="cm">板书圈出的判别式就是它</span></div></div>
+    <div class="row"><div class="l">μ 只含 <i>y</i></div><div class="e">⇔</div><div class="r"><span class="fr"><span><i>Q<sub>x</sub></i>−<i>P<sub>y</sub></i></span><span><i>P</i></span></span> 只是 <i>y</i> 的函数 <i>h</i>(<i>y</i>)　⇒　μ(<i>y</i>)=e<sup>∫<i>h</i>(<i>y</i>)<i>dy</i></sup><span class="cm">注意分子分母与上一行相反</span></div></div>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">记忆口诀</span>
+    <b>「求 <i>x</i> 用 <i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i> 除以 <i>Q</i>；求 <i>y</i> 用 <i>Q<sub>x</sub></i>−<i>P<sub>y</sub></i> 除以 <i>P</i>。」</b>
+    记不住就现推：μ 只含 <i>x</i> 时 <i>μ<sub>y</sub></i>=0，由 <i>Qμ<sub>x</sub></i>=(<i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i>)μ 得 <i>μ′</i>/μ=(<i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i>)/<i>Q</i>；μ 只含 <i>y</i> 时同理。
+  </div>
+
+  <p>还有两招救急：</p>
+  <table class="tb sm">
+    <thead><tr><th style="width:30%">情形</th><th>积分因子</th></tr></thead>
+    <tbody>
+      <tr><td>齐次方程 <i>Pdx</i>+<i>Qdy</i>=0（<i>P</i>,<i>Q</i> 同次齐次）</td><td>μ = <span class="fr"><span>1</span><span><i>xP</i>+<i>yQ</i></span></span></td></tr>
+      <tr><td>可分离变量 <i>f</i>(<i>x</i>)<i>g</i>(<i>y</i>)<i>dx</i>+<i>h</i>(<i>x</i>)<i>k</i>(<i>y</i>)<i>dy</i>=0</td><td>μ = <span class="fr"><span>1</span><span><i>h</i>(<i>x</i>)<i>g</i>(<i>y</i>)</span></span>（直接分出变量）</td></tr>
+      <tr><td>观察法：看出若干「<i>y dx</i>−<i>x dy</i>」或「<i>x dx</i>+<i>y dy</i>」组合</td><td>常用 μ = <span class="fr"><span>1</span><span><i>x</i>²</span></span>, <span class="fr"><span>1</span><span><i>x</i>²+<i>y</i>²</span></span>, <span class="fr"><span>1</span><span><i>xy</i></span></span>, <span class="fr"><span>1</span><span>(<i>x</i>+<i>y</i>)²</span></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="eg">
+    <span class="tag">例题 3.2　积分因子 μ(x)（2016 笔记 10/8 同类）</span>
+    <p>求解 (3<i>xy</i>+<i>y</i>²)<i>dx</i> + (<i>x</i>²+<i>xy</i>)<i>dy</i> = 0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l"><i>P</i>=3<i>xy</i>+<i>y</i>², <i>Q</i>=<i>x</i>²+<i>xy</i></div><div class="e">⇒</div><div class="r"><i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i> = (3<i>x</i>+2<i>y</i>)−(2<i>x</i>+<i>y</i>) = <i>x</i>+<i>y</i></div></div>
+          <div class="row"><div class="l"><span class="fr"><span><i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i></span><span><i>Q</i></span></span></div><div class="e">=</div><div class="r"><span class="fr"><span><i>x</i>+<i>y</i></span><span><i>x</i>(<i>x</i>+<i>y</i>)</span></span> = <span class="fr"><span>1</span><span><i>x</i></span></span>　⇒　μ(<i>x</i>)=e<sup>∫<i>dx</i>/<i>x</i></sup>=<i>x</i><span class="cm">只含 x，成功</span></div></div>
+        </div>
+        <p>乘 μ=<i>x</i>（设 <i>x</i>≠0）：</p>
+        <div class="formula">(3<i>x</i>²<i>y</i>+<i>xy</i>²)<i>dx</i> + (<i>x</i>³+<i>x</i>²<i>y</i>)<i>dy</i> = 0</div>
+        <p>此时 ∂(μ<i>P</i>)/∂<i>y</i>=3<i>x</i>²+2<i>xy</i>=∂(μ<i>Q</i>)/∂<i>x</i>，恰当。凑微分：3<i>x</i>²<i>y dx</i>+<i>x</i>³<i>dy</i>+<i>xy</i>²<i>dx</i>+<i>x</i>²<i>y dy</i> = <i>d</i>(<i>x</i>³<i>y</i>)+<i>d</i>(½<i>x</i>²<i>y</i>²)。</p>
+        <div class="formula"><i>x</i>³<i>y</i> + <span class="fr"><span>1</span><span>2</span></span><i>x</i>²<i>y</i>² = <i>C</i></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 3.3　积分因子 μ(y)</span>
+    <p>求解 <i>y dx</i> + (<i>y</i>²−<i>x</i>)<i>dy</i> = 0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><i>P</i>=<i>y</i>，<i>Q</i>=<i>y</i>²−<i>x</i>；<i>P<sub>y</sub></i>=1，<i>Q<sub>x</sub></i>=−1。</p>
+        <div class="fml">
+          <div class="row"><div class="l"><span class="fr"><span><i>Q<sub>x</sub></i>−<i>P<sub>y</sub></i></span><span><i>P</i></span></span></div><div class="e">=</div><div class="r"><span class="fr"><span>−1−1</span><span><i>y</i></span></span> = −<span class="fr"><span>2</span><span><i>y</i></span></span>　⇒　μ(<i>y</i>)=e<sup>∫−2<i>dy</i>/<i>y</i></sup>=<i>y</i><sup>−2</sup></div></div>
+        </div>
+        <p>乘 <i>y</i><sup>−2</sup> 得 <span class="fr"><span>1</span><span><i>y</i></span></span><i>dx</i> + (1−<span class="fr"><span><i>x</i></span><span><i>y</i>²</span></span>)<i>dy</i>=0，凑成 <i>d</i>(<span class="fr"><span><i>x</i></span><span><i>y</i></span></span>)+<i>dy</i>=0。</p>
+        <div class="formula"><span class="fr"><span><i>x</i></span><span><i>y</i></span></span> + <i>y</i> = <i>C</i>　⇔　<i>x</i> + <i>y</i>² = <i>Cy</i></div>
+        <p>（也可把 <i>y</i> 当自变量看成线性方程 <i>x</i>′−<i>x</i>/<i>y</i>=−<i>y</i>，结果一样。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="warn">
+    <span class="lbl">积分因子题的三分陷阱</span>
+    ① 乘 μ 后可能引入 μ=0 的<b>增根</b>（如乘 <i>x</i> 后多出 <i>x</i>=0），要注明「设 <i>x</i>≠0」并回头检验；<br>
+    ② μ 不唯一，乘任意 <i>F</i>(<i>x</i>,<i>y</i>)·μ 仍是积分因子，所以答案形式不唯一，写出一个并验证恰当即可；<br>
+    ③ 算 <i>P<sub>y</sub></i>、<i>Q<sub>x</sub></i> 时别把 <i>x</i>、<i>y</i> 求混，偏导符号写清楚能骗分。
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 3-1　（基础）</span>
+    <p>求解 (2<i>xy</i>+1)<i>dx</i> + (<i>x</i>²+2<i>y</i>)<i>dy</i> = 0。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>P<sub>y</sub></i>=2<i>x</i>=<i>Q<sub>x</sub></i>，恰当。凑微分：2<i>xy dx</i>+<i>x</i>²<i>dy</i>+<i>dx</i>+2<i>y dy</i> = <i>d</i>(<i>x</i>²<i>y</i>+<i>x</i>+<i>y</i>²)=0。</p>
+      <div class="formula"><i>x</i>²<i>y</i> + <i>x</i> + <i>y</i>² = <i>C</i></div>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 3-2　（积分因子 μ(x)）</span>
+    <p>求解 (<i>x</i>²+<i>y</i>²+<i>x</i>)<i>dx</i> + <i>xy dy</i> = 0。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>P<sub>y</sub></i>=2<i>y</i>，<i>Q<sub>x</sub></i>=<i>y</i>；<span class="fr"><span><i>P<sub>y</sub></i>−<i>Q<sub>x</sub></i></span><span><i>Q</i></span></span>=<span class="fr"><span><i>y</i></span><span><i>xy</i></span></span>=<span class="fr"><span>1</span><span><i>x</i></span></span> ⇒ μ=<i>x</i>。乘 <i>x</i>：</p>
+      <div class="formula">(<i>x</i>³+<i>xy</i>²+<i>x</i>²)<i>dx</i> + <i>x</i>²<i>y dy</i> = 0</div>
+      <p>偏积分：<i>F</i>=∫(<i>x</i>³+<i>xy</i>²+<i>x</i>²)<i>dx</i>=<span class="fr"><span><i>x</i>⁴</span><span>4</span></span>+<span class="fr"><span><i>x</i>²<i>y</i>²</span><span>2</span></span>+<span class="fr"><span><i>x</i>³</span><span>3</span></span>+φ(<i>y</i>)；再对 <i>y</i> 求导：<i>x</i>²<i>y</i>+φ′=<i>x</i>²<i>y</i> ⇒ φ=const。故通积分</p>
+      <div class="formula"><span class="fr"><span><i>x</i>⁴</span><span>4</span></span> + <span class="fr"><span><i>x</i>²<i>y</i>²</span><span>2</span></span> + <span class="fr"><span><i>x</i>³</span><span>3</span></span> = <i>C</i>　<span class="anno">（同乘 12 可写成 3x⁴+6x²y²+4x³=C）</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 04 四大基本类型 ================= -->
+<section class="chapter" id="ch4">
+  <div class="ch-head">
+    <span class="badge">04</span>
+    <h3>一阶方程的四大基本类型</h3>
+    <span class="heat">必考 · 计算题送分池</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>一阶方程先「认脸」：能分离就直接分离；不能分离看是不是 <i>y</i>′=<i>f</i>(<i>y</i>/<i>x</i>)（齐次）；看是不是 <i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)（线性）；再看右边有没有多乘一个 <i>y<sup>n</sup></i>（伯努利）。</b>
+    四类覆盖了期末一阶计算题的 90%。
+  </div>
+
+  <h4 class="sub">1. 总览：四种标准型与换元</h4>
+  <table class="tb">
+    <thead><tr><th style="width:19%">类型</th><th style="width:29%">标准形式</th><th style="width:24%">换元</th><th>化成什么</th></tr></thead>
+    <tbody>
+      <tr><td>变量分离</td><td><i>y</i>′=<i>f</i>(<i>x</i>)<i>g</i>(<i>y</i>)</td><td>两边同除 <i>g</i>(<i>y</i>)</td><td><span class="fr"><span><i>dy</i></span><span><i>g</i>(<i>y</i>)</span></span>=<i>f</i>(<i>x</i>)<i>dx</i>，两边积分</td></tr>
+      <tr><td>齐次</td><td><i>y</i>′=φ(<span class="fr"><span><i>y</i></span><span><i>x</i></span></span>)</td><td><i>u</i>=<span class="fr"><span><i>y</i></span><span><i>x</i></span></span>，即 <i>y</i>=<i>xu</i></td><td><i>u</i>+<i>x</i><i>du</i>/<i>dx</i>=φ(<i>u</i>) → 可分离</td></tr>
+      <tr><td>一阶线性</td><td><i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)</td><td>积分因子 μ=<i>e</i><sup>∫<i>P dx</i></sup></td><td>直接套通解公式</td></tr>
+      <tr><td>伯努利</td><td><i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)<i>y<sup>n</sup></i>（<i>n</i>≠0,1）</td><td><i>z</i>=<i>y</i><sup>1−<i>n</i></sup></td><td>关于 <i>z</i> 的一阶线性方程</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">2. 变量分离</h4>
+  <div class="formula"><span class="fr"><span><i>dy</i></span><span><i>g</i>(<i>y</i>)</span></span> = <i>f</i>(<i>x</i>)<i>dx</i>　⇒　∫<span class="fr"><span><i>dy</i></span><span><i>g</i>(<i>y</i>)</span></span> = ∫<i>f</i>(<i>x</i>)<i>dx</i> + <i>C</i></div>
+  <div class="warn">
+    <span class="lbl">丢解警告</span>
+    除以 <i>g</i>(<i>y</i>) 时若 <i>g</i>(<i>y</i><sub>0</sub>)=0，会丢掉常数解 <i>y</i>=<i>y</i><sub>0</sub>。最后要单独说明：「此外 <i>y</i>=<i>y</i><sub>0</sub> 也是解」。
+  </div>
+  <div class="eg">
+    <span class="tag">例题 4.1　变量分离 + 初值</span>
+    <p>求解 <i>y</i>′= <span class="fr"><span>1+<i>y</i>²</span><span>1+<i>x</i>²</span></span>，<i>y</i>(0)=1。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="formula">∫<span class="fr"><span><i>dy</i></span><span>1+<i>y</i>²</span></span> = ∫<span class="fr"><span><i>dx</i></span><span>1+<i>x</i>²</span></span>　⇒　arctan <i>y</i> = arctan <i>x</i> + <i>C</i></div>
+        <p>代入 <i>y</i>(0)=1：arctan 1=<span class="fr"><span>π</span><span>4</span></span>=<i>C</i>。于是</p>
+        <div class="formula"><i>y</i> = tan(arctan <i>x</i> + <span class="fr"><span>π</span><span>4</span></span>) = <span class="fr"><span><i>x</i>+1</span><span>1−<i>x</i></span></span>　<span class="anno">（<i>x</i>&lt;1 的区间上；<i>x</i>=1 是竖直渐近线）</span></div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. 齐次方程</h4>
+  <div class="fml">
+    <div class="row"><div class="l">令 <i>u</i>=<span class="fr"><span><i>y</i></span><span><i>x</i></span></span></div><div class="e">⇒</div><div class="r"><i>y</i>=<i>xu</i>,　<i>y</i>′ = <i>u</i> + <i>x</i><span class="fr"><span><i>du</i></span><span><i>dx</i></span></span></div></div>
+    <div class="row"><div class="l">代回 <i>y</i>′=φ(<i>y</i>/<i>x</i>)</div><div class="e">⇒</div><div class="r"><i>x</i><span class="fr"><span><i>du</i></span><span><i>dx</i></span></span> = φ(<i>u</i>) − <i>u</i>　⇒　<span class="fr"><span><i>du</i></span><span>φ(<i>u</i>)−<i>u</i></span></span> = <span class="fr"><span><i>dx</i></span><span><i>x</i></span></span><span class="cm">变量分离</span></div></div>
+  </div>
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    齐次方程只关心「<i>y</i> 是 <i>x</i> 的几倍」——就像<b>调鸡尾酒只看两种酒的比例</b>，杯子大小无所谓。所以令 <i>u</i>=<i>y</i>/<i>x</i>（比例）就能把问题降成一杯酒的问题。
+  </div>
+  <div class="eg">
+    <span class="tag">例题 4.2　齐次方程（初值）</span>
+    <p>求解 <i>y</i>′= <span class="fr"><span><i>x</i>+<i>y</i></span><span><i>x</i>−<i>y</i></span></span>，<i>y</i>(1)=1。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l"><i>u</i>+<i>x</i><i>u</i>′</div><div class="e">=</div><div class="r"><span class="fr"><span>1+<i>u</i></span><span>1−<i>u</i></span></span>　⇒　<i>x</i><i>u</i>′ = <span class="fr"><span>1+<i>u</i></span><span>1−<i>u</i></span></span>−<i>u</i> = <span class="fr"><span>1+<i>u</i>²</span><span>1−<i>u</i></span></span></div></div>
+          <div class="row"><div class="l">分离</div><div class="e">:</div><div class="r"><span class="fr"><span>1−<i>u</i></span><span>1+<i>u</i>²</span></span><i>du</i> = <span class="fr"><span><i>dx</i></span><span><i>x</i></span></span>　⇒　arctan <i>u</i> − <span class="fr"><span>1</span><span>2</span></span>ln(1+<i>u</i>²) = ln|<i>x</i>| + <i>C</i></div></div>
+        </div>
+        <p>把 <i>u</i>=<i>y</i>/<i>x</i> 代回并整理（在 <i>x</i>&gt;0 一侧）：</p>
+        <div class="formula">arctan <span class="fr"><span><i>y</i></span><span><i>x</i></span></span> − <span class="fr"><span>1</span><span>2</span></span>ln(<i>x</i>²+<i>y</i>²) = <i>C</i></div>
+        <p>代入 <i>y</i>(1)=1：<i>C</i>= <span class="fr"><span>π</span><span>4</span></span> − <span class="fr"><span>1</span><span>2</span></span>ln 2。故特解满足</p>
+        <div class="formula">arctan <span class="fr"><span><i>y</i></span><span><i>x</i></span></span> − <span class="fr"><span>1</span><span>2</span></span>ln(<i>x</i>²+<i>y</i>²) = <span class="fr"><span>π</span><span>4</span></span> − <span class="fr"><span>1</span><span>2</span></span>ln 2　<span class="anno">（隐式解即可，不必硬解出 y）</span></div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">4. 一阶线性方程</h4>
+  <div class="fml">
+    <div class="row"><div class="l">标准型</div><div class="e">:</div><div class="r"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</div></div>
+    <div class="row"><div class="l">通解</div><div class="e">:</div><div class="r"><i>y</i> = <i>e</i><sup>−∫<i>P dx</i></sup> [ <i>C</i> + ∫ <i>Q</i>(<i>x</i>) <i>e</i><sup>∫<i>P dx</i></sup> <i>dx</i> ]</div></div>
+  </div>
+  <p>推导只用两步：两边乘 μ=<i>e</i><sup>∫<i>Pdx</i></sup>，左边恰好凑成 (μ<i>y</i>)′，再积分。<b>忘了公式就现推</b>，比死背稳。</p>
+  <div class="eg">
+    <span class="tag">例题 4.3　一阶线性（积分因子现推）</span>
+    <p>求解 <i>y</i>′−2<i>xy</i> = <i>xe</i><sup><i>x</i>²</sup>，<i>y</i>(0)=2。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><i>P</i>=−2<i>x</i>，μ=<i>e</i><sup>∫−2<i>x dx</i></sup>=<i>e</i><sup>−<i>x</i>²</sup>。两边乘 μ：</p>
+        <div class="fml">
+          <div class="row"><div class="l">(<i>y e</i><sup>−<i>x</i>²</sup>)′</div><div class="e">=</div><div class="r"><i>xe</i><sup><i>x</i>²</sup>·<i>e</i><sup>−<i>x</i>²</sup> = <i>x</i></div></div>
+          <div class="row"><div class="l"><i>y e</i><sup>−<i>x</i>²</sup></div><div class="e">=</div><div class="r"><span class="fr"><span><i>x</i>²</span><span>2</span></span> + <i>C</i>　⇒　<i>y</i> = <i>e</i><sup><i>x</i>²</sup>(<span class="fr"><span><i>x</i>²</span><span>2</span></span>+<i>C</i>)</div></div>
+        </div>
+        <p>由 <i>y</i>(0)=2 得 <i>C</i>=2：</p>
+        <div class="formula"><i>y</i> = <i>e</i><sup><i>x</i>²</sup>(<span class="fr"><span><i>x</i>²</span><span>2</span></span> + 2)</div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">5. 伯努利方程</h4>
+  <div class="fml">
+    <div class="row"><div class="l">标准型</div><div class="e">:</div><div class="r"><i>y</i>′ + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)<i>y<sup>n</sup></i>　(<i>n</i>≠0,1)</div></div>
+    <div class="row"><div class="l">令 <i>z</i>=<i>y</i><sup>1−<i>n</i></sup></div><div class="e">⇒</div><div class="r"><i>z</i>′ + (1−<i>n</i>)<i>P</i>(<i>x</i>)<i>z</i> = (1−<i>n</i>)<i>Q</i>(<i>x</i>)<span class="cm">变成关于 z 的一阶线性方程</span></div></div>
+  </div>
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    伯努利方程就是<b>「换了马甲」的线性方程</b>：右边多挂一个 <i>y<sup>n</sup></i>，把它除掉、再令 <i>z</i>=<i>y</i><sup>1−<i>n</i></sup>，马甲一脱就回到老熟人。
+  </div>
+  <div class="eg">
+    <span class="tag">例题 4.4　伯努利方程</span>
+    <p>求解 <i>y</i>′ + <span class="fr"><span>1</span><span><i>x</i></span></span><i>y</i> = <i>x</i>²<i>y</i>²。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><i>n</i>=2，令 <i>z</i>=<i>y</i><sup>−1</sup>，则 <i>z</i>′=−<i>y</i><sup>−2</sup><i>y</i>′。原方程两边除以 <i>y</i>²：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>y</i><sup>−2</sup><i>y</i>′ + <span class="fr"><span>1</span><span><i>x</i></span></span><i>y</i><sup>−1</sup></div><div class="e">=</div><div class="r"><i>x</i>²　⇒　−<i>z</i>′ + <span class="fr"><span>1</span><span><i>x</i></span></span><i>z</i> = <i>x</i>²　⇒　<i>z</i>′ − <span class="fr"><span>1</span><span><i>x</i></span></span><i>z</i> = −<i>x</i>²</div></div>
+          <div class="row"><div class="l">μ=<i>e</i><sup>∫−1/<i>x dx</i></sup>=<span class="fr"><span>1</span><span><i>x</i></span></span></div><div class="e">⇒</div><div class="r">(<span class="fr"><span><i>z</i></span><span><i>x</i></span></span>)′ = −<i>x</i>　⇒　<span class="fr"><span><i>z</i></span><span><i>x</i></span></span> = −<span class="fr"><span><i>x</i>²</span><span>2</span></span> + <i>C</i></div></div>
+          <div class="row"><div class="l"><i>z</i></div><div class="e">=</div><div class="r"><i>Cx</i> − <span class="fr"><span><i>x</i>³</span><span>2</span></span>　⇒　<i>y</i> = <span class="fr"><span>1</span><span><i>Cx</i>−<i>x</i>³/2</span></span> = <span class="fr"><span>2</span><span>2<i>Cx</i>−<i>x</i>³</span></span></div></div>
+        </div>
+        <p>另外 <i>y</i>=0 也是解（<i>n</i>&gt;0 时别漏）。</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">6. 两个「换个元就变简单」的题型</h4>
+  <h5 class="minor">(1) 可化为齐次：<i>y</i>′=<i>f</i>((<i>a</i><sub>1</sub><i>x</i>+<i>b</i><sub>1</sub><i>y</i>+<i>c</i><sub>1</sub>)/(<i>a</i><sub>2</sub><i>x</i>+<i>b</i><sub>2</sub><i>y</i>+<i>c</i><sub>2</sub>))</h5>
+  <ol class="steps">
+    <li>先解线性方程组 <i>a</i><sub>1</sub><i>x</i>+<i>b</i><sub>1</sub><i>y</i>+<i>c</i><sub>1</sub>=0, <i>a</i><sub>2</sub><i>x</i>+<i>b</i><sub>2</sub><i>y</i>+<i>c</i><sub>2</sub>=0，得交点 (<i>h</i>,<i>k</i>)。</li>
+    <li>令 <i>X</i>=<i>x</i>−<i>h</i>, <i>Y</i>=<i>y</i>−<i>k</i>，方程变成齐次 <i>dY</i>/<i>dX</i>=<i>f</i>((<i>a</i><sub>1</sub><i>X</i>+<i>b</i><sub>1</sub><i>Y</i>)/(<i>a</i><sub>2</sub><i>X</i>+<i>b</i><sub>2</sub><i>Y</i>))，再令 <i>u</i>=<i>Y</i>/<i>X</i>。</li>
+    <li>若两直线平行（行列式 <i>a</i><sub>1</sub><i>b</i><sub>2</sub>−<i>a</i><sub>2</sub><i>b</i><sub>1</sub>=0），则令 <i>u</i>=<i>a</i><sub>1</sub><i>x</i>+<i>b</i><sub>1</sub><i>y</i>，直接化为可分离。</li>
+  </ol>
+  <div class="eg">
+    <span class="tag">例题 4.5　平移化为齐次</span>
+    <p>求解 <i>y</i>′= <span class="fr"><span><i>x</i>+<i>y</i>−1</span><span><i>x</i>−<i>y</i>+3</span></span>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>解 <i>x</i>+<i>y</i>−1=0, <i>x</i>−<i>y</i>+3=0 得交点 (−1, 2)。令 <i>X</i>=<i>x</i>+1, <i>Y</i>=<i>y</i>−2，则</p>
+        <div class="formula"><span class="fr"><span><i>dY</i></span><span><i>dX</i></span></span> = <span class="fr"><span><i>X</i>+<i>Y</i></span><span><i>X</i>−<i>Y</i></span></span></div>
+        <p>与例题 4.2 同型，故通积分为</p>
+        <div class="formula">arctan <span class="fr"><span><i>Y</i></span><span><i>X</i></span></span> − <span class="fr"><span>1</span><span>2</span></span>ln(<i>X</i>²+<i>Y</i>²) = <i>C</i>　<span class="anno">即 arctan((y−2)/(x+1)) − ½ln((x+1)²+(y−2)²)=C</span></div>
+      </div>
+    </details>
+  </div>
+
+  <h5 class="minor">(2) 形如 <i>y</i>′=<i>f</i>(<i>ax</i>+<i>by</i>+<i>c</i>)：整体换元</h5>
+  <div class="eg">
+    <span class="tag">例题 4.6　整体换元</span>
+    <p>求解 <i>y</i>′=(<i>x</i>+<i>y</i>)²。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>u</i>=<i>x</i>+<i>y</i>，则 <i>u</i>′=1+<i>y</i>′=1+<i>u</i>²，分离变量：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><span class="fr"><span><i>du</i></span><span>1+<i>u</i>²</span></span> = <i>dx</i></div><div class="e">⇒</div><div class="r">arctan <i>u</i> = <i>x</i> + <i>C</i></div></div>
+          <div class="row"><div class="l"></div><div class="e">⇒</div><div class="r"><i>y</i> = tan(<i>x</i>+<i>C</i>) − <i>x</i></div></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <h5 class="minor">(3) 里卡蒂方程（了解，考试极少单独考）</h5>
+  <div class="formula"><i>y</i>′ = <i>P</i>(<i>x</i>) + <i>Q</i>(<i>x</i>)<i>y</i> + <i>R</i>(<i>x</i>)<i>y</i>²</div>
+  <p>若已知一个特解 <i>y</i><sub>1</sub>，令 <i>y</i>=<i>y</i><sub>1</sub>+<span class="fr"><span>1</span><span><i>z</i></span></span>，化为关于 <i>z</i> 的线性方程：</p>
+  <div class="formula"><i>z</i>′ + (<i>Q</i>+2<i>Ry</i><sub>1</sub>)<i>z</i> = −<i>R</i></div>
+
+  <div class="quiz">
+    <span class="tag">自测 4-1　（变量分离）</span>
+    <p>求解 <i>y</i>′= <i>e</i><sup><i>x</i>+<i>y</i></sup>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>e</i><sup>−<i>y</i></sup><i>dy</i>=<i>e</i><sup><i>x</i></sup><i>dx</i> ⇒ −<i>e</i><sup>−<i>y</i></sup>=<i>e</i><sup><i>x</i></sup>+<i>C</i>，即 <i>e</i><sup><i>x</i></sup>+<i>e</i><sup>−<i>y</i></sup>=<i>C</i>（<i>C</i>&gt;0）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 4-2　（齐次 + 初值）</span>
+    <p>求解 <i>y</i>′= <span class="fr"><span><i>y</i></span><span><i>x</i></span></span> + tan <span class="fr"><span><i>y</i></span><span><i>x</i></span></span>，<i>y</i>(1)= <span class="fr"><span>π</span><span>6</span></span>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>u</i>+<i>xu</i>′=<i>u</i>+tan <i>u</i> ⇒ cot <i>u du</i>=<i>dx</i>/<i>x</i> ⇒ ln|sin <i>u</i>|=ln|<i>x</i>|+<i>C</i> ⇒ sin(<i>y</i>/<i>x</i>)=<i>Cx</i>。代入 <i>x</i>=1, <i>y</i>=π/6：<i>C</i>=<span class="fr"><span>1</span><span>2</span></span>。故 sin(<i>y</i>/<i>x</i>)=<i>x</i>/2。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 4-3　（一阶线性）</span>
+    <p>求解 <i>xy</i>′+<i>y</i>=<i>x</i>³。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>写成 (<i>xy</i>)′=<i>x</i>³ ⇒ <i>xy</i>=<span class="fr"><span><i>x</i>⁴</span><span>4</span></span>+<i>C</i> ⇒ <i>y</i>=<span class="fr"><span><i>x</i>³</span><span>4</span></span>+<span class="fr"><span><i>C</i></span><span><i>x</i></span></span>（<i>x</i>≠0）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 4-4　（伯努利）</span>
+    <p>求解 <i>y</i>′−<i>y</i>=<i>e<sup>x</sup></i><i>y</i>²。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>n</i>=2，<i>z</i>=<i>y</i><sup>−1</sup>，得 <i>z</i>′+<i>z</i>=−<i>e<sup>x</sup></i>。μ=<i>e<sup>x</sup></i>，(<i>ze<sup>x</sup></i>)′=−<i>e</i><sup>2<i>x</i></sup> ⇒ <i>ze<sup>x</sup></i>=−<span class="fr"><span>1</span><span>2</span></span><i>e</i><sup>2<i>x</i></sup>+<i>C</i> ⇒ <i>z</i>=<i>Ce</i><sup>−<i>x</i></sup>−<span class="fr"><span>1</span><span>2</span></span><i>e<sup>x</sup></i>。故</p>
+      <div class="formula"><i>y</i> = <span class="fr"><span>1</span><span><i>Ce</i><sup>−<i>x</i></sup>−½<i>e<sup>x</sup></i></span></span>　<span class="anno">（另 <i>y</i>=0 也是解）</span></div>
+    </div>
+  </details>
+
+  <div class="tip">
+    <span class="lbl">这一节的检查清单</span>
+    ① 除法前先看会不会除以 0（丢常数解）；② 齐次换元后别忘了把 <i>u</i> 换回 <i>y</i>/<i>x</i>；③ 线性方程先把 <i>y</i>′ 的系数化为 1 再读 <i>P</i>(<i>x</i>)；④ 伯努利先判断 <i>n</i>，<i>n</i>=0 是线性、<i>n</i>=1 是线性，都别用错换元。
+  </div>
+</section>
+
+<!-- ================= 05 隐式方程·奇解·包络 ================= -->
+<section class="chapter" id="ch5">
+  <div class="ch-head">
+    <span class="badge">05</span>
+    <h3>一阶隐式方程、奇解与包络</h3>
+    <span class="heat">必考 · 复习提纲第②条</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>隐式方程 <i>F</i>(<i>x</i>,<i>y</i>,<i>p</i>)=0（<i>p</i>=<i>y</i>′）的解不出 <i>p</i> 时，就把 <i>p</i> 当参数；对 <i>x</i> 求导后总会降成关于 <i>p</i> 的方程。</b>
+    而克莱罗方程 <i>y</i>=<i>xp</i>+<i>f</i>(<i>p</i>) 是送分题：通解把 <i>p</i> 换成 <i>C</i>，奇解由「再对 <i>p</i> 求导」消去 <i>p</i>。
+  </div>
+
+  <h4 class="sub">1. 一阶隐式方程的四种处理套路</h4>
+  <table class="tb">
+    <thead><tr><th style="width:22%">形式</th><th style="width:34%">做法</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>可解出 <i>y</i>：<i>y</i>=<i>f</i>(<i>x</i>,<i>p</i>)</td><td>两边对 <i>x</i> 求导：<i>p</i>=<i>f<sub>x</sub></i>+<i>f<sub>p</sub></i><span class="fr"><span><i>dp</i></span><span><i>dx</i></span></span></td><td>得到 <i>x</i> 与 <i>p</i> 的方程，解出 <i>x</i>=<i>x</i>(<i>p</i>) 或 <i>p</i>=<i>p</i>(<i>x</i>)</td></tr>
+      <tr><td>可解出 <i>x</i>：<i>x</i>=<i>f</i>(<i>y</i>,<i>p</i>)</td><td>把 <i>y</i> 当自变量：<span class="fr"><span>1</span><span><i>p</i></span></span>=<i>f<sub>y</sub></i>+<i>f<sub>p</sub></i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span></td><td>注意 <i>dx</i>/<i>dy</i>=1/<i>p</i></td></tr>
+      <tr><td>不显含 <i>y</i>：<i>F</i>(<i>x</i>,<i>p</i>)=0</td><td>参数化 <i>x</i>=φ(<i>t</i>), <i>p</i>=ψ(<i>t</i>)；<i>dy</i>=<i>p dx</i> 积分</td><td>曲线积分：<i>y</i>=∫ψ(<i>t</i>)φ′(<i>t</i>)<i>dt</i>+<i>C</i></td></tr>
+      <tr><td>不显含 <i>x</i>：<i>F</i>(<i>y</i>,<i>p</i>)=0</td><td>参数化 <i>y</i>=φ(<i>t</i>), <i>p</i>=ψ(<i>t</i>)；<i>dx</i>=<i>dy</i>/<i>p</i> 积分</td><td><i>x</i>=∫φ′(<i>t</i>)/ψ(<i>t</i>)<i>dt</i>+<i>C</i></td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">2. 克莱罗（Clairaut）方程</h4>
+  <div class="formula"><i>y</i> = <i>x p</i> + <i>f</i>(<i>p</i>),　<i>p</i> = <i>y</i>′</div>
+  <p>两边对 <i>x</i> 求导：<i>p</i>=<i>p</i>+<i>x p</i>′+<i>f</i>′(<i>p</i>)<i>p</i>′ ⇒ (<i>x</i>+<i>f</i>′(<i>p</i>))<i>p</i>′=0。</p>
+  <div class="fml">
+    <div class="row"><div class="l"><i>p</i>′=0</div><div class="e">⇒</div><div class="r"><b>通解</b>：<i>y</i> = <i>Cx</i> + <i>f</i>(<i>C</i>)<span class="cm">一族直线</span></div></div>
+    <div class="row"><div class="l"><i>x</i>+<i>f</i>′(<i>p</i>)=0</div><div class="e">⇒</div><div class="r"><b>奇解</b>：<i>x</i> = −<i>f</i>′(<i>p</i>),　<i>y</i> = <i>f</i>(<i>p</i>) − <i>p f</i>′(<i>p</i>)<span class="cm">消去 p 得曲线，是直线族的包络</span></div></div>
+  </div>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    把通解 <i>y</i>=<i>Cx</i>+<i>f</i>(<i>C</i>) 看成<b>一摞可以滑动的直线</b>；奇解就是这些直线「一层层贴出来」的那条<b>包络线（信封的边缘）</b>。
+    在包络上每一点，奇解曲线恰好和某一条直线相切——这就是它为什么也是解，却又不能由某一个 <i>C</i> 得到。
+  </div>
+
+  <h4 class="sub">3. 奇解与包络：判别式怎么用</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:23%">概念</th><th>定义 / 求法</th></tr></thead>
+    <tbody>
+      <tr><td>奇解</td><td>本身是方程的解，但<b>在它的每一点都有通解的另一条积分曲线与之相切</b>，且不包含在通解中（不能由通解取特殊 <i>C</i> 得到）</td></tr>
+      <tr><td>包络</td><td>与曲线族 <i>y</i>=φ(<i>x</i>,<i>C</i>) 中每条曲线都相切的曲线。求法：联立 <i>y</i>=φ(<i>x</i>,<i>C</i>) 与 ∂φ/∂<i>C</i>=0 消去 <i>C</i></td></tr>
+      <tr><td><i>p</i>-判别式</td><td>从 <i>F</i>(<i>x</i>,<i>y</i>,<i>p</i>)=0 与 <i>F<sub>p</sub></i>(<i>x</i>,<i>y</i>,<i>p</i>)=0 消去 <i>p</i>，得到曲线 <i>y</i>=ψ(<i>x</i>)（候选奇解）</td></tr>
+      <tr><td><i>C</i>-判别式</td><td>从通解 Φ(<i>x</i>,<i>y</i>,<i>C</i>)=0 与 ∂Φ/∂<i>C</i>=0 消去 <i>C</i>（候选包络）</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">
+    <span class="lbl">判别式求出的曲线不一定是奇解！必须验三条</span>
+    ① <b>是解</b>：代回原方程成立；② <b>不在通解里</b>：不是某个 <i>C</i> 的特例；③ <b>相切</b>：每点处与通解中某条曲线有相同斜率。三条都过才是奇解，否则只是「判别式曲线」。
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 5.1　克莱罗方程（标准必考）</span>
+    <p>求解 <i>y</i> = <i>x p</i> + <i>p</i>²，并判断是否有奇解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">求导</div><div class="e">:</div><div class="r"><i>p</i> = <i>p</i> + <i>x p</i>′ + 2<i>p p</i>′　⇒　(<i>x</i>+2<i>p</i>)<i>p</i>′ = 0</div></div>
+          <div class="row"><div class="l"><i>p</i>′=0</div><div class="e">⇒</div><div class="r">通解 <i>y</i> = <i>Cx</i> + <i>C</i>²</div></div>
+          <div class="row"><div class="l"><i>x</i>+2<i>p</i>=0</div><div class="e">⇒</div><div class="r"><i>p</i> = −<span class="fr"><span><i>x</i></span><span>2</span></span>,　<i>y</i> = <i>x</i>(−<span class="fr"><span><i>x</i></span><span>2</span></span>) + <span class="fr"><span><i>x</i>²</span><span>4</span></span> = −<span class="fr"><span><i>x</i>²</span><span>4</span></span></div></div>
+        </div>
+        <p><b>验证奇解：</b><i>y</i>=−<i>x</i>²/4，<i>y</i>′=−<i>x</i>/2，代入右边 <i>x p</i>+<i>p</i>²=−<i>x</i>²/2+<i>x</i>²/4=−<i>x</i>²/4 ✓；它不是直线族 <i>y</i>=<i>Cx</i>+<i>C</i>² 中任何一条；且与直线 <i>y</i>=<i>Cx</i>+<i>C</i>² 相切于 <i>x</i>=−2<i>C</i>（方程 <i>Cx</i>+<i>C</i>²=−<i>x</i>²/4 恰有重根）。故</p>
+        <div class="formula">通解：<i>y</i> = <i>Cx</i> + <i>C</i>²；　奇解：<i>y</i> = −<span class="fr"><span><i>x</i>²</span><span>4</span></span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 5.2　可解出 y（参数解）</span>
+    <p>求解 <i>y</i> = <i>x</i> + <i>p</i>²。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>对 <i>x</i> 求导：<i>p</i> = 1 + 2<i>p</i><span class="fr"><span><i>dp</i></span><span><i>dx</i></span></span>。</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>p</i>≠1 时</div><div class="e">:</div><div class="r"><span class="fr"><span><i>dx</i></span><span><i>dp</i></span></span> = <span class="fr"><span>2<i>p</i></span><span><i>p</i>−1</span></span> = 2 + <span class="fr"><span>2</span><span><i>p</i>−1</span></span>　⇒　<i>x</i> = 2<i>p</i> + 2ln|<i>p</i>−1| + <i>C</i></div></div>
+          <div class="row"><div class="l"></div><div class="e">:</div><div class="r"><i>y</i> = <i>x</i> + <i>p</i>² = 2<i>p</i> + 2ln|<i>p</i>−1| + <i>C</i> + <i>p</i>²<span class="cm">参数形式的通解（p 为参数）</span></div></div>
+          <div class="row"><div class="l"><i>p</i>=1</div><div class="e">⇒</div><div class="r"><i>y</i> = <i>x</i> + 1<span class="cm">被除掉的线性特解，单独补回</span></div></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 5.3　不显含 x 的参数法 + 奇解</span>
+    <p>求解 <i>p</i>² = 4<i>y</i>，并找出奇解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>取参数 <i>p</i>：<i>y</i>=<span class="fr"><span><i>p</i>²</span><span>4</span></span>，<i>dy</i>=<span class="fr"><span><i>p</i></span><span>2</span></span><i>dp</i>。由 <i>dx</i>=<i>dy</i>/<i>p</i>=<span class="fr"><span>1</span><span>2</span></span><i>dp</i> 得 <i>x</i>=<span class="fr"><span><i>p</i></span><span>2</span></span>+<i>C</i>，即 <i>p</i>=2(<i>x</i>−<i>C</i>)。</p>
+        <div class="formula">通解：<i>y</i> = (<i>x</i>−<i>C</i>)²</div>
+        <p>再看 <i>y</i>=0：它显然是解，且不是任何 <i>C</i> 对应的抛物线（每条抛物线在 <i>x</i>=<i>C</i> 处与 <i>y</i>=0 相切）。它就是 <i>p</i>-判别式 <i>F</i>=<i>p</i>²−4<i>y</i>=0, <i>F<sub>p</sub></i>=2<i>p</i>=0 消去 <i>p</i> 的结果。</p>
+        <div class="formula">奇解：<i>y</i> = 0　<span class="anno">（包络）</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 5-1　（克莱罗）</span>
+    <p>求解 <i>y</i> = <i>x p</i> + <span class="fr"><span>1</span><span><i>p</i></span></span>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>求导得 (<i>x</i>−1/<i>p</i>²)<i>p</i>′=0。通解 <i>y</i>=<i>Cx</i>+1/<i>C</i>；奇解由 <i>x</i>=1/<i>p</i>², <i>y</i>=1/<i>p</i>+1/<i>p</i>=2/<i>p</i> 消去 <i>p</i>：<i>p</i>=2/<i>y</i>, <i>x</i>=<i>y</i>²/4 ⇒ <i>y</i>²=4<i>x</i>（抛物线）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 5-2　（判别式）</span>
+    <p>求 <i>y</i>=<i>xp</i>+√(1+<i>p</i>²) 的通解与奇解。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>通解 <i>y</i>=<i>Cx</i>+√(1+<i>C</i>²)；奇解由 <i>x</i>+<i>p</i>/√(1+<i>p</i>²)=0 得 <i>p</i>=−<i>x</i>/√(1−<i>x</i>²)（|x|&lt;1），代回得 <i>y</i>=√(1−<i>x</i>²)，即单位圆 <i>x</i>²+<i>y</i>²=1。</p>
+    </div>
+  </details>
+
+  <div class="tip">
+    <span class="lbl">隐式方程题的一句话套路</span>
+    「解出 <i>y</i> 就求导，解出 <i>x</i> 就把 <i>y</i> 当自变量；都不显就参数化；看到 <i>y</i>=<i>xp</i>+<i>f</i>(<i>p</i>) 直接写通解 + 奇解。」
+  </div>
+</section>
+
+<!-- ================= 06 应用建模 ================= -->
+<section class="chapter" id="ch6">
+  <div class="ch-head">
+    <span class="badge">06</span>
+    <h3>应用建模：三类经典文字题</h3>
+    <span class="heat">常考 · 8 分小题</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>文字题只有一个动作：把「变化率 = 输入 − 输出」翻译成一阶方程。</b>
+    期末最常考三类：冷却（牛顿冷却定律）、混合（盐水浓度）、人口（Logistic）。
+  </div>
+
+  <table class="tb sm">
+    <thead><tr><th style="width:18%">模型</th><th style="width:40%">微分方程</th><th>解 / 关键点</th></tr></thead>
+    <tbody>
+      <tr><td>牛顿冷却</td><td><span class="fr"><span><i>dT</i></span><span><i>dt</i></span></span>=−<i>k</i>(<i>T</i>−<i>T</i><sub>a</sub>)</td><td><i>T</i>−<i>T</i><sub>a</sub>=(<i>T</i><sub>0</sub>−<i>T</i><sub>a</sub>)<i>e</i><sup>−<i>kt</i></sup>，<i>k</i>&gt;0</td></tr>
+      <tr><td>混合（体积不变）</td><td><span class="fr"><span><i>dQ</i></span><span><i>dt</i></span></span>=<i>c</i><sub>in</sub><i>r</i> − <span class="fr"><span><i>r</i></span><span><i>V</i></span></span><i>Q</i></td><td>一阶线性；平衡浓度 <i>c</i><sub>in</sub>；时间常数 <i>V</i>/<i>r</i></td></tr>
+      <tr><td>Logistic 人口</td><td><span class="fr"><span><i>dP</i></span><span><i>dt</i></span></span>=<i>rP</i>(1−<span class="fr"><span><i>P</i></span><span><i>K</i></span></span>)</td><td><i>P</i>=<span class="fr"><span><i>K</i></span><span>1+<i>Ce</i><sup>−<i>rt</i></sup></span></span>，<i>K</i> 为环境容量</td></tr>
+      <tr><td>几何（切线/法线）</td><td>由「切线上截距」「曲边梯形面积」列式</td><td>先画图，把条件写成含 <i>y</i>, <i>y</i>′ 的等式</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eg">
+    <span class="tag">例题 6.1　冷却定律</span>
+    <p>一杯 100℃ 的咖啡放在 20℃ 的房间里，10 分钟后降到 60℃。问多久降到 30℃？</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l"><i>T</i>−20</div><div class="e">=</div><div class="r">80<i>e</i><sup>−<i>kt</i></sup><span class="cm">由 T(0)=100</span></div></div>
+          <div class="row"><div class="l"><i>T</i>(10)=60</div><div class="e">⇒</div><div class="r">40=80<i>e</i><sup>−10<i>k</i></sup> ⇒ <i>e</i><sup>−10<i>k</i></sup>=<span class="fr"><span>1</span><span>2</span></span> ⇒ <i>k</i>=<span class="fr"><span>ln 2</span><span>10</span></span></div></div>
+          <div class="row"><div class="l"><i>T</i>=30</div><div class="e">⇒</div><div class="r">10=80<i>e</i><sup>−<i>kt</i></sup> ⇒ <i>e</i><sup><i>kt</i></sup>=8 ⇒ <i>t</i>=<span class="fr"><span>ln 8</span><span><i>k</i></span></span>=30 分钟</div></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 6.2　混合问题</span>
+    <p>水箱容积 300 L，初始装纯水。以 10 L/min 注入浓度 0.5 kg/L 的盐水，同时以 10 L/min 排出混合液（体积不变）。求 <i>t</i> 时刻箱内盐量 <i>Q</i>(<i>t</i>)。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l"><i>Q</i>′</div><div class="e">=</div><div class="r">0.5×10 − <span class="fr"><span>10</span><span>300</span></span><i>Q</i> = 5 − <span class="fr"><span><i>Q</i></span><span>30</span></span>，<i>Q</i>(0)=0</div></div>
+          <div class="row"><div class="l">通解</div><div class="e">:</div><div class="r"><i>Q</i> = 150 + <i>Ce</i><sup>−<i>t</i>/30</sup>；初值 ⇒ <i>C</i>=−150</div></div>
+        </div>
+        <div class="formula"><i>Q</i>(<i>t</i>) = 150(1 − <i>e</i><sup>−<i>t</i>/30</sup>) kg　<span class="anno">（t→∞ 时趋于 150 kg，正好是饱和盐量 0.5×300）</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 6.3　Logistic</span>
+    <p>求解 <i>P</i>′=rP(1−P/K)，<i>P</i>(0)=P<sub>0</sub>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>分离变量：<span class="fr"><span><i>dP</i></span><span><i>P</i>(1−<i>P</i>/<i>K</i>)</span></span>=<i>r dt</i>，部分分式 <span class="fr"><span>1</span><span><i>P</i>(1−<i>P</i>/<i>K</i>)</span></span>=<span class="fr"><span>1</span><span><i>P</i></span></span>+<span class="fr"><span>1/<i>K</i></span><span>1−<i>P</i>/<i>K</i></span></span>。</p>
+        <div class="formula">ln<span class="fr"><span><i>P</i></span><span><i>K</i>−<i>P</i></span></span> = <i>rt</i> + <i>C</i>　⇒　<i>P</i>(<i>t</i>) = <span class="fr"><span><i>K</i></span><span>1 + <i>Ce</i><sup>−<i>rt</i></sup></span></span>,　<i>C</i> = <span class="fr"><span><i>K</i>−<i>P</i><sub>0</sub></span><span><i>P</i><sub>0</sub></span></span></div>
+        <p>结论：<i>P</i> 单调趋于 <i>K</i>，在 <i>P</i>=<i>K</i>/2 时增长最快（S 形曲线拐点）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 6-1　（几何建模）</span>
+    <p>曲线上任一点 <i>P</i>(<i>x</i>,<i>y</i>) 处的切线斜率等于该点横坐标与纵坐标之比，且曲线过 (1,2)，求曲线方程。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>条件即 <i>y</i>′=<i>x</i>/<i>y</i>，所以 <i>y dy</i>=<i>x dx</i>，积分得 <i>y</i>²−<i>x</i>²=<i>C</i>；过 (1,2) 得 <i>C</i>=3，故 <i>y</i>²−<i>x</i>²=3（取 <i>y</i>&gt;0 分支）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 6-2　（冷却）</span>
+    <p>一个物体在 25℃ 环境中从 80℃ 开始冷却，20 分钟后为 50℃。求它的温度降到 35℃ 需要多久？</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>T</i>−25=55<i>e</i><sup>−<i>kt</i></sup>；由 <i>T</i>(20)=50 得 <i>e</i><sup>−20<i>k</i></sup>=<span class="fr"><span>25</span><span>55</span></span>=<span class="fr"><span>5</span><span>11</span></span>。降到 35℃ 时 <i>e</i><sup>−<i>kt</i></sup>=<span class="fr"><span>10</span><span>55</span></span>=<span class="fr"><span>2</span><span>11</span></span>，故</p>
+      <div class="formula"><i>t</i> = 20·<span class="fr"><span>ln(11/2)</span><span>ln(11/5)</span></span> = 20·<span class="fr"><span>1.705</span><span>0.788</span></span> ≈ 43.2 分钟</div>
+    </div>
+  </details>
+
+  <div class="warn">
+    <span class="lbl">建模题易错</span>
+    ① 冷却题忘记把环境温度 <i>T</i><sub>a</sub> 写进方程；② 混合题把排出的浓度写成初始浓度（应为 <i>Q</i>(<i>t</i>)/<i>V</i>）；③ 初值条件漏写或代错；④ 最后不回答问题（「多久」要给时间，「多少」要给单位）。
+  </div>
+</section>
+
+<!-- ================= 07 存在唯一性 ================= -->
+<section class="chapter" id="ch7">
+  <div class="ch-head">
+    <span class="badge">07</span>
+    <h3>解的存在唯一性定理与解的延拓</h3>
+    <span class="heat">必考 · 复习提纲第③条 · 证明题主场</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>Picard 定理 =「连续 + 对 <i>y</i> 满足 Lipschitz」⇒ 初值问题在小区间上存在唯一解；证明 =「逐次逼近 + 压缩（积分估计）」。</b>
+    考试不要求背完整证明，但要会写迭代、会做误差估计、会用 Gronwall 不等式证唯一性。
+  </div>
+
+  <h4 class="sub">1. Picard 存在唯一性定理</h4>
+  <p>考虑初值问题</p>
+  <div class="formula"><span class="fr"><span><i>dy</i></span><span><i>dx</i></span></span> = <i>f</i>(<i>x</i>,<i>y</i>),　<i>y</i>(<i>x</i><sub>0</sub>) = <i>y</i><sub>0</sub></div>
+  <p>在矩形 <i>R</i>: |<i>x</i>−<i>x</i><sub>0</sub>|≤<i>a</i>, |<i>y</i>−<i>y</i><sub>0</sub>|≤<i>b</i> 上，设 <i>f</i> 满足：</p>
+  <ol class="steps">
+    <li><b>连续性</b>：<i>f</i>(<i>x</i>,<i>y</i>) 在 <i>R</i> 上连续；记 <i>M</i>=max<sub><i>R</i></sub>|<i>f</i>|。</li>
+    <li><b>Lipschitz 条件</b>：存在常数 <i>L</i>&gt;0，使 |<i>f</i>(<i>x</i>,<i>y</i><sub>1</sub>)−<i>f</i>(<i>x</i>,<i>y</i><sub>2</sub>)| ≤ <i>L</i>|<i>y</i><sub>1</sub>−<i>y</i><sub>2</sub>| 对一切 (<i>x</i>,<i>y</i><sub>1</sub>),(<i>x</i>,<i>y</i><sub>2</sub>)∈<i>R</i> 成立。</li>
+  </ol>
+  <p>则初值问题在 |<i>x</i>−<i>x</i><sub>0</sub>|≤<i>h</i> 上有<b>唯一</b>解，其中</p>
+  <div class="formula"><i>h</i> = min(<i>a</i>, <span class="fr"><span><i>b</i></span><span><i>M</i></span></span>)</div>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    <b>Lipschitz 条件就是「斜率不能太疯」</b>：<i>y</i> 稍微挪一点，<i>f</i> 的值最多按比例挪一点，不会突然跳变。
+    如果 <i>f</i> 在 <i>y</i> 方向像悬崖一样陡（例如 √<i>y</i> 在 0 附近导数爆炸），两条从同一点出发的曲线就可能「分叉」，唯一性就没了。
+  </div>
+
+  <h4 class="sub">2. Picard 逐次逼近与误差估计</h4>
+  <div class="fml">
+    <div class="row"><div class="l">迭代格式</div><div class="e">:</div><div class="r">φ<sub>0</sub>(<i>x</i>)≡<i>y</i><sub>0</sub>,　φ<sub><i>n</i>+1</sub>(<i>x</i>)=<i>y</i><sub>0</sub>+∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup><i>f</i>(<i>s</i>,φ<sub><i>n</i></sub>(<i>s</i>))<i>ds</i></div></div>
+    <div class="row"><div class="l">两步相邻误差</div><div class="e">:</div><div class="r">|φ<sub><i>n</i></sub>(<i>x</i>)−φ<sub><i>n</i>−1</sub>(<i>x</i>)| ≤ <span class="fr"><span><i>M L</i><sup><i>n</i>−1</sup></span><span><i>n</i>!</span></span>|<i>x</i>−<i>x</i><sub>0</sub>|<sup><i>n</i></sup></div></div>
+    <div class="row"><div class="l">第 <i>n</i> 次近似误差</div><div class="e">:</div><div class="r">|φ<sub><i>n</i></sub>(<i>x</i>)−φ(<i>x</i>)| ≤ <span class="fr"><span><i>M</i></span><span><i>L</i></span></span>·<span class="fr"><span>(<i>L</i>|<i>x</i>−<i>x</i><sub>0</sub>|)<sup><i>n</i>+1</sup></span><span>(<i>n</i>+1)!</span></span><i>e</i><sup><i>L</i>|<i>x</i>−<i>x</i><sub>0</sub>|</sup><span class="cm">考试写这个或课本等价形式</span></div></div>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 7.1　Picard 迭代（教材标准例）</span>
+    <p>用逐次逼近求 <i>y</i>′=2<i>xy</i>, <i>y</i>(0)=1 的近似解，并写出一般项。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">φ<sub>0</sub></div><div class="e">=</div><div class="r">1</div></div>
+          <div class="row"><div class="l">φ<sub>1</sub></div><div class="e">=</div><div class="r">1 + ∫<sub>0</sub><sup><i>x</i></sup>2<i>s</i>·1 <i>ds</i> = 1 + <i>x</i>²</div></div>
+          <div class="row"><div class="l">φ<sub>2</sub></div><div class="e">=</div><div class="r">1 + ∫<sub>0</sub><sup><i>x</i></sup>2<i>s</i>(1+<i>s</i>²)<i>ds</i> = 1 + <i>x</i>² + <span class="fr"><span><i>x</i>⁴</span><span>2</span></span></div></div>
+          <div class="row"><div class="l">φ<sub>3</sub></div><div class="e">=</div><div class="r">1 + ∫<sub>0</sub><sup><i>x</i></sup>2<i>s</i>(1+<i>s</i>²+<span class="fr"><span><i>s</i>⁴</span><span>2</span></span>)<i>ds</i> = 1 + <i>x</i>² + <span class="fr"><span><i>x</i>⁴</span><span>2</span></span> + <span class="fr"><span><i>x</i>⁶</span><span>6</span></span></div></div>
+        </div>
+        <p>归纳得 φ<sub><i>n</i></sub>(<i>x</i>)=Σ<sub><i>k</i>=0</sub><sup><i>n</i></sup> <i>x</i><sup>2<i>k</i></sup>/<i>k</i>! → <i>e</i><sup><i>x</i>²</sup>（真正的解）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 7.2　用 Gronwall 证唯一性（必背套路）</span>
+    <p>设 <i>f</i> 对 <i>y</i> 满足 Lipschitz 条件，证明初值问题解唯一。</p>
+    <details class="fold">
+      <summary>看证明</summary>
+      <div class="body">
+        <p>设 <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub> 是同一初值问题的两个解，令 <i>u</i>(<i>x</i>)=|<i>y</i><sub>1</sub>(<i>x</i>)−<i>y</i><sub>2</sub>(<i>x</i>)|。由积分方程</p>
+        <div class="formula"><i>u</i>(<i>x</i>) ≤ ∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup>|<i>f</i>(<i>s</i>,<i>y</i><sub>1</sub>(<i>s</i>))−<i>f</i>(<i>s</i>,<i>y</i><sub>2</sub>(<i>s</i>))|<i>ds</i> ≤ <i>L</i>∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup><i>u</i>(<i>s</i>)<i>ds</i></div>
+        <p>反复迭代得 <i>u</i>(<i>x</i>) ≤ <i>u</i><sub>max</sub>·<i>L</i><sup><i>n</i></sup>|<i>x</i>−<i>x</i><sub>0</sub>|<sup><i>n</i></sup>/<i>n</i>! → 0（<i>n</i>→∞），故 <i>u</i>(<i>x</i>)≡0，<i>y</i><sub>1</sub>≡<i>y</i><sub>2</sub>。</p>
+        <p><b>Gronwall 引理</b>：若 <i>u</i>(<i>x</i>)≥0 且 <i>u</i>(<i>x</i>)≤<i>a</i>+∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup><i>b</i>(<i>s</i>)<i>u</i>(<i>s</i>)<i>ds</i>，则 <i>u</i>(<i>x</i>)≤<i>a</i>·exp(∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup><i>b</i>(<i>s</i>)<i>ds</i>)。本题 <i>a</i>=0，故 <i>u</i>≡0。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 7.3　误差估计与迭代次数</span>
+    <p>取 <i>y</i>′=<i>y</i>, <i>y</i>(0)=1，在 |<i>x</i>|≤1 上用 Picard 迭代，问 <i>n</i> 至少取多少才能保证误差不超过 10<sup>−4</sup>？</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>此时 <i>M</i>=max|<i>y</i>|=1（在 |<i>x</i>|≤1, |<i>y</i>−1|≤1 上取 <i>M</i>=2 也可），<i>L</i>=1，<i>h</i>=1。取 <i>M</i>=2 代入：</p>
+        <div class="formula">|φ<sub><i>n</i></sub>(<i>x</i>)−<i>e<sup>x</sup></i>| ≤ <span class="fr"><span>2·1<sup><i>n</i>+1</sup>·<i>e</i></span><span>(<i>n</i>+1)!</span></span> = <span class="fr"><span>2<i>e</i></span><span>(<i>n</i>+1)!</span></span></div>
+        <p>要求 2<i>e</i>/(<i>n</i>+1)! &lt; 10<sup>−4</sup>：<i>n</i>=6 时 2<i>e</i>/7!≈1.08×10<sup>−3</sup> 太大；<i>n</i>=7 时 2<i>e</i>/8!≈1.35×10<sup>−4</sup>；<i>n</i>=8 时 2<i>e</i>/9!≈1.5×10<sup>−5</sup> &lt; 10<sup>−4</sup>。故至少 <b><i>n</i>=8</b>。（若把矩形取小些使 <i>M</i>=1，则 <i>n</i>=7 即可；答题时写明你用的 <i>M</i> 与 <i>L</i> 即可。）</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. Peano 存在定理与欧拉折线（了解证明思想）</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:24%">定理</th><th style="width:36%">条件</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>Picard</td><td><i>f</i> 连续 + 对 <i>y</i> Lipschitz</td><td>局部解<b>存在且唯一</b></td></tr>
+      <tr><td>Peano</td><td><i>f</i> 连续（去掉 Lipschitz）</td><td>局部解<b>存在</b>（可能不唯一）</td></tr>
+      <tr><td>Osgood</td><td>|f(x,y₁)−f(x,y₂)| ≤ ω(|y₁−y₂|) 且 ∫dy/ω(y)=∞</td><td>唯一性仍成立（Lipschitz 的推广）</td></tr>
+    </tbody>
+  </table>
+  <p><b>Peano 的证明工具是欧拉折线</b>：把区间等分，沿斜率 <i>f</i>(<i>x<sub>i</sub></i>,<i>y<sub>i</sub></i>) 一段段折线前进；折线族一致有界且等度连续，由 Ascoli–Arzelà 定理抽出子列收敛到解。考试问到「欧拉折线」能写出这两句即可。</p>
+
+  <h4 class="sub">4. 解的延拓与比较定理</h4>
+  <div class="fml">
+    <div class="row"><div class="l">延拓</div><div class="e">:</div><div class="r">局部解可一路延拓到<b>饱和解</b>，其存在区间为开区间 (α,β)<span class="cm">称为最大存在区间</span></div></div>
+    <div class="row"><div class="l">边界行为</div><div class="e">:</div><div class="r">当 <i>x</i>→β<sup>−</sup>（或 α<sup>+</sup>）时，解要么趋于无穷，要么趋于区域边界；不能「停在半空」</div></div>
+    <div class="row"><div class="l">整体存在充分条件</div><div class="e">:</div><div class="r">|<i>f</i>(<i>x</i>,<i>y</i>)| ≤ <i>A</i> + <i>B</i>|<i>y</i>|<span class="cm">线性增长 ⇒ 解对一切 x 存在（不爆破）</span></div></div>
+  </div>
+  <div class="eg">
+    <span class="tag">例题 7.4　有限时间爆破</span>
+    <p>求解 <i>y</i>′=<i>y</i>², <i>y</i>(0)=1，并说明最大存在区间。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>分离变量：−<span class="fr"><span>1</span><span><i>y</i></span></span>=<i>x</i>+<i>C</i>，由 <i>y</i>(0)=1 得 <i>C</i>=−1，故</p>
+        <div class="formula"><i>y</i> = <span class="fr"><span>1</span><span>1−<i>x</i></span></span>　<span class="anno">最大存在区间为 (−∞, 1)</span></div>
+        <p><i>x</i>→1<sup>−</sup> 时 <i>y</i>→+∞，解在有限点爆破，不能延拓过 <i>x</i>=1。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">比较定理（证明题工具）</span>
+    若 <i>f</i>(<i>x</i>,<i>y</i>) ≤ <i>g</i>(<i>x</i>,<i>y</i>)，<i>y</i>(<i>x</i><sub>0</sub>)=<i>z</i>(<i>x</i><sub>0</sub>)，则 <i>y</i>(<i>x</i>) ≤ <i>z</i>(<i>x</i>)（<i>x</i>≥<i>x</i><sub>0</sub>，在共同存在区间上）。
+    用它可一眼推出：若 <i>y</i>′≤<i>ky</i> 且 <i>y</i>(<i>x</i><sub>0</sub>)=<i>y</i><sub>0</sub>，则 <i>y</i>≤<i>y</i><sub>0</sub><i>e</i><sup><i>k</i>(<i>x</i>−<i>x</i><sub>0</sub>)</sup>。
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 7-1　（Picard 迭代）</span>
+    <p>写出 <i>y</i>′=<i>x</i>+<i>y</i>, <i>y</i>(0)=0 的 φ<sub>0</sub>, φ<sub>1</sub>, φ<sub>2</sub>, φ<sub>3</sub>，并猜测解。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>φ<sub>0</sub>=0；φ<sub>1</sub>=∫<sub>0</sub><sup>x</sup><i>s ds</i>=<i>x</i>²/2；φ<sub>2</sub>=∫<sub>0</sub><sup>x</sup>(<i>s</i>+<i>s</i>²/2)<i>ds</i>=<i>x</i>²/2+<i>x</i>³/6；φ<sub>3</sub>=<i>x</i>²/2+<i>x</i>³/6+<i>x</i>⁴/24。猜 <i>y</i>=<i>e<sup>x</sup></i>−1−<i>x</i>（验证：<i>y</i>′=<i>e<sup>x</sup></i>−1=<i>x</i>+<i>y</i> ✓）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 7-2　（验证 Lipschitz）</span>
+    <p>判断 <i>f</i>(<i>x</i>,<i>y</i>)=√(1+<i>y</i>²) 在全平面是否满足 Lipschitz 条件，并说明对 <i>y</i>′=√(1+<i>y</i>²) 初值问题解是否整体存在。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>|√(1+<i>y</i><sub>1</sub>²)−√(1+<i>y</i><sub>2</sub>²)|=|∫<sub><i>y</i><sub>2</sub></sub><sup><i>y</i><sub>1</sub></sup> <i>s</i>/√(1+<i>s</i>²)<i>ds</i>| ≤ |<i>y</i><sub>1</sub>−<i>y</i><sub>2</sub>|，故 <i>L</i>=1。又 |<i>f</i>| ≤ 1+|<i>y</i>|（线性增长），所以任一初值的解都在整个 <b>ℝ</b> 上存在。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 08 高阶线性方程一般理论 ================= -->
+<section class="chapter" id="ch8">
+  <div class="ch-head">
+    <span class="badge">08</span>
+    <h3>高阶线性方程的一般理论</h3>
+    <span class="heat">理解即可 · 为第 09–10 节铺路</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b><i>n</i> 阶线性齐次方程的解构成 <i>n</i> 维线性空间；<i>n</i> 个线性无关的解（Wronskian 行列式不为 0）就是「基」，通解是它们的线性组合。</b>
+    非齐次通解 = 齐次通解 + 一个特解。
+  </div>
+
+  <h4 class="sub">1. 解的结构（线性叠加原理）</h4>
+  <div class="fml">
+    <div class="row"><div class="l">齐次方程 <i>L</i>[<i>y</i>]=0</div><div class="e">:</div><div class="r"><i>y</i> = <i>C</i><sub>1</sub><i>y</i><sub>1</sub> + <i>C</i><sub>2</sub><i>y</i><sub>2</sub> + … + <i>C<sub>n</sub>y<sub>n</sub></i><span class="cm">y₁,…,yₙ 为基本解组（线性无关）</span></div></div>
+    <div class="row"><div class="l">非齐次 <i>L</i>[<i>y</i>]=<i>f</i>(<i>x</i>)</div><div class="e">:</div><div class="r"><i>y</i> = ȳ + <i>y</i>*<span class="cm">ȳ 为对应齐次通解，y* 为任一特解</span></div></div>
+    <div class="row"><div class="l">叠加原理</div><div class="e">:</div><div class="r"><i>L</i>[<i>y</i><sub>1</sub>]=<i>f</i><sub>1</sub>, <i>L</i>[<i>y</i><sub>2</sub>]=<i>f</i><sub>2</sub> ⇒ <i>L</i>[<i>y</i><sub>1</sub>+<i>y</i><sub>2</sub>]=<i>f</i><sub>1</sub>+<i>f</i><sub>2</sub></div></div>
+  </div>
+  <p>其中线性算子 <i>L</i>[<i>y</i>]=<i>y</i><sup>(<i>n</i>)</sup>+<i>a</i><sub>1</sub>(<i>x</i>)<i>y</i><sup>(<i>n</i>−1)</sup>+…+<i>a<sub>n</sub></i>(<i>x</i>)<i>y</i>，系数 <i>a<sub>i</sub></i>(<i>x</i>) 连续。</p>
+
+  <h4 class="sub">2. Wronskian 行列式与线性无关判别</h4>
+  <div class="formula"><i>W</i>(<i>x</i>) = det<span class="mat"><table><tr><td><i>y</i><sub>1</sub></td><td><i>y</i><sub>2</sub></td><td>…</td><td><i>y<sub>n</sub></i></td></tr><tr><td><i>y</i><sub>1</sub>′</td><td><i>y</i><sub>2</sub>′</td><td>…</td><td><i>y<sub>n</sub></i>′</td></tr><tr><td>⋮</td><td>⋮</td><td></td><td>⋮</td></tr><tr><td><i>y</i><sub>1</sub><sup>(<i>n</i>−1)</sup></td><td><i>y</i><sub>2</sub><sup>(<i>n</i>−1)</sup></td><td>…</td><td><i>y<sub>n</sub></i><sup>(<i>n</i>−1)</sup></td></tr></table></span></div>
+  <div class="fml">
+    <div class="row"><div class="l">判别</div><div class="e">:</div><div class="r"><i>y</i><sub>1</sub>,…,<i>y<sub>n</sub></i> 线性相关 ⇔ <i>W</i>(<i>x</i>)≡0；线性无关 ⇔ <i>W</i>(<i>x</i>)≠0（只须验<b>某一点</b>）</div></div>
+    <div class="row"><div class="l">Abel 公式</div><div class="e">:</div><div class="r"><i>W</i>(<i>x</i>) = <i>W</i>(<i>x</i><sub>0</sub>)·exp(−∫<sub><i>x</i><sub>0</sub></sub><sup><i>x</i></sup><i>a</i><sub>1</sub>(<i>s</i>)<i>ds</i>)<span class="cm">W 要么处处为 0，要么处处非 0</span></div></div>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 8.1　Wronskian + 初值问题</span>
+    <p>验证 <i>e<sup>x</sup></i>, <i>e</i><sup>2<i>x</i></sup> 是 <i>y</i>″−3<i>y</i>′+2<i>y</i>=0 的基本解组，并求满足 <i>y</i>(0)=1, <i>y</i>′(0)=0 的特解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>特征方程 <i>r</i>²−3<i>r</i>+2=(<i>r</i>−1)(<i>r</i>−2)=0，<i>e<sup>x</sup></i>, <i>e</i><sup>2<i>x</i></sup> 都是解。</p>
+        <div class="formula"><i>W</i> = det<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td><i>e</i><sup>2<i>x</i></sup></td></tr><tr><td><i>e<sup>x</sup></i></td><td>2<i>e</i><sup>2<i>x</i></sup></td></tr></table></span> = 2<i>e</i><sup>3<i>x</i></sup>−<i>e</i><sup>3<i>x</i></sup> = <i>e</i><sup>3<i>x</i></sup> ≠ 0</div>
+        <p>故线性无关，通解 <i>y</i>=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>。代初值：<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub>=1，<i>C</i><sub>1</sub>+2<i>C</i><sub>2</sub>=0 ⇒ <i>C</i><sub>1</sub>=2, <i>C</i><sub>2</sub>=−1。</p>
+        <div class="formula"><i>y</i> = 2<i>e<sup>x</sup></i> − <i>e</i><sup>2<i>x</i></sup></div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. 已知一个特解时的降阶公式</h4>
+  <p>对二阶齐次方程 <i>y</i>″+<i>P</i>(<i>x</i>)<i>y</i>′+<i>Q</i>(<i>x</i>)<i>y</i>=0，若已知非零解 <i>y</i><sub>1</sub>，则第二个线性无关解为</p>
+  <div class="formula"><i>y</i><sub>2</sub>(<i>x</i>) = <i>y</i><sub>1</sub>(<i>x</i>) ∫ <span class="fr"><span>1</span><span><i>y</i><sub>1</sub>²(<i>x</i>)</span></span> <i>e</i><sup>−∫<i>P</i>(<i>x</i>)<i>dx</i></sup> <i>dx</i></div>
+  <p>推导：令 <i>y</i>=<i>y</i><sub>1</sub><i>v</i>，代入后 <i>v</i>′ 的方程是一阶线性/可分离，解出 <i>v</i> 即可。</p>
+
+  <div class="eg">
+    <span class="tag">例题 8.2　已知特解求另一解</span>
+    <p>已知 <i>y</i><sub>1</sub>=<i>x</i> 是 <i>x</i>²<i>y</i>″+<i>xy</i>′−<i>y</i>=0 的解，求其通解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>化为标准型：<i>y</i>″+<span class="fr"><span>1</span><span><i>x</i></span></span><i>y</i>′−<span class="fr"><span>1</span><span><i>x</i>²</span></span><i>y</i>=0，<i>P</i>=1/<i>x</i>，<i>e</i><sup>−∫<i>Pdx</i></sup>=<i>e</i><sup>−ln<i>x</i></sup>=1/<i>x</i>。</p>
+        <div class="formula"><i>y</i><sub>2</sub> = <i>x</i>∫<span class="fr"><span>1/<i>x</i></span><span><i>x</i>²</span></span><i>dx</i> = <i>x</i>∫<i>x</i><sup>−3</sup><i>dx</i> = −<span class="fr"><span>1</span><span>2<i>x</i></span></span></div>
+        <p>取 <i>y</i><sub>2</sub>=1/<i>x</i>，通解 <i>y</i>=<i>C</i><sub>1</sub><i>x</i>+<i>C</i><sub>2</sub>/<i>x</i>（<i>x</i>≠0）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 8-1　（Wronskian）</span>
+    <p>验证 1, cos <i>x</i>, sin <i>x</i> 是 <i>y</i>‴+<i>y</i>′=0 的基本解组，并写出通解。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>三者都是解。在 <i>x</i>=0 处 <i>W</i>=det[[1,1,0],[0,0,1],[0,−1,0]]=1≠0，故线性无关。通解 <i>y</i>=<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub>cos <i>x</i>+<i>C</i><sub>3</sub>sin <i>x</i>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 8-2　（降阶）</span>
+    <p>已知 <i>y</i><sub>1</sub>=<i>x</i> 是 <i>y</i>″−<span class="fr"><span>2</span><span><i>x</i></span></span><i>y</i>′+<span class="fr"><span>2</span><span><i>x</i>²</span></span><i>y</i>=0 的解，求通解。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>P</i>=−2/<i>x</i>，<i>e</i><sup>−∫<i>Pdx</i></sup>=<i>e</i><sup>2ln|<i>x</i>|</sup>=<i>x</i>²。故 <i>y</i><sub>2</sub>=<i>x</i>∫<span class="fr"><span><i>x</i>²</span><span><i>x</i>²</span></span><i>dx</i>=<i>x</i>²。通解 <i>y</i>=<i>C</i><sub>1</sub><i>x</i>+<i>C</i><sub>2</sub><i>x</i>²。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 09 常系数高阶线性方程 ================= -->
+<section class="chapter" id="ch9">
+  <div class="ch-head">
+    <span class="badge">09</span>
+    <h3>常系数高阶线性方程</h3>
+    <span class="heat">必考核心 · 两道大题的体量</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>把 <i>y</i><sup>(<i>k</i>)</sup> 换成 <i>r<sup>k</sup></i> 得到特征方程；解齐次看根（单根 → 指数，重根 → 多乘 <i>x</i>，复根 → 指数×三角）；解非齐次看 <i>f</i>(<i>x</i>)：三类标准型用待定系数，其余用常数变易。</b>
+  </div>
+
+  <h4 class="sub">1. 常系数齐次：特征根三种情形</h4>
+  <div class="formula"><i>y</i><sup>(<i>n</i>)</sup> + <i>a</i><sub>1</sub><i>y</i><sup>(<i>n</i>−1)</sup> + … + <i>a<sub>n</sub></i><i>y</i> = 0　⟷　<i>P</i>(<i>r</i>) = <i>r<sup>n</sup></i> + <i>a</i><sub>1</sub><i>r</i><sup><i>n</i>−1</sup> + … + <i>a<sub>n</sub></i> = 0</div>
+  <table class="tb">
+    <thead><tr><th style="width:26%">特征根情形</th><th style="width:32%">对应的线性无关解</th><th>通解里怎么写</th></tr></thead>
+    <tbody>
+      <tr><td>相异实根 <i>r</i><sub>1</sub>,…,<i>r<sub>n</sub></i></td><td><i>e</i><sup><i>r</i><sub>1</sub><i>x</i></sup>, …, <i>e</i><sup><i>r<sub>n</sub>x</i></sup></td><td>Σ <i>C<sub>i</sub></i><i>e</i><sup><i>r<sub>i</sub>x</i></sup></td></tr>
+      <tr><td>实根 <i>r</i> 为 <i>m</i> 重根</td><td><i>e</i><sup><i>rx</i></sup>, <i>xe</i><sup><i>rx</i></sup>, …, <i>x</i><sup><i>m</i>−1</sup><i>e</i><sup><i>rx</i></sup></td><td>(<i>C</i><sub>0</sub>+<i>C</i><sub>1</sub><i>x</i>+…+<i>C</i><sub><i>m</i>−1</sub><i>x</i><sup><i>m</i>−1</sup>)<i>e</i><sup><i>rx</i></sup></td></tr>
+      <tr><td>共轭复根 α±iβ（各 <i>m</i> 重）</td><td><i>e</i><sup>α<i>x</i></sup>cos β<i>x</i>, <i>e</i><sup>α<i>x</i></sup>sin β<i>x</i>（重根再依次乘 <i>x</i>,…,<i>x</i><sup><i>m</i>−1</sup>）</td><td><i>e</i><sup>α<i>x</i></sup>[<i>P</i><sub><i>m</i>−1</sub>(<i>x</i>)cos β<i>x</i> + <i>Q</i><sub><i>m</i>−1</sub>(<i>x</i>)sin β<i>x</i>]<br><span style="font-size:.82em;color:var(--ink-faint)">其中 <i>P</i>, <i>Q</i> 为次数 ≤ <i>m</i>−1 的多项式</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    <b>特征根就是「系统的固有频率/衰减率」</b>：实根 1、2 像两种不同速度的指数增长；重根像「两个一模一样的模式」，需要乘 <i>x</i> 才能凑出第二个独立解；复根 α±iβ 就是「会振荡」的指数（<i>e</i><sup>α<i>x</i></sup> 管振幅涨落，cos/sin 管来回摆）。
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.1　相异实根 + 初值</span>
+    <p>求解 <i>y</i>″−3<i>y</i>′+2<i>y</i>=0，<i>y</i>(0)=1, <i>y</i>′(0)=0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>(<i>r</i>−1)(<i>r</i>−2)=0 ⇒ <i>r</i>=1,2，通解 <i>y</i>=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>。代初值 <i>C</i><sub>1</sub>+<i>C</i><sub>2</sub>=1, <i>C</i><sub>1</sub>+2<i>C</i><sub>2</sub>=0 ⇒ <i>C</i><sub>1</sub>=2, <i>C</i><sub>2</sub>=−1。</p>
+        <div class="formula"><i>y</i> = 2<i>e<sup>x</sup></i> − <i>e</i><sup>2<i>x</i></sup></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.2　三重实根</span>
+    <p>求解 <i>y</i>‴−3<i>y</i>″+3<i>y</i>′−<i>y</i>=0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>特征方程 <i>r</i>³−3<i>r</i>²+3<i>r</i>−1=(<i>r</i>−1)³=0，<i>r</i>=1 为三重根。</p>
+        <div class="formula"><i>y</i> = (<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub><i>x</i> + <i>C</i><sub>3</sub><i>x</i>²)<i>e<sup>x</sup></i></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.3　二重共轭复根</span>
+    <p>求解 <i>y</i>⁗+2<i>y</i>″+<i>y</i>=0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>特征方程 <i>r</i>⁴+2<i>r</i>²+1=(<i>r</i>²+1)²=0 ⇒ <i>r</i>=±i 各二重。每个复根贡献 cos <i>x</i>, sin <i>x</i> 及 <i>x</i>cos <i>x</i>, <i>x</i>sin <i>x</i>：</p>
+        <div class="formula"><i>y</i> = (<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)cos <i>x</i> + (<i>C</i><sub>3</sub>+<i>C</i><sub>4</sub><i>x</i>)sin <i>x</i></div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">2. 常系数非齐次：待定系数法</h4>
+  <p>只考两类右端 <i>f</i>(<i>x</i>)（板书复习课原话）：</p>
+  <table class="tb">
+    <thead><tr><th style="width:27%"><i>f</i>(<i>x</i>) 形式</th><th style="width:32%">设特解 <i>y</i>*</th><th>其中 <i>k</i> 怎么定</th></tr></thead>
+    <tbody>
+      <tr><td><i>P<sub>m</sub></i>(<i>x</i>)<i>e</i><sup>λ<i>x</i></sup></td><td><i>x<sup>k</sup> Q<sub>m</sub></i>(<i>x</i>)<i>e</i><sup>λ<i>x</i></sup>，<i>Q<sub>m</sub></i> 与 <i>P<sub>m</sub></i> 同次</td><td><i>k</i> = λ 作为特征根的重数（不是根：<i>k</i>=0；单根：<i>k</i>=1；二重：<i>k</i>=2）</td></tr>
+      <tr><td><i>e</i><sup>α<i>x</i></sup>[<i>P<sub>l</sub></i>(<i>x</i>)cos β<i>x</i> + <i>Q<sub>n</sub></i>(<i>x</i>)sin β<i>x</i>]</td><td><i>x<sup>k</sup>e</i><sup>α<i>x</i></sup>[<i>R<sub>m</sub></i>(<i>x</i>)cos β<i>x</i> + <i>S<sub>m</sub></i>(<i>x</i>)sin β<i>x</i>]</td><td><i>m</i>=max(<i>l</i>,<i>n</i>)；<i>k</i> = α+iβ 作为特征根的重数（0、1、2）</td></tr>
+    </tbody>
+  </table>
+  <div class="tip">
+    <span class="lbl">「共振」口诀</span>
+    右端的指数 λ（或 α+iβ）<b>恰好是特征根</b>时，原设的特解会与齐次解「重合」，必须乘 <i>x</i>（重根就乘 <i>x</i>²）。
+    物理上就是<b>共振</b>：驱动力频率等于系统固有频率，振幅按 <i>x</i> 涨上去。
+  </div>
+  <p>若 <i>f</i>=<i>f</i><sub>1</sub>+<i>f</i><sub>2</sub>，拆开分别求特解再相加（叠加原理）。</p>
+
+  <div class="eg">
+    <span class="tag">例题 9.4　单根情形（非共振）</span>
+    <p>求解 <i>y</i>″−3<i>y</i>′+2<i>y</i>=3<i>e<sup>x</sup></i>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>齐次通解 ȳ=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>（<i>r</i>=1,2）。λ=1 是单根 ⇒ <i>k</i>=1，设 <i>y</i>*=<i>Axe<sup>x</sup></i>。代入：</p>
+        <div class="formula"><i>y</i>*″−3<i>y</i>*′+2<i>y</i>* = <i>A</i>[<i>e<sup>x</sup></i>(<i>x</i>+2) − 3<i>e<sup>x</sup></i>(<i>x</i>+1) + 2<i>xe<sup>x</sup></i>] = −<i>Ae<sup>x</sup></i> = 3<i>e<sup>x</sup></i> ⇒ <i>A</i>=−3</div>
+        <p>（也可用算子：令 <i>y</i>=<i>e<sup>x</sup>u</i>，则 (<i>D</i>−1)(<i>D</i>−2)<i>e<sup>x</sup>u</i>=<i>e<sup>x</sup>D</i>(<i>D</i>−1)<i>u</i>；<i>u</i>=<i>Ax</i> 时为 −<i>Ae<sup>x</sup></i>。）</p>
+        <div class="formula"><i>y</i> = <i>C</i><sub>1</sub><i>e<sup>x</sup></i> + <i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup> − 3<i>xe<sup>x</sup></i></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.5　二重根共振（乘 x²）</span>
+    <p>求解 <i>y</i>″−2<i>y</i>′+<i>y</i>=<i>e<sup>x</sup></i>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>特征方程 (<i>r</i>−1)²=0，ȳ=(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)<i>e<sup>x</sup></i>。λ=1 是二重根 ⇒ <i>k</i>=2，设 <i>y</i>*=<i>Ax</i>²<i>e<sup>x</sup></i>。</p>
+        <div class="formula">(<i>D</i>−1)²(<i>Ax</i>²<i>e<sup>x</sup></i>) = <i>e<sup>x</sup></i>·<i>D</i>²(<i>Ax</i>²) = 2<i>Ae<sup>x</sup></i> = <i>e<sup>x</sup></i> ⇒ <i>A</i>=<span class="fr"><span>1</span><span>2</span></span></div>
+        <div class="formula"><i>y</i> = (<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)<i>e<sup>x</sup></i> + <span class="fr"><span>1</span><span>2</span></span><i>x</i>²<i>e<sup>x</sup></i></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.6　三角右端共振</span>
+    <p>求解 <i>y</i>″+<i>y</i>=sin <i>x</i>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>ȳ=<i>C</i><sub>1</sub>cos <i>x</i>+<i>C</i><sub>2</sub>sin <i>x</i>；α+iβ=i 是单根 ⇒ <i>k</i>=1，设 <i>y</i>*=<i>x</i>(<i>A</i>cos <i>x</i>+<i>B</i>sin <i>x</i>)。</p>
+        <div class="formula">(<i>D</i>²+1)<i>y</i>* = 2(−<i>A</i>sin <i>x</i>+<i>B</i>cos <i>x</i>) = sin <i>x</i> ⇒ <i>A</i>=−<span class="fr"><span>1</span><span>2</span></span>, <i>B</i>=0</div>
+        <div class="formula"><i>y</i> = <i>C</i><sub>1</sub>cos <i>x</i> + <i>C</i><sub>2</sub>sin <i>x</i> − <span class="fr"><span><i>x</i></span><span>2</span></span>cos <i>x</i></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 9.7　多项式 × 指数（一般待定）</span>
+    <p>求解 <i>y</i>″−3<i>y</i>′+2<i>y</i>=<i>xe<sup>x</sup></i>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>λ=1 单根，<i>P</i><sub>1</sub>(<i>x</i>)=<i>x</i> 一次 ⇒ 设 <i>y</i>*=<i>x</i>(<i>Ax</i>+<i>B</i>)<i>e<sup>x</sup></i>。用算子：<i>y</i>=<i>e<sup>x</sup>u</i>，</p>
+        <div class="formula">(<i>D</i>−1)(<i>D</i>−2)(<i>e<sup>x</sup>u</i>) = <i>e<sup>x</sup></i>·<i>D</i>(<i>D</i>−1)<i>u</i> = <i>e<sup>x</sup></i>[<i>u</i>″−<i>u</i>′]</div>
+        <p>取 <i>u</i>=<i>Ax</i>²+<i>Bx</i>：<i>u</i>′=2<i>Ax</i>+<i>B</i>，<i>u</i>″=2<i>A</i>，故 <i>e<sup>x</sup></i>[(2<i>A</i>−<i>B</i>)−2<i>Ax</i>]=<i>xe<sup>x</sup></i> ⇒ −2<i>A</i>=1 ⇒ <i>A</i>=−1/2，2<i>A</i>−<i>B</i>=0 ⇒ <i>B</i>=−1。</p>
+        <div class="formula"><i>y</i>* = <i>x</i>(−<span class="fr"><span><i>x</i></span><span>2</span></span>−1)<i>e<sup>x</sup></i>,　<i>y</i> = <i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>−<span class="fr"><span><i>x</i>²+2<i>x</i></span><span>2</span></span><i>e<sup>x</sup></i></div>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. 常数变易法（右端「不是标准型」时的万能钥匙）</h4>
+  <p>对 <i>y</i>″+<i>P</i>(<i>x</i>)<i>y</i>′+<i>Q</i>(<i>x</i>)<i>y</i>=<i>f</i>(<i>x</i>)，设齐次基本解组 <i>y</i><sub>1</sub>,<i>y</i><sub>2</sub>，令 <i>y</i>*=<i>C</i><sub>1</sub>(<i>x</i>)<i>y</i><sub>1</sub>+<i>C</i><sub>2</sub>(<i>x</i>)<i>y</i><sub>2</sub>，则</p>
+  <div class="fml">
+    <div class="row"><div class="l"><i>C</i><sub>1</sub>′</div><div class="e">=</div><div class="r">−<span class="fr"><span><i>y</i><sub>2</sub><i>f</i></span><span><i>W</i></span></span></div></div>
+    <div class="row"><div class="l"><i>C</i><sub>2</sub>′</div><div class="e">=</div><div class="r"><span class="fr"><span><i>y</i><sub>1</sub><i>f</i></span><span><i>W</i></span></span></div></div>
+    <div class="row"><div class="l">即</div><div class="e">:</div><div class="r"><i>y</i>* = −<i>y</i><sub>1</sub>∫<span class="fr"><span><i>y</i><sub>2</sub><i>f</i></span><span><i>W</i></span></span><i>dx</i> + <i>y</i><sub>2</sub>∫<span class="fr"><span><i>y</i><sub>1</sub><i>f</i></span><span><i>W</i></span></span><i>dx</i><span class="cm">W = y₁y₂′−y₁′y₂</span></div></div>
+  </div>
+  <div class="eg">
+    <span class="tag">例题 9.8　板书原题：f(x)=1/cos x</span>
+    <p>求解 <i>y</i>″+<i>y</i>=<span class="fr"><span>1</span><span>cos <i>x</i></span></span>。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><i>y</i><sub>1</sub>=cos <i>x</i>, <i>y</i><sub>2</sub>=sin <i>x</i>, <i>W</i>=cos²<i>x</i>+sin²<i>x</i>=1。故</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>C</i><sub>1</sub>′</div><div class="e">=</div><div class="r">−sin <i>x</i>·<span class="fr"><span>1</span><span>cos <i>x</i></span></span> = −tan <i>x</i>　⇒　<i>C</i><sub>1</sub> = ln|cos <i>x</i>|</div></div>
+          <div class="row"><div class="l"><i>C</i><sub>2</sub>′</div><div class="e">=</div><div class="r">cos <i>x</i>·<span class="fr"><span>1</span><span>cos <i>x</i></span></span> = 1　⇒　<i>C</i><sub>2</sub> = <i>x</i></div></div>
+        </div>
+        <div class="formula"><i>y</i> = <i>C</i><sub>1</sub>cos <i>x</i> + <i>C</i><sub>2</sub>sin <i>x</i> + cos <i>x</i>·ln|cos <i>x</i>| + <i>x</i>sin <i>x</i></div>
+        <p>（注意 ∫−tan <i>x dx</i>=ln|cos <i>x</i>|，符号别丢。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 9-1　（齐次·重根）</span>
+    <p>求解 <i>y</i>″−4<i>y</i>′+4<i>y</i>=0。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body"><p>(<i>r</i>−2)²=0 ⇒ <i>y</i>=(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>)<i>e</i><sup>2<i>x</i></sup>。</p></div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 9-2　（待定系数·单根）</span>
+    <p>求解 <i>y</i>″+3<i>y</i>′+2<i>y</i>=<i>e</i><sup>−<i>x</i></sup>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>根 −1,−2；λ=−1 单根 ⇒ <i>y</i>*=<i>Axe</i><sup>−<i>x</i></sup>。代入得 <i>A</i>=1，故 <i>y</i>=<i>C</i><sub>1</sub><i>e</i><sup>−<i>x</i></sup>+<i>C</i><sub>2</sub><i>e</i><sup>−2<i>x</i></sup>+<i>xe</i><sup>−<i>x</i></sup>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 9-3　（三角共振）</span>
+    <p>求解 <i>y</i>″+<i>y</i>=cos <i>x</i>。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>设 <i>y</i>*=<i>x</i>(<i>A</i>cos <i>x</i>+<i>B</i>sin <i>x</i>)，(<i>D</i>²+1)<i>y</i>*=2(−<i>A</i>sin <i>x</i>+<i>B</i>cos <i>x</i>)=cos <i>x</i> ⇒ <i>B</i>=1/2, <i>A</i>=0，<i>y</i>=<i>C</i><sub>1</sub>cos <i>x</i>+<i>C</i><sub>2</sub>sin <i>x</i>+½<i>x</i>sin <i>x</i>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 9-4　（常数变易）</span>
+    <p>求解 <i>y</i>″+<i>y</i>=tan <i>x</i>（常数变易练习）。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>y</i><sub>1</sub>=cos <i>x</i>, <i>y</i><sub>2</sub>=sin <i>x</i>, <i>W</i>=1；<i>C</i><sub>1</sub>′=−sin <i>x</i>tan <i>x</i>=−(sec <i>x</i>−cos <i>x</i>) ⇒ <i>C</i><sub>1</sub>=−ln|sec <i>x</i>+tan <i>x</i>|+sin <i>x</i>；<i>C</i><sub>2</sub>′=cos <i>x</i>tan <i>x</i>=sin <i>x</i> ⇒ <i>C</i><sub>2</sub>=−cos <i>x</i>。特解 <i>y</i>*=−cos <i>x</i>ln|sec <i>x</i>+tan <i>x</i>|。通解 <i>y</i>=<i>C</i><sub>1</sub>cos <i>x</i>+<i>C</i><sub>2</sub>sin <i>x</i>−cos <i>x</i>ln|sec <i>x</i>+tan <i>x</i>|。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 10 降阶·变系数·欧拉方程 ================= -->
+<section class="chapter" id="ch10">
+  <div class="ch-head">
+    <span class="badge">10</span>
+    <h3>降阶法、变系数方程与欧拉方程</h3>
+    <span class="heat">必考 · 复习提纲第④⑤条</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>变系数方程没有万能特征方程，只有三件武器：缺 <i>y</i> 或 <i>x</i> 就直接降阶；已知一个特解就降阶求第二个；长得像 <i>x</i><sup>2</sup><i>y</i>″+<i>a</i><sub>1</sub><i>xy</i>′+<i>a</i><sub>2</sub><i>y</i>=0 就是欧拉方程，令 <i>x</i>=<i>e<sup>t</sup></i> 变回常系数。</b>
+    再不行就上第 13 节的幂级数。
+  </div>
+
+  <h4 class="sub">1. 可降阶的高阶方程</h4>
+  <table class="tb">
+    <thead><tr><th style="width:24%">缺什么</th><th style="width:34%">换元</th><th>化成一阶后</th></tr></thead>
+    <tbody>
+      <tr><td>缺 <i>y</i>：<i>y</i>″=<i>f</i>(<i>x</i>,<i>y</i>′)</td><td><i>p</i>=<i>y</i>′，则 <i>y</i>″=<i>p</i>′</td><td><i>p</i>′=f(<i>x</i>,<i>p</i>)（关于 <i>x</i>,<i>p</i>）</td></tr>
+      <tr><td>缺 <i>x</i>：<i>y</i>″=<i>f</i>(<i>y</i>,<i>y</i>′)</td><td><i>p</i>=<i>y</i>′，则 <i>y</i>″=<i>p</i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span></td><td><i>p</i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span>=f(<i>y</i>,<i>p</i>)（关于 <i>y</i>,<i>p</i>）</td></tr>
+      <tr><td>一般 <i>y</i><sup>(<i>n</i>)</sup>=<i>f</i>(<i>x</i>,<i>y</i>′,…,<i>y</i><sup>(<i>n</i>−1)</sup>)</td><td><i>p</i>=<i>y</i>′，<i>p</i><sup>(<i>n</i>−1)</sup>=<i>y</i><sup>(<i>n</i>)</sup></td><td>关于 <i>p</i> 的 <i>n</i>−1 阶方程</td></tr>
+    </tbody>
+  </table>
+  <p><b>口诀：缺谁就令 <i>p</i> 等于 <i>y</i>′，缺 <i>x</i> 时把 <i>y</i> 当自变量（乘 <i>dp</i>/<i>dy</i>）。</b></p>
+
+  <div class="eg">
+    <span class="tag">例题 10.1　缺 y 型</span>
+    <p>求解 <i>y</i>″=1+<i>y</i>′²。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>p</i>=<i>y</i>′，则 <i>p</i>′=1+<i>p</i>²，分离变量：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><span class="fr"><span><i>dp</i></span><span>1+<i>p</i>²</span></span>=<i>dx</i></div><div class="e">⇒</div><div class="r">arctan <i>p</i> = <i>x</i>+<i>C</i><sub>1</sub> ⇒ <i>p</i> = tan(<i>x</i>+<i>C</i><sub>1</sub>)</div></div>
+          <div class="row"><div class="l"><i>y</i></div><div class="e">=</div><div class="r">∫tan(<i>x</i>+<i>C</i><sub>1</sub>)<i>dx</i> + <i>C</i><sub>2</sub> = −ln|cos(<i>x</i>+<i>C</i><sub>1</sub>)| + <i>C</i><sub>2</sub></div></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 10.2　缺 x 型</span>
+    <p>求解 <i>yy</i>″=<i>y</i>′²。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>p</i>=<i>y</i>′，则 <i>y</i>″=<i>p</i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span>，代入：<i>yp</i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span>=<i>p</i>²。</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>p</i>≠0 时</div><div class="e">:</div><div class="r"><span class="fr"><span><i>dp</i></span><span><i>p</i></span></span>=<span class="fr"><span><i>dy</i></span><span><i>y</i></span></span> ⇒ <i>p</i>=<i>C</i><sub>1</sub><i>y</i></div></div>
+          <div class="row"><div class="l"></div><div class="e">⇒</div><div class="r"><i>y</i>′=<i>C</i><sub>1</sub><i>y</i> ⇒ <i>y</i>=<i>C</i><sub>2</sub><i>e</i><sup><i>C</i><sub>1</sub><i>x</i></sup></div></div>
+        </div>
+        <p><i>p</i>=0 时 <i>y</i>=const，已包含在 <i>C</i><sub>1</sub>=0 中。</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">2. 欧拉（Euler）方程</h4>
+  <div class="formula"><i>x<sup>n</sup>y</i><sup>(<i>n</i>)</sup> + <i>a</i><sub>1</sub><i>x</i><sup><i>n</i>−1</sup><i>y</i><sup>(<i>n</i>−1)</sup> + … + <i>a</i><sub>n</sub><i>y</i> = 0　(<i>x</i>≠0)</div>
+  <p><b>解法一（直接试 <i>y</i>=<i>x<sup>m</sup></i>）</b>：以二阶 <i>x</i>²<i>y</i>″+<i>a</i><sub>1</sub><i>xy</i>′+<i>a</i><sub>2</sub><i>y</i>=0 为例，代入得</p>
+  <div class="formula"><i>m</i>(<i>m</i>−1) + <i>a</i><sub>1</sub><i>m</i> + <i>a</i><sub>2</sub> = 0</div>
+  <table class="tb sm">
+    <thead><tr><th style="width:24%">根 <i>m</i> 的情形</th><th>通解（<i>x</i>&gt;0；<i>x</i>&lt;0 时把 <i>x</i> 换成 |<i>x</i>|）</th></tr></thead>
+    <tbody>
+      <tr><td>相异实根 <i>m</i><sub>1</sub>, <i>m</i><sub>2</sub></td><td><i>C</i><sub>1</sub>|<i>x</i>|<sup><i>m</i><sub>1</sub></sup> + <i>C</i><sub>2</sub>|<i>x</i>|<sup><i>m</i><sub>2</sub></sup></td></tr>
+      <tr><td>二重实根 <i>m</i></td><td>|<i>x</i>|<sup><i>m</i></sup>(<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub>ln|<i>x</i>|)</td></tr>
+      <tr><td>共轭复根 α±iβ</td><td>|<i>x</i>|<sup>α</sup>[<i>C</i><sub>1</sub>cos(β ln|<i>x</i>|) + <i>C</i><sub>2</sub>sin(β ln|<i>x</i>|)]</td></tr>
+    </tbody>
+  </table>
+  <p><b>解法二（换元 <i>x</i>=<i>e<sup>t</sup></i>）</b>：记 <i>D</i>=<i>d</i>/<i>dt</i>，则</p>
+  <div class="formula"><i>xy</i>′ = <i>Dy</i>,　<i>x</i>²<i>y</i>″ = <i>D</i>(<i>D</i>−1)<i>y</i>,　<i>x</i>³<i>y</i>‴ = <i>D</i>(<i>D</i>−1)(<i>D</i>−2)<i>y</i></div>
+  <p>代入后变成<b>常系数线性方程</b>（关于 <i>t</i>），解完再把 <i>t</i>=ln|<i>x</i>| 换回。<b>非齐次欧拉方程推荐用解法二</b>，右端 <i>x</i><sup>k</sup> 会变成 <i>e</i><sup><i>kt</i></sup>。</p>
+
+  <div class="eg">
+    <span class="tag">例题 10.3　欧拉方程（二重根）</span>
+    <p>求解 <i>x</i>²<i>y</i>″−3<i>xy</i>′+4<i>y</i>=0。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="formula"><i>m</i>(<i>m</i>−1) − 3<i>m</i> + 4 = <i>m</i>²−4<i>m</i>+4 = (<i>m</i>−2)² = 0</div>
+        <p><i>m</i>=2 二重根，故</p>
+        <div class="formula"><i>y</i> = <i>x</i>²(<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub>ln|<i>x</i>|)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 10.4　非齐次欧拉方程（换 x=e<sup>t</sup>）</span>
+    <p>求解 <i>x</i>²<i>y</i>″−<i>xy</i>′+<i>y</i>=<i>x</i>（<i>x</i>&gt;0）。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>x</i>=<i>e<sup>t</sup></i>，则 <i>x</i>²<i>y</i>″=<i>Y</i>″−<i>Y</i>′，<i>xy</i>′=<i>Y</i>′（<i>Y</i>(<i>t</i>)=<i>y</i>(<i>e<sup>t</sup></i>)），方程化为</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>Y</i>″−2<i>Y</i>′+<i>Y</i></div><div class="e">=</div><div class="r"><i>e<sup>t</sup></i></div></div>
+          <div class="row"><div class="l">齐次</div><div class="e">:</div><div class="r">(<i>r</i>−1)²=0 ⇒ Ȳ=(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>t</i>)<i>e<sup>t</sup></i></div></div>
+          <div class="row"><div class="l">特解</div><div class="e">:</div><div class="r">λ=1 二重根 ⇒ <i>Y</i>*=<i>At</i>²<i>e<sup>t</sup></i>，代入得 2<i>A</i>=1 ⇒ <i>A</i>=<span class="fr"><span>1</span><span>2</span></span></div></div>
+        </div>
+        <p>换回 <i>t</i>=ln <i>x</i>：</p>
+        <div class="formula"><i>y</i> = <i>x</i>(<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub>ln <i>x</i>) + <span class="fr"><span>1</span><span>2</span></span><i>x</i>(ln <i>x</i>)²</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 10-1　（缺 y 型）</span>
+    <p>求解 <i>y</i>″+(<i>y</i>′)²=0。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>令 <i>p</i>=<i>y</i>′，<i>p</i>′=−<i>p</i>² ⇒ <i>p</i>=<span class="fr"><span>1</span><span><i>x</i>+<i>C</i><sub>1</sub></span></span>（或 <i>p</i>≡0）⇒ <i>y</i>=ln|<i>x</i>+<i>C</i><sub>1</sub>|+<i>C</i><sub>2</sub>（及常数解）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 10-2　（欧拉方程）</span>
+    <p>求解 <i>x</i>²<i>y</i>″+<i>xy</i>′−4<i>y</i>=0。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>m</i>(<i>m</i>−1)+<i>m</i>−4=<i>m</i>²−4=0 ⇒ <i>m</i>=±2，<i>y</i>=<i>C</i><sub>1</sub><i>x</i>²+<i>C</i><sub>2</sub><i>x</i><sup>−2</sup>（<i>x</i>≠0）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 10-3　（欧拉方程·复根）</span>
+    <p>求解 <i>x</i>²<i>y</i>″−<i>xy</i>′+2<i>y</i>=0（<i>x</i>&gt;0）。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p><i>m</i>(<i>m</i>−1)−<i>m</i>+2=<i>m</i>²−2<i>m</i>+2=0 ⇒ <i>m</i>=1±i，<i>y</i>=<i>x</i>[<i>C</i><sub>1</sub>cos(ln <i>x</i>)+<i>C</i><sub>2</sub>sin(ln <i>x</i>)]。</p>
+    </div>
+  </details>
+
+  <div class="warn">
+    <span class="lbl">本节易错</span>
+    ① 用 <i>y</i>″=<i>p dp</i>/<i>dy</i> 时先确认方程里真的不含 <i>x</i>；② 欧拉方程复根时，<b>三角函数里是 ln|<i>x</i>|</b>，外面是 |<i>x</i>|<sup>α</sup>，别写成 <i>x</i><sup>α</sup>cos(β<i>x</i>)；③ 二重根别忘乘 ln|<i>x</i>|；④ 非齐次欧拉换元后右端也要换成 <i>t</i> 的函数（<i>x</i>=<i>e<sup>t</sup></i>）。
+  </div>
+</section>
+
+<!-- ================= 11 线性方程组一般理论 ================= -->
+<section class="chapter" id="ch11">
+  <div class="ch-head">
+    <span class="badge">11</span>
+    <h3>线性微分方程组的一般理论</h3>
+    <span class="heat">必考 · 基解矩阵与 Liouville</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>把高阶方程写成一阶向量方程 <b>y</b>′=A(<i>x</i>)<b>y</b>+<b>f</b>(<i>x</i>)；<i>n</i> 个线性无关解拼成基解矩阵 Φ(<i>x</i>)，通解 <b>y</b>=Φ(<i>x</i>)<b>C</b>；非齐次再加 Φ∫Φ<sup>−1</sup><b>f</b>。</b>
+    板书三件套：Φ′=AΦ、W=det Φ、Liouville 公式。
+  </div>
+
+  <h4 class="sub">1. 向量形式与解空间</h4>
+  <div class="fml">
+    <div class="row"><div class="l">标准形式</div><div class="e">:</div><div class="r"><span class="fr"><span><i>d</i><b>y</b></span><span><i>dx</i></span></span> = A(<i>x</i>)<b>y</b> + <b>f</b>(<i>x</i>),　<b>y</b>=(<i>y</i><sub>1</sub>,…,<i>y<sub>n</sub></i>)<sup>T</sup></div></div>
+    <div class="row"><div class="l">齐次通解</div><div class="e">:</div><div class="r"><b>y</b> = <i>C</i><sub>1</sub><b>y</b><sub>1</sub>+…+<i>C<sub>n</sub></i><b>y</b><sub><i>n</i></sub> = Φ(<i>x</i>)<b>C</b><span class="cm">Φ = [y₁ … yₙ]，称为基解矩阵</span></div></div>
+    <div class="row"><div class="l">基解矩阵判定</div><div class="e">:</div><div class="r">Φ′ = A(<i>x</i>)Φ，且 det Φ(<i>x</i>₀) ≠ 0（⇔ <i>W</i>(<i>x</i>)=detΦ ≢ 0）</div></div>
+    <div class="row"><div class="l">Liouville 公式</div><div class="e">:</div><div class="r"><i>W</i>(<i>x</i>) = <i>W</i>(<i>x</i>₀)·exp(∫<sub><i>x</i>₀</sub><sup><i>x</i></sup> tr A(<i>s</i>) <i>ds</i>)<span class="cm">只需求 tr A，不用解方程</span></div></div>
+  </div>
+  <p>Liouville 的来历（板书推导）：对行列式求导，只有一行在变，逐行展开得 <i>W</i>′=(tr A)<i>W</i>，解这个一阶方程即得。</p>
+
+  <h4 class="sub">2. 非齐次：常数变易公式</h4>
+  <div class="formula"><b>y</b>(<i>x</i>) = Φ(<i>x</i>)<b>C</b> + Φ(<i>x</i>) ∫<sub><i>x</i>₀</sub><sup><i>x</i></sup> Φ<sup>−1</sup>(<i>s</i>) <b>f</b>(<i>s</i>) <i>ds</i></div>
+  <p>推导就三行：令 <b>y</b>=Φ<b>c</b>(<i>x</i>)，则 <b>y</b>′=AΦ<b>c</b>+Φ<b>c</b>′，要有 AΦ<b>c</b>+Φ<b>c</b>′=AΦ<b>c</b>+<b>f</b>，故 <b>c</b>′=Φ<sup>−1</sup><b>f</b>，积分即得。初值问题取 <b>c</b>(<i>x</i>₀)=Φ<sup>−1</sup>(<i>x</i>₀)<b>y</b>₀。</p>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    <b>Φ 是一张「坐标转换表」</b>：把 <i>y</i> 空间里的轨迹，换成 <i>n</i> 个独立「基本方向」上的坐标 <b>C</b>。齐次时坐标 <b>C</b> 不变；有外力 <b>f</b> 时，坐标随 <i>x</i> 变化，变化率正好是 Φ<sup>−1</sup><b>f</b>——这就是常数变易。
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 11.1　验证基解矩阵</span>
+    <div class="p">验证 Φ(<i>x</i>)=<span class="mat"><table><tr><td>cos <i>x</i></td><td>sin <i>x</i></td></tr><tr><td>−sin <i>x</i></td><td>cos <i>x</i></td></tr></table></span> 是 <b>y</b>′=A<b>y</b> 的基解矩阵，其中 A=<span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">Φ′</div><div class="e">=</div><div class="r"><span class="mat"><table><tr><td>−sin <i>x</i></td><td>cos <i>x</i></td></tr><tr><td>−cos <i>x</i></td><td>−sin <i>x</i></td></tr></table></span></div></div>
+          <div class="row"><div class="l">AΦ</div><div class="e">=</div><div class="r"><span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></table></span><span class="mat"><table><tr><td>cos <i>x</i></td><td>sin <i>x</i></td></tr><tr><td>−sin <i>x</i></td><td>cos <i>x</i></td></tr></table></span> = <span class="mat"><table><tr><td>−sin <i>x</i></td><td>cos <i>x</i></td></tr><tr><td>−cos <i>x</i></td><td>−sin <i>x</i></td></tr></table></span></div></div>
+        </div>
+        <p>Φ′=AΦ 成立；且 det Φ=cos²<i>x</i>+sin²<i>x</i>=1≠0（或 Φ(0)=<b>I</b>），故 Φ 是基解矩阵（其实就是 <i>e</i><sup>A<i>x</i></sup>）。通解 <b>y</b>=Φ<b>C</b>，即 <i>y</i><sub>1</sub>=<i>C</i><sub>1</sub>cos <i>x</i>+<i>C</i><sub>2</sub>sin <i>x</i>, <i>y</i><sub>2</sub>=−<i>C</i><sub>1</sub>sin <i>x</i>+<i>C</i><sub>2</sub>cos <i>x</i>。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 11.2　用常数变易公式解非齐次</span>
+    <div class="p">求解 <b>y</b>′=<span class="mat"><table><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>2</td></tr></table></span><b>y</b> + <span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>e</i><sup>2<i>x</i></sup></td><td></td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="p">齐次基解矩阵 Φ=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td>0</td></tr><tr><td>0</td><td><i>e</i><sup>2<i>x</i></sup></td></tr></table></span>，<b>y</b>=Φ<b>C</b> 给出 <i>y</i><sub>1</sub>=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>, <i>y</i><sub>2</sub>=<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>。由公式：</div>
+        <div class="fml">
+          <div class="row"><div class="l">Φ<sup>−1</sup><b>f</b></div><div class="e">=</div><div class="r"><span class="mat"><table><tr><td><i>e</i><sup>−<i>x</i></sup></td><td>0</td></tr><tr><td>0</td><td><i>e</i><sup>−2<i>x</i></sup></td></tr></table></span><span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>e</i><sup>2<i>x</i></sup></td><td></td></tr></table></span> = <span class="mat"><table><tr><td>0</td><td></td></tr><tr><td>1</td><td></td></tr></table></span></div></div>
+          <div class="row"><div class="l">∫<sub>0</sub><sup><i>x</i></sup>Φ<sup>−1</sup><b>f</b> <i>ds</i></div><div class="e">=</div><div class="r"><span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>x</i></td><td></td></tr></table></span>　⇒　Φ·<span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>x</i></td><td></td></tr></table></span> = <span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>xe</i><sup>2<i>x</i></sup></td><td></td></tr></table></span></div></div>
+        </div>
+        <div class="formula"><i>y</i><sub>1</sub> = <i>C</i><sub>1</sub><i>e<sup>x</sup></i>,　<i>y</i><sub>2</sub> = <i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup> + <i>xe</i><sup>2<i>x</i></sup></div>
+        <p>（也可直接看第二式：<i>y</i><sub>2</sub>′−2<i>y</i><sub>2</sub>=<i>e</i><sup>2<i>x</i></sup>，乘 <i>e</i><sup>−2<i>x</i></sup> 得 (<i>e</i><sup>−2<i>x</i></sup><i>y</i><sub>2</sub>)′=1，同样得 <i>y</i><sub>2</sub>=<i>e</i><sup>2<i>x</i></sup>(<i>C</i><sub>2</sub>+<i>x</i>)。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 11.3　由基解矩阵反求系数矩阵（板书 377 的「A 唯一」）</span>
+    <div class="p">已知 Φ=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td><i>e</i><sup>−<i>x</i></sup></td></tr><tr><td><i>e<sup>x</sup></i></td><td>−<i>e</i><sup>−<i>x</i></sup></td></tr></table></span> 是齐次方程组 <b>y</b>′=A<b>y</b> 的基解矩阵，求 A。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>由 Φ′=AΦ 得 A=Φ′Φ<sup>−1</sup>（基解矩阵可逆）。det Φ=−2<i>e</i><sup>0</sup>=−2；</p>
+        <div class="formula">Φ<sup>−1</sup> = <span class="fr"><span>1</span><span>−2</span></span><span class="mat"><table><tr><td>−<i>e</i><sup>−<i>x</i></sup></td><td>−<i>e</i><sup>−<i>x</i></sup></td></tr><tr><td>−<i>e<sup>x</sup></i></td><td><i>e<sup>x</sup></i></td></tr></table></span>,　A = Φ′Φ<sup>−1</sup> = <span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table></span></div>
+        <p>验证：<i>y</i><sub>1</sub>=(<i>e<sup>x</sup></i>,<i>e<sup>x</sup></i>) ⇒ <i>y</i><sub>1</sub>′=<i>y</i><sub>1</sub>=A<i>y</i><sub>1</sub>；<i>y</i><sub>2</sub>=(<i>e</i><sup>−<i>x</i></sup>,−<i>e</i><sup>−<i>x</i></sup>) ⇒ <i>y</i><sub>2</sub>′=A<i>y</i><sub>2</sub> ✓。（若 Φ 同时是两个方程组 <b>y</b>′=A<b>y</b> 与 <b>y</b>′=B<b>y</b> 的解，则 A=Φ′Φ<sup>−1</sup>=B，系数矩阵唯一。）</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. 与高阶方程的联系</h4>
+  <p>令 <i>y</i><sub>1</sub>=<i>y</i>, <i>y</i><sub>2</sub>=<i>y</i>′,…,<i>y<sub>n</sub></i>=<i>y</i><sup>(<i>n</i>−1)</sup>，则 <i>n</i> 阶方程 <i>y</i><sup>(<i>n</i>)</sup>+<i>a</i><sub>1</sub><i>y</i><sup>(<i>n</i>−1)</sup>+…+<i>a<sub>n</sub>y</i>=0 等价于</p>
+  <div class="formula"><b>y</b>′ = <span class="mat"><table><tr><td>0</td><td>1</td><td>…</td><td>0</td></tr><tr><td>0</td><td>0</td><td>…</td><td>0</td></tr><tr><td>⋮</td><td>⋮</td><td></td><td>1</td></tr><tr><td>−<i>a<sub>n</sub></i></td><td>−<i>a</i><sub><i>n</i>−1</sub></td><td>…</td><td>−<i>a</i><sub>1</sub></td></tr></table></span><b>y</b></div>
+  <p>它的特征多项式 det(λ<b>I</b>−A) 恰好是 <i>r<sup>n</sup></i>+<i>a</i><sub>1</sub><i>r</i><sup><i>n</i>−1</sup>+…+<i>a<sub>n</sub></i>，所以「高阶常系数」与「一阶常系数方程组」是一回事。</p>
+
+  <div class="quiz">
+    <span class="tag">自测 11-1　（性质判断）</span>
+    <p>设 Φ 是齐次方程组 <b>y</b>′=A(<i>x</i>)<b>y</b> 的基解矩阵，问 Ψ=Φ<b>C</b>（<b>C</b> 为常矩阵）仍是基解矩阵的充要条件是什么？</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>Ψ′=Φ′<b>C</b>=AΦ<b>C</b>=AΨ 总是成立；Ψ 为基解矩阵 ⇔ det Ψ=det Φ·det <b>C</b> ≢ 0 ⇔ <b>det C ≠ 0</b>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 11-2　（由 Φ 求 A）</span>
+    <div class="p">已知 Φ=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td><i>e</i><sup>2<i>x</i></sup></td></tr><tr><td><i>e<sup>x</sup></i></td><td>2<i>e</i><sup>2<i>x</i></sup></td></tr></table></span> 是 <b>y</b>′=A<b>y</b> 的基解矩阵，求 A 与方程组的通解。</div>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <div class="p">det Φ=<i>e</i><sup>3<i>x</i></sup>≠0。A=Φ′Φ<sup>−1</sup>=<span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>−2</td><td>3</td></tr></table></span>。对应二阶方程 <i>y</i>″−3<i>y</i>′+2<i>y</i>=0，通解 <i>y</i>=<i>C</i><sub>1</sub><i>e<sup>x</sup></i>+<i>C</i><sub>2</sub><i>e</i><sup>2<i>x</i></sup>。</div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 12 常系数线性方程组 ================= -->
+<section class="chapter" id="ch12">
+  <div class="ch-head">
+    <span class="badge">12</span>
+    <h3>常系数线性方程组与矩阵指数</h3>
+    <span class="heat">必考核心 · 板书占了一半</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b><i>e</i><sup>A<i>x</i></sup>=∑A<sup><i>k</i></sup><i>x</i><sup><i>k</i></sup>/<i>k</i>! 永远是基解矩阵（且 Φ(0)=<b>I</b>）；求它就三步：求特征值 → 求特征向量（重根补若尔当链、复根取实部虚部）→ 拼 Φ 再乘 Φ<sup>−1</sup>(0)。</b>
+  </div>
+
+  <h4 class="sub">1. 矩阵指数 <i>e</i><sup>A<i>x</i></sup> 的定义与性质</h4>
+  <div class="fml">
+    <div class="row"><div class="l">定义</div><div class="e">:</div><div class="r"><i>e</i><sup>A<i>x</i></sup> = <b>I</b> + A<i>x</i> + <span class="fr"><span>A²<i>x</i>²</span><span>2!</span></span> + … + <span class="fr"><span>A<sup><i>k</i></sup><i>x</i><sup><i>k</i></sup></span><span><i>k</i>!</span></span> + …<span class="cm">对任意方阵 A 收敛</span></div></div>
+    <div class="row"><div class="l">导数</div><div class="e">:</div><div class="r">(<i>e</i><sup>A<i>x</i></sup>)′ = A<i>e</i><sup>A<i>x</i></sup> = <i>e</i><sup>A<i>x</i></sup>A<span class="cm">所以它是 y′=Ay 的解，且 x=0 时为 I</span></div></div>
+    <div class="row"><div class="l">与基解矩阵</div><div class="e">:</div><div class="r"><i>e</i><sup>A<i>x</i></sup> = Φ(<i>x</i>)Φ<sup>−1</sup>(0)<span class="cm">Φ 是任一基解矩阵（板书反复用这招）</span></div></div>
+    <div class="row"><div class="l">可交换时</div><div class="e">:</div><div class="r">AB=BA ⇒ <i>e</i><sup>A<i>x</i></sup><i>e</i><sup>B<i>x</i></sup>=<i>e</i><sup>(A+B)<i>x</i></sup><span class="cm">不可交换时不能这么拆！</span></div></div>
+  </div>
+
+  <h4 class="sub">2. 情形一：<i>n</i> 个相异特征值（最常考）</h4>
+  <p>求每个特征值 λ<sub><i>i</i></sub> 对应的特征向量 <b>v</b><sub><i>i</i></sub>，令 <b>P</b>=[<b>v</b><sub>1</sub> … <b>v</b><sub><i>n</i></sub>]，则</p>
+  <div class="formula"><i>e</i><sup>A<i>x</i></sup> = <b>P</b>·diag(<i>e</i><sup>λ<sub>1</sub><i>x</i></sup>,…,<i>e</i><sup>λ<sub><i>n</i></sub><i>x</i></sup>)·<b>P</b><sup>−1</sup>　　<span class="anno">等价于：Φ=[v₁e<sup>λ₁x</sup>, …, vₙe<sup>λₙx</sup>]，再算 Φ(x)Φ⁻¹(0)</span></div>
+
+  <div class="eg">
+    <span class="tag">例题 12.1　板书原题（369）：A=[[1,3],[0,2]]</span>
+    <div class="p">求め <i>e</i><sup>A<i>x</i></sup>，其中 A=<span class="mat"><table><tr><td>1</td><td>3</td></tr><tr><td>0</td><td>2</td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">特征值</div><div class="e">:</div><div class="r">det(λ<b>I</b>−A)=(λ−1)(λ−2)=0 ⇒ λ<sub>1</sub>=1, λ<sub>2</sub>=2</div></div>
+          <div class="row"><div class="l">λ<sub>1</sub>=1</div><div class="e">:</div><div class="r">(A−<b>I</b>)<b>v</b>=<span class="mat"><table><tr><td>0</td><td>3</td></tr><tr><td>0</td><td>1</td></tr></table></span><b>v</b>=0 ⇒ <b>v</b><sub>1</sub>=(1,0)<sup>T</sup></div></div>
+          <div class="row"><div class="l">λ<sub>2</sub>=2</div><div class="e">:</div><div class="r">(A−2<b>I</b>)<b>v</b>=<span class="mat"><table><tr><td>−1</td><td>3</td></tr><tr><td>0</td><td>0</td></tr></table></span><b>v</b>=0 ⇒ <b>v</b><sub>2</sub>=(3,1)<sup>T</sup></div></div>
+        </div>
+        <div class="p">取 Φ(<i>x</i>)=[<b>v</b><sub>1</sub><i>e<sup>x</sup></i>, <b>v</b><sub>2</sub><i>e</i><sup>2<i>x</i></sup>]=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td>3<i>e</i><sup>2<i>x</i></sup></td></tr><tr><td>0</td><td><i>e</i><sup>2<i>x</i></sup></td></tr></table></span>，Φ(0)=<span class="mat"><table><tr><td>1</td><td>3</td></tr><tr><td>0</td><td>1</td></tr></table></span>，Φ<sup>−1</sup>(0)=<span class="mat"><table><tr><td>1</td><td>−3</td></tr><tr><td>0</td><td>1</td></tr></table></span>。于是</div>
+        <div class="formula"><i>e</i><sup>A<i>x</i></sup> = Φ(<i>x</i>)Φ<sup>−1</sup>(0) = <span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td>3(<i>e</i><sup>2<i>x</i></sup>−<i>e<sup>x</sup></i>)</td></tr><tr><td>0</td><td><i>e</i><sup>2<i>x</i></sup></td></tr></table></span></div>
+        <p>检查：x=0 得 I；对 x 求导在 0 处得 [[1,3],[0,2]]=A ✓。</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">3. 情形二：重特征值（若尔当链 / 幂零拆分）</h4>
+  <p>设 λ 是 <i>m</i> 重特征值，但特征向量不够 <i>m</i> 个，就要找<b>广义特征向量</b>：</p>
+  <div class="fml">
+    <div class="row"><div class="l">若尔当链</div><div class="e">:</div><div class="r">(A−λ<b>I</b>)<b>v</b><sub>1</sub>=0,　(A−λ<b>I</b>)<b>v</b><sub>2</sub>=<b>v</b><sub>1</sub>,　…,　(A−λ<b>I</b>)<b>v</b><sub><i>m</i></sub>=<b>v</b><sub><i>m</i>−1</sub></div></div>
+    <div class="row"><div class="l">对应解</div><div class="e">:</div><div class="r"><i>e</i><sup>λ<i>x</i></sup>[<b>v</b><sub>1</sub>,　<b>v</b><sub>1</sub><i>x</i>+<b>v</b><sub>2</sub>,　<b>v</b><sub>1</sub><span class="fr"><span><i>x</i>²</span><span>2</span></span>+<b>v</b><sub>2</sub><i>x</i>+<b>v</b><sub>3</sub>, …]<span class="cm">板书 396 的写法</span></div></div>
+    <div class="row"><div class="l">幂零拆分</div><div class="e">:</div><div class="r">A=λ<b>I</b>+B（B=A−λ<b>I</b>, B<sup><i>m</i></sup>=0）⇒ <i>e</i><sup>A<i>x</i></sup>=<i>e</i><sup>λ<i>x</i></sup>(<b>I</b>+B<i>x</i>+<span class="fr"><span>B²<i>x</i>²</span><span>2!</span></span>+…+<span class="fr"><span>B<sup><i>m</i>−1</sup><i>x</i><sup><i>m</i>−1</sup></span><span>(<i>m</i>−1)!</span></span>)</div></div>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 12.2　板书原题（408）：A=[[2,1],[0,2]]</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>2</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="p">A=2<b>I</b>+B，B=<span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td></tr></table></span>，且 B²=0。由幂零拆分：</div>
+        <div class="formula"><i>e</i><sup>A<i>x</i></sup> = <i>e</i><sup>2<i>x</i></sup>(<b>I</b>+B<i>x</i>) = <i>e</i><sup>2<i>x</i></sup><span class="mat"><table><tr><td>1</td><td><i>x</i></td></tr><tr><td>0</td><td>1</td></tr></table></span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 12.3　非对角的重根阵（必须用广义特征向量）</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>3</td><td>−1</td></tr><tr><td>1</td><td>1</td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="p">det(λ<b>I</b>−A)=(λ−3)(λ−1)+1=(λ−2)²，λ=2 二重。A−2<b>I</b>=<span class="mat"><table><tr><td>1</td><td>−1</td></tr><tr><td>1</td><td>−1</td></tr></table></span>，秩 1 ⇒ 只有一个特征向量方向，且 (A−2<b>I</b>)²=0。</div>
+        <p>取 <b>v</b><sub>1</sub>=(1,1)<sup>T</sup>（特征向量），再解 (A−2<b>I</b>)<b>v</b><sub>2</sub>=<b>v</b><sub>1</sub>：取 <b>v</b><sub>2</sub>=(1,0)<sup>T</sup>（因为 (A−2I)(1,0)=(1,1)）。解为 <i>e</i><sup>2<i>x</i></sup>(<b>v</b><sub>1</sub>, <b>v</b><sub>1</sub><i>x</i>+<b>v</b><sub>2</sub>)，即</p>
+        <div class="formula">Φ(<i>x</i>) = <i>e</i><sup>2<i>x</i></sup><span class="mat"><table><tr><td>1</td><td>1+<i>x</i></td></tr><tr><td>1</td><td><i>x</i></td></tr></table></span></div>
+        <p>这只是基解矩阵。要得到 <i>e</i><sup>A<i>x</i></sup>=Φ(<i>x</i>)Φ<sup>−1</sup>(0)：Φ(0)=[[1,1],[1,0]]，Φ<sup>−1</sup>(0)=[[0,1],[1,−1]]，乘得</p>
+        <div class="formula"><i>e</i><sup>A<i>x</i></sup> = <i>e</i><sup>2<i>x</i></sup><span class="mat"><table><tr><td>1+<i>x</i></td><td>−<i>x</i></td></tr><tr><td><i>x</i></td><td>1−<i>x</i></td></tr></table></span></div>
+        <p>检查：x=0 为 I；求导在 0 处得 [[3,−1],[1,1]]=A ✓。</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">4. 情形三：共轭复特征值</h4>
+  <p>λ=α±iβ，特征向量 <b>v</b>=<b>u</b>+i<b>w</b>（取实部 <b>u</b>、虚部 <b>w</b>），对应两个实解：</p>
+  <div class="formula"><i>e</i><sup>α<i>x</i></sup>(<b>u</b>cos β<i>x</i> − <b>w</b>sin β<i>x</i>),　<i>e</i><sup>α<i>x</i></sup>(<b>u</b>sin β<i>x</i> + <b>w</b>cos β<i>x</i>)</div>
+
+  <div class="eg">
+    <span class="tag">例题 12.4　板书原题（402–404）：3×3 混合特征值</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>−1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr></table></span>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>det(λ<b>I</b>−A)=(λ−1)[(λ−1)²+1]，特征值 λ=1 与 λ=1±i。对 λ=1：<b>v</b><sub>1</sub>=(1,0,0)<sup>T</sup>；对 λ=1+i：解 (A−(1+i)<b>I</b>)<b>v</b>=0 得 <b>v</b>=(0, i, 1)<sup>T</sup>=<b>u</b>+i<b>w</b>，实部 <b>u</b>=(0,0,1)<sup>T</sup>，虚部 <b>w</b>=(0,1,0)<sup>T</sup>。于是两个实解 <b>u</b>sin <i>x</i>+<b>w</b>cos <i>x</i>=(0,cos <i>x</i>,sin <i>x</i>)<sup>T</sup> 与 <b>u</b>cos <i>x</i>−<b>w</b>sin <i>x</i>=(0,−sin <i>x</i>,cos <i>x</i>)<sup>T</sup>。按此顺序作第 2、3 列（<i>x</i>=0 时分别是 e₂, e₃），则 Φ(0)=<b>I</b>：</p>
+        <div class="formula">Φ(<i>x</i>)=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td>0</td><td>0</td></tr><tr><td>0</td><td><i>e<sup>x</sup></i>cos <i>x</i></td><td>−<i>e<sup>x</sup></i>sin <i>x</i></td></tr><tr><td>0</td><td><i>e<sup>x</sup></i>sin <i>x</i></td><td><i>e<sup>x</sup></i>cos <i>x</i></td></tr></table></span>，Φ(0)=<b>I</b></div>
+        <div class="formula"><i>e</i><sup>A<i>x</i></sup> = <span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td>0</td><td>0</td></tr><tr><td>0</td><td><i>e<sup>x</sup></i>cos <i>x</i></td><td>−<i>e<sup>x</sup></i>sin <i>x</i></td></tr><tr><td>0</td><td><i>e<sup>x</sup></i>sin <i>x</i></td><td><i>e<sup>x</sup></i>cos <i>x</i></td></tr></table></span></div>
+        <p>（因为 Φ(0)=<b>I</b>，不用再乘逆矩阵。若取的特征向量不同，Φ(0) 可能不是 I，记得乘 Φ<sup>−1</sup>(0)。）</p>
+      </div>
+    </details>
+  </div>
+
+  <h4 class="sub">5. 非齐次常系数方程组</h4>
+  <div class="formula"><b>y</b>′ = A<b>y</b> + <b>f</b>(<i>x</i>)　⇒　<b>y</b> = <i>e</i><sup>A<i>x</i></sup><b>C</b> + <i>e</i><sup>A<i>x</i></sup>∫<sub><i>x</i>₀</sub><sup><i>x</i></sup><i>e</i><sup>−A<i>s</i></sup><b>f</b>(<i>s</i>)<i>ds</i></div>
+
+  <div class="eg">
+    <span class="tag">例题 12.5　板书同型（395）：非齐次 + 初值</span>
+    <div class="p">求解 <b>y</b>′=<span class="mat"><table><tr><td>2</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table></span><b>y</b>+<span class="mat"><table><tr><td>0</td></tr><tr><td><i>e</i><sup>2<i>x</i></sup></td></tr></table></span>，<b>y</b>(0)=(1,1)<sup>T</sup>。</div>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>由例 12.2，<i>e</i><sup>A<i>x</i></sup>=<i>e</i><sup>2<i>x</i></sup>[[1,<i>x</i>],[0,1]]，<i>e</i><sup>−A<i>s</i></sup>=<i>e</i><sup>−2<i>s</i></sup>[[1,−<i>s</i>],[0,1]]。</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>e</i><sup>−A<i>s</i></sup><b>f</b>(<i>s</i>)</div><div class="e">=</div><div class="r"><i>e</i><sup>−2<i>s</i></sup><span class="mat"><table><tr><td>1</td><td>−<i>s</i></td></tr><tr><td>0</td><td>1</td></tr></table></span><span class="mat"><table><tr><td>0</td><td></td></tr><tr><td><i>e</i><sup>2<i>s</i></sup></td><td></td></tr></table></span> = <span class="mat"><table><tr><td>−<i>s</i></td><td></td></tr><tr><td>1</td><td></td></tr></table></span></div></div>
+          <div class="row"><div class="l">∫<sub>0</sub><sup><i>x</i></sup></div><div class="e">=</div><div class="r">(−<i>x</i>²/2, <i>x</i>)<sup>T</sup>　⇒　<i>e</i><sup>A<i>x</i></sup>(−<i>x</i>²/2, <i>x</i>)<sup>T</sup> = <i>e</i><sup>2<i>x</i></sup>(<i>x</i>²/2, <i>x</i>)<sup>T</sup></div></div>
+        </div>
+        <p>通解 <b>y</b>=<i>e</i><sup>2<i>x</i></sup>(<i>C</i><sub>1</sub>+<i>C</i><sub>2</sub><i>x</i>+<i>x</i>²/2, <i>C</i><sub>2</sub>+<i>x</i>)<sup>T</sup>；由 <b>y</b>(0)=(1,1) 得 <i>C</i><sub>1</sub>=1, <i>C</i><sub>2</sub>=1：</p>
+        <div class="formula"><b>y</b>(<i>x</i>) = <i>e</i><sup>2<i>x</i></sup><span class="mat"><table><tr><td>1 + <i>x</i> + <i>x</i>²/2</td></tr><tr><td>1 + <i>x</i></td></tr></table></span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 12-1　（相异特征值）</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table></span>。</div>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>特征值 1,2；<b>v</b><sub>1</sub>=(1,0)<sup>T</sup>, <b>v</b><sub>2</sub>=(1,1)<sup>T</sup>；Φ=[[<i>e<sup>x</sup></i>,<i>e</i><sup>2<i>x</i></sup>],[0,<i>e</i><sup>2<i>x</i></sup>]]，Φ<sup>−1</sup>(0)=[[1,−1],[0,1]]，故 <i>e</i><sup>A<i>x</i></sup>=[[<i>e<sup>x</sup></i>, <i>e</i><sup>2<i>x</i></sup>−<i>e<sup>x</sup></i>],[0, <i>e</i><sup>2<i>x</i></sup>]]。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 12-2　（复特征值）</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>2</td><td>−1</td></tr><tr><td>1</td><td>2</td></tr></table></span>。</div>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>A=2I+B，B=[[0,−1],[1,0]]，B²=−I，故 <i>e</i><sup>A<i>x</i></sup>=<i>e</i><sup>2<i>x</i></sup>(cos <i>x</i>·I+sin <i>x</i>·B)=<i>e</i><sup>2<i>x</i></sup>[[cos <i>x</i>, −sin <i>x</i>],[sin <i>x</i>, cos <i>x</i>]]。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 12-3　（幂零拆分）</span>
+    <div class="p">求 <i>e</i><sup>A<i>x</i></sup>，A=<span class="mat"><table><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>0</td><td>2</td><td>1</td></tr><tr><td>0</td><td>0</td><td>2</td></tr></table></span>。</div>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>A=2I+N，N³=0，<i>e</i><sup>A<i>x</i></sup>=<i>e</i><sup>2<i>x</i></sup>(I+Nx+N²x²/2)=<i>e</i><sup>2<i>x</i></sup>[[1,<i>x</i>,<i>x</i>²/2],[0,1,<i>x</i>],[0,0,1]]。</p>
+    </div>
+  </details>
+
+  <div class="tip">
+    <span class="lbl">本章检查清单</span>
+    ① 特征向量别算错（回代 (A−λI)v=0）；② 重根先看特征向量够不够，不够就补链；③ 用 Φ(x)Φ<sup>−1</sup>(0) 还是 P diag P<sup>−1</sup> 都行，但最后一定检查「x=0 为 I、导数在 0 处为 A」；④ 非齐次记得 <i>e</i><sup>−A<i>s</i></sup> 里的负号。
+  </div>
+</section>
+
+<!-- ================= 13 幂级数解法 ================= -->
+<section class="chapter" id="ch13">
+  <div class="ch-head">
+    <span class="badge">13</span>
+    <h3>幂级数解法（第七章）</h3>
+    <span class="heat">今年新讲 · 板书 370–374</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>变系数方程没有初等解法时，就在常点 <i>x</i>₀ 处设 <i>y</i>=∑<i>a<sub>n</sub></i>(<i>x</i>−<i>x</i>₀)<sup><i>n</i></sup>，代入后「同次幂系数相等」得到递推式，<i>a</i>₀、<i>a</i>₁ 任意，其余全部递推出来。</b>
+  </div>
+
+  <h4 class="sub">1. 柯西定理与常点</h4>
+  <div class="fml">
+    <div class="row"><div class="l">标准形式</div><div class="e">:</div><div class="r"><i>y</i>″ + <i>p</i>(<i>x</i>)<i>y</i>′ + <i>q</i>(<i>x</i>)<i>y</i> = 0</div></div>
+    <div class="row"><div class="l">常点</div><div class="e">:</div><div class="r"><i>p</i>, <i>q</i> 在 <i>x</i>₀ 解析 ⇒ <i>x</i>₀ 是常点<span class="cm">多项式系数时：只要最高次系数≠0 就是常点</span></div></div>
+    <div class="row"><div class="l">奇点</div><div class="e">:</div><div class="r"><i>p</i> 或 <i>q</i> 在 <i>x</i>₀ 不解析（如分母为 0）</div></div>
+    <div class="row"><div class="l">Cauchy 定理</div><div class="e">:</div><div class="r">在常点 <i>x</i>₀，解析解 <i>y</i>=∑<i>a<sub>n</sub></i>(<i>x</i>−<i>x</i>₀)<sup><i>n</i></sup> 存在唯一，收敛半径 ≥ 到最近奇点的距离</div></div>
+  </div>
+
+  <h4 class="sub">2. 解题四步</h4>
+  <ol class="steps">
+    <li><b>判常点</b>：把方程写成 <i>y</i>″+<i>p</i>(<i>x</i>)<i>y</i>′+<i>q</i>(<i>x</i>)<i>y</i>=0，确认 <i>x</i>₀ 处 <i>p</i>,<i>q</i> 有定义。</li>
+    <li><b>设级数</b>：在 <i>x</i>₀ 处令 <i>t</i>=<i>x</i>−<i>x</i>₀，<i>y</i>=∑<sub><i>n</i>=0</sub><sup>∞</sup><i>a<sub>n</sub></i><i>t<sup>n</sup></i>，写出 <i>y</i>′=∑<i>na<sub>n</sub>t</i><sup><i>n</i>−1</sup>，<i>y</i>″=∑<i>n</i>(<i>n</i>−1)<i>a<sub>n</sub>t</i><sup><i>n</i>−2</sup>。</li>
+    <li><b>统一指标</b>：把 <i>x</i>（或 <i>t</i>）乘进去、两边对齐到同一个 <i>t<sup>k</sup></i>，比较系数得递推式。</li>
+    <li><b>串出 <i>a</i><sub>2</sub>,<i>a</i><sub>3</sub>,…</b>：由 <i>a</i>₀,<i>a</i>₁ 递推，常数 <i>a</i>₀ 对应偶/一支解，<i>a</i>₁ 对应另一支，最后写 <i>y</i>=<i>a</i>₀(…)+<i>a</i>₁(…)。</li>
+  </ol>
+
+  <div class="eg">
+    <span class="tag">例题 13.1　板书 372：Airy 方程在 x=0</span>
+    <p>求 <i>y</i>″−<i>xy</i>=0 在 <i>x</i>=0 处的幂级数解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>系数解析（多项式），<i>x</i>=0 是常点。设 <i>y</i>=∑<i>a<sub>n</sub>x<sup>n</sup></i>，则 <i>y</i>″=∑(<i>n</i>+2)(<i>n</i>+1)<i>a</i><sub><i>n</i>+2</sub><i>x<sup>n</sup></i>，而</p>
+        <div class="formula"><i>xy</i> = ∑<i>a<sub>n</sub>x</i><sup><i>n</i>+1</sup> = ∑<sub><i>n</i>≥1</sub><i>a</i><sub><i>n</i>−1</sub><i>x<sup>n</sup></i></div>
+        <p>比较 <i>x<sup>n</sup></i> 的系数：</p>
+        <div class="formula">(<i>n</i>+2)(<i>n</i>+1)<i>a</i><sub><i>n</i>+2</sub> = <i>a</i><sub><i>n</i>−1</sub>　(<i>a</i><sub>−1</sub>=0)</div>
+        <p>依次：<i>a</i><sub>2</sub>=0, <i>a</i><sub>3</sub>=<i>a</i>₀/(3·2)=<i>a</i>₀/6, <i>a</i><sub>4</sub>=<i>a</i>₁/(4·3)=<i>a</i>₁/12, <i>a</i><sub>5</sub>=<i>a</i>₂/(5·4)=0, <i>a</i><sub>6</sub>=<i>a</i>₃/(6·5)=<i>a</i>₀/180, <i>a</i><sub>7</sub>=<i>a</i>₄/(7·6)=<i>a</i>₁/504。所以</p>
+        <div class="formula"><i>y</i> = <i>a</i>₀(1 + <span class="fr"><span>x³</span><span>6</span></span> + <span class="fr"><span>x⁶</span><span>180</span></span> + …) + <i>a</i>₁(<i>x</i> + <span class="fr"><span>x⁴</span><span>12</span></span> + <span class="fr"><span>x⁷</span><span>504</span></span> + …)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 13.2　板书 373：Airy 方程在 x=1</span>
+    <p>求 <i>y</i>″−<i>xy</i>=0 在 <i>x</i>=1 处的幂级数解（写到前三、四项）。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>t</i>=<i>x</i>−1（即 <i>x</i>=1+<i>t</i>），方程变为 <i>y</i>″=(1+<i>t</i>)<i>y</i>。设 <i>y</i>=∑<i>a<sub>n</sub>t<sup>n</sup></i>：</p>
+        <div class="fml">
+          <div class="row"><div class="l">左</div><div class="e">:</div><div class="r">∑(<i>n</i>+2)(<i>n</i>+1)<i>a</i><sub><i>n</i>+2</sub><i>t<sup>n</sup></i></div></div>
+          <div class="row"><div class="l">右</div><div class="e">:</div><div class="r"><i>y</i>+<i>ty</i> = ∑<i>a<sub>n</sub>t<sup>n</sup></i> + ∑<i>a<sub>n</sub>t</i><sup><i>n</i>+1</sup></div></div>
+          <div class="row"><div class="l">系数</div><div class="e">:</div><div class="r">(<i>n</i>+2)(<i>n</i>+1)<i>a</i><sub><i>n</i>+2</sub> = <i>a<sub>n</sub></i> + <i>a</i><sub><i>n</i>−1</sub>　(<i>a</i><sub>−1</sub>=0)</div></div>
+        </div>
+        <p>于是 <i>a</i><sub>2</sub>=<i>a</i>₀/2，<i>a</i><sub>3</sub>=(<i>a</i>₀+<i>a</i>₁)/6，<i>a</i><sub>4</sub>=(<i>a</i>₂+<i>a</i>₁)/12=<i>a</i>₀/24+<i>a</i>₁/12，<i>a</i><sub>5</sub>=(<i>a</i>₃+<i>a</i>₂)/20=(4<i>a</i>₀+<i>a</i>₁)/120。</p>
+        <div class="formula"><i>y</i> = <i>a</i>₀(1+<span class="fr"><span><i>t</i>²</span><span>2</span></span>+<span class="fr"><span><i>t</i>³</span><span>6</span></span>+<span class="fr"><span><i>t</i>⁴</span><span>24</span></span>+<span class="fr"><span><i>t</i>⁵</span><span>30</span></span>+…) + <i>a</i>₁(<i>t</i>+<span class="fr"><span><i>t</i>³</span><span>6</span></span>+<span class="fr"><span><i>t</i>⁴</span><span>12</span></span>+<span class="fr"><span><i>t</i>⁵</span><span>120</span></span>+…),　<i>t</i>=<i>x</i>−1</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 13.3　Legendre 方程（7.3）</span>
+    <p>求 (1−<i>x</i>²)<i>y</i>″−2<i>xy</i>′+<i>n</i>(<i>n</i>+1)<i>y</i>=0 在 <i>x</i>=0 处的级数解，并写出 <i>n</i>=2 时的多项式解。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p><i>x</i>=0 是常点（分子解析且 1−<i>x</i>² 在 0 处为 1≠0），收敛半径 ≥1（奇点 ±1）。设 <i>y</i>=∑<i>a<sub>n</sub>x<sup>n</sup></i>，代入得</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>x<sup>k</sup></i> 系数</div><div class="e">:</div><div class="r">(<i>k</i>+2)(<i>k</i>+1)<i>a</i><sub><i>k</i>+2</sub> − <i>k</i>(<i>k</i>−1)<i>a</i><sub><i>k</i></sub> − 2<i>ka<sub>k</sub></i> + <i>n</i>(<i>n</i>+1)<i>a<sub>k</sub></i> = 0</div></div>
+          <div class="row"><div class="l">递推</div><div class="e">:</div><div class="r"><i>a</i><sub><i>k</i>+2</sub> = <span class="fr"><span>(<i>k</i>−<i>n</i>)(<i>k</i>+<i>n</i>+1)</span><span>(<i>k</i>+2)(<i>k</i>+1)</span></span><i>a<sub>k</sub></i></div></div>
+        </div>
+        <p><i>n</i>=2 时：<i>a</i><sub>2</sub>=−3<i>a</i>₀，<i>a</i><sub>4</sub>=<span class="fr"><span>(2−2)(…)</span><span>4·3</span></span>=0，偶支截断为 <i>a</i>₀(1−3<i>x</i>²)；奇支仍然无限。<i>y</i>=1−3<i>x</i>²=−2<i>P</i><sub>2</sub>(<i>x</i>)，其中 <i>P</i><sub>2</sub>(<i>x</i>)=<span class="fr"><span>1</span><span>2</span></span>(3<i>x</i>²−1) 就是 2 阶 Legendre 多项式。</p>
+        <p>（<i>n</i> 为正整数时，两支中总有一支在 <i>k</i>=<i>n</i> 处被因子 (k−n) 截断成 <i>n</i> 次多项式，乘适当常数即 <i>P<sub>n</sub></i>(<i>x</i>)。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">7.3–7.5 的范围</span>
+    板书写的是「7.3–7.5 了解」：Legendre 方程及 <i>P<sub>n</sub></i> 的递推/正交性、Bessel 方程 <i>x</i>²<i>y</i>″+<i>xy</i>′+(<i>x</i>²−ν²)<i>y</i>=0 在 <i>x</i>=0 的判常点（<i>x</i>=0 是奇点，需用广义幂级数，教材 p176–192），知道结论即可，重点仍是 7.1–7.2 的常点级数解法。
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 13-1　（基础递推）</span>
+    <p>用幂级数求 <i>y</i>″=<i>y</i> 在 <i>x</i>=0 的通解，并指出它对应哪两个初等函数。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>(<i>n</i>+2)(<i>n</i>+1)<i>a</i><sub><i>n</i>+2</sub>=<i>a<sub>n</sub></i>，<i>a</i><sub>2<i>k</i></sub>=<i>a</i>₀/(2<i>k</i>)!，<i>a</i><sub>2<i>k</i>+1</sub>=<i>a</i>₁/(2<i>k</i>+1)!，<i>y</i>=<i>a</i>₀cosh <i>x</i>+<i>a</i>₁sinh <i>x</i>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 13-2　（常点与收敛半径）</span>
+    <p>方程 (1+<i>x</i>²)<i>y</i>″+<i>xy</i>′+<i>y</i>=0，<i>x</i>=0 是常点还是奇点？幂级数解的收敛半径至少为多少？写出前三个系数。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>1+<i>x</i>²|<sub><i>x</i>=0</sub>=1≠0，<i>p</i>=<i>x</i>/(1+<i>x</i>²), <i>q</i>=1/(1+<i>x</i>²) 在 0 解析 ⇒ <b>常点</b>。奇点为 ±i，离 0 距离 1 ⇒ 收敛半径 <b>≥1</b>。代入得 <i>a</i><sub>2</sub>=−<i>a</i>₀/2，<i>a</i><sub>3</sub>=−<i>a</i>₁/3（即 <i>y</i>=<i>a</i>₀(1−<i>x</i>²/2+…)+<i>a</i>₁(<i>x</i>−<i>x</i>³/3+…)，<i>x</i>¹ 系数来自 <i>xy</i>′ 与 <i>y</i> 各一个 <i>a</i>₁）。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 14 相平面与稳定性 ================= -->
+<section class="chapter" id="ch14">
+  <div class="ch-head">
+    <span class="badge">14</span>
+    <h3>相平面、奇点分类与稳定性（第八章）</h3>
+    <span class="heat">今年新讲 · 板书 362–365, 375, 385–390</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">一句话记住</span>
+    <b>自治系统 <i>x</i>′=f(<i>x</i>,<i>y</i>), <i>y</i>′=g(<i>x</i>,<i>y</i>) 把 <i>t</i> 藏进轨线的形状里：找平衡点 → 算雅可比矩阵 J 的特征值 → 定奇点类型与稳定性；特征值实部非零时，线性化说了算。</b>
+  </div>
+
+  <h4 class="sub">1. 基本概念</h4>
+  <div class="fml">
+    <div class="row"><div class="l">自治系统</div><div class="e">:</div><div class="r"><i>x</i>′=f(<i>x</i>,<i>y</i>),　<i>y</i>′=g(<i>x</i>,<i>y</i>)<span class="cm">右端不显含 t</span></div></div>
+    <div class="row"><div class="l">相平面</div><div class="e">:</div><div class="r">(<i>x</i>,<i>y</i>) 平面；解曲线 <i>y</i>=<i>y</i>(<i>t</i>) 投到相平面叫<b>轨线</b>，带方向</div></div>
+    <div class="row"><div class="l">奇点（平衡点）</div><div class="e">:</div><div class="r">f(<i>x</i>₀,<i>y</i>₀)=g(<i>x</i>₀,<i>y</i>₀)=0<span class="cm">常数解，轨线退化成一点</span></div></div>
+    <div class="row"><div class="l">雅可比矩阵</div><div class="e">:</div><div class="r">J = <span class="mat"><table><tr><td>f<sub>x</sub></td><td>f<sub>y</sub></td></tr><tr><td>g<sub>x</sub></td><td>g<sub>y</sub></td></tr></table></span> 在奇点处取值，线性化系统 <b>ξ</b>′=J<b>ξ</b></div></div>
+  </div>
+
+  <h4 class="sub">2. 奇点分类表（特征方程 λ²−(tr J)λ+det J=0）</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:26%">特征值 λ<sub>1</sub>, λ<sub>2</sub></th><th style="width:22%">奇点类型</th><th>稳定性</th></tr></thead>
+    <tbody>
+      <tr><td>同号实根（λ<sub>1</sub>λ<sub>2</sub>&gt;0）</td><td><b>结点</b></td><td>都&lt;0 稳定；都&gt;0 不稳定</td></tr>
+      <tr><td>异号实根（λ<sub>1</sub>λ<sub>2</sub>&lt;0）</td><td><b>鞍点</b></td><td>不稳定</td></tr>
+      <tr><td>共轭复根 α±iβ, α≠0</td><td><b>焦点</b></td><td>α&lt;0 稳定；α&gt;0 不稳定</td></tr>
+      <tr><td>共轭纯虚根 ±iβ</td><td><b>中心</b></td><td>稳定（非渐近）</td></tr>
+      <tr><td>重实根</td><td>退化/正常结点</td><td>看符号</td></tr>
+    </tbody>
+  </table>
+
+  <div style="text-align:center;margin:12px 0 4px">
+    <svg viewBox="0 0 720 200" width="100%" style="max-width:720px;height:auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2b4a6f"/></marker>
+      </defs>
+      <rect x="2" y="2" width="716" height="196" rx="8" fill="#f7f8fa"/>
+      <!-- 1 稳定结点 center(90,95) -->
+      <g fill="none" stroke="#8aa0b8" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M30,30 L86,86"/><path d="M150,30 L94,86"/>
+        <path d="M30,160 L86,104"/><path d="M150,160 L94,104"/>
+      </g>
+      <g fill="none" stroke="#2b4a6f" stroke-width="1.3" marker-end="url(#ah)">
+        <line x1="20" y1="95" x2="84" y2="95"/>
+        <line x1="160" y1="95" x2="96" y2="95"/>
+        <line x1="90" y1="20" x2="90" y2="84"/>
+        <line x1="90" y1="170" x2="90" y2="106"/>
+      </g>
+      <!-- 2 鞍点 center(270,95) -->
+      <g fill="none" stroke="#8aa0b8" stroke-width="1.2">
+        <path d="M275,40 Q280,90 340,92"/><path d="M265,150 Q260,100 200,98"/>
+        <path d="M265,40 Q260,90 200,92"/><path d="M275,150 Q280,100 340,98"/>
+      </g>
+      <g fill="none" stroke="#2b4a6f" stroke-width="1.3" marker-end="url(#ah)">
+        <line x1="272" y1="95" x2="350" y2="95"/>
+        <line x1="268" y1="95" x2="190" y2="95"/>
+        <line x1="270" y1="30" x2="270" y2="88"/>
+        <line x1="270" y1="160" x2="270" y2="102"/>
+      </g>
+      <!-- 3 稳定焦点 center(450,95) -->
+      <polyline fill="none" stroke="#2b4a6f" stroke-width="1.3" stroke-linejoin="round" points="520,95 481,149 423,142 404,95 431,62 465,69 474,95 459,111 444,105 446,95" marker-end="url(#ah)"/>
+      <!-- 4 中心 center(630,95) -->
+      <g fill="none" stroke="#2b4a6f" stroke-width="1.3">
+        <circle cx="630" cy="95" r="55"/>
+        <circle cx="630" cy="95" r="32"/>
+      </g>
+      <g fill="#2b4a6f">
+        <path d="M626,36 L638,40 L626,44 z"/>
+        <path d="M626,59 L638,63 L626,67 z"/>
+      </g>
+      <g fill="#2b4a6f" font-size="11" text-anchor="middle">
+        <text x="90" y="186">稳定结点</text>
+        <text x="270" y="186">鞍点</text>
+        <text x="450" y="186">稳定焦点</text>
+        <text x="630" y="186">中心</text>
+      </g>
+    </svg>
+    <div style="font-size:12px;color:#666">线性自治系统的四类典型奇点（示意图，箭头为 <i>t</i> 增大方向）</div>
+  </div>
+
+  <h4 class="sub">3. 稳定性与线性化定理</h4>
+  <div class="fml">
+    <div class="row"><div class="l">稳定（Lyapunov）</div><div class="e">:</div><div class="r">∀ε&gt;0, ∃δ&gt;0：‖<b>y</b>(0)−<b>y</b>*‖&lt;δ ⇒ 对一切 <i>t</i>≥0 有 ‖<b>y</b>(<i>t</i>)−<b>y</b>*‖&lt;ε<span class="cm">不跑远</span></div></div>
+    <div class="row"><div class="l">渐近稳定</div><div class="e">:</div><div class="r">稳定 + lim<sub><i>t</i>→∞</sub><b>y</b>(<i>t</i>)=<b>y</b>*<span class="cm">不跑远且回家</span></div></div>
+    <div class="row"><div class="l">线性化定理</div><div class="e">:</div><div class="r">J 的特征值都满足 Re λ≠0（双曲）⇒ 非线性系统奇点的类型、稳定性与线性化系统相同</div></div>
+    <div class="row"><div class="l">临界情形</div><div class="e">:</div><div class="r">有 Re λ=0 的特征值 ⇒ 线性化失效，必须用 V 函数或极坐标直接判</div></div>
+  </div>
+
+  <div class="analogy">
+    <span class="lbl">生活化</span>
+    <b>稳定性就是「碗底的小球」</b>：碗底（渐近稳定）——轻推一下滚回来；碗底但无摩擦（中心）——推一下永远来回晃，不跑远但不回家；倒扣的碗顶（不稳定）——一碰就飞；马鞍（鞍点）——一个方向拉回、另一个方向推走。
+  </div>
+
+  <div class="formula"><b>Lyapunov 第二方法：</b>取 <i>V</i>(0,0)=0，在原点附近 <i>V</i>&gt;0（正定），沿轨线 <span class="fr"><span><i>dV</i></span><span><i>dt</i></span></span> = <i>V<sub>x</sub></i>f + <i>V<sub>y</sub></i>g ≤ 0 ⇒ 稳定；若 &lt;0（除原点）⇒ 渐近稳定</div>
+
+  <div class="eg">
+    <span class="tag">例题 14.1　板书 364–365：用极坐标看极限环</span>
+    <p>讨论 <i>x</i>′=−<i>y</i>+<i>x</i>(<i>x</i>²+<i>y</i>²−1), <i>y</i>′=x+y(<i>x</i>²+y²−1) 的轨线与 <i>r</i>=1。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>令 <i>x</i>=<i>r</i>cos θ, <i>y</i>=<i>r</i>sin θ，则 <i>rr</i>′=<i>xx</i>′+<i>yy</i>′，<i>r</i>²θ′=<i>xy</i>′−<i>yx</i>′：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>rr</i>′</div><div class="e">=</div><div class="r"><i>x</i>(−<i>y</i>+<i>x</i>(<i>r</i>²−1)) + <i>y</i>(<i>x</i>+<i>y</i>(<i>r</i>²−1)) = <i>r</i>²(<i>r</i>²−1) ⇒ <i>r</i>′ = <i>r</i>(<i>r</i>²−1)</div></div>
+          <div class="row"><div class="l"><i>r</i>²θ′</div><div class="e">=</div><div class="r"><i>x</i>(<i>x</i>+<i>y</i>(<i>r</i>²−1)) − <i>y</i>(−<i>y</i>+<i>x</i>(<i>r</i>²−1)) = <i>r</i>² ⇒ θ′ = 1</div></div>
+        </div>
+        <p>解得 <i>r</i>²=<span class="fr"><span>1</span><span>1+<i>Ce</i><sup>2<i>t</i></sup></span></span>，θ=<i>t</i>+θ₀。若 <i>C</i>=0 即 <i>r</i>≡1：<b><i>r</i>=1 是周期解（圆），且是孤立闭轨——极限环</b>。</p>
+        <p>若 <i>C</i>&gt;0：0&lt;<i>r</i>&lt;1，<i>t</i>→+∞ 时 <i>r</i>→0，轨线从圆内侧卷向原点；若 <i>C</i>&lt;0：<i>r</i>&gt;1，<i>t</i> 增大时 <i>r</i> 增大到 ∞，从圆外侧逃离。两侧都离开 <i>r</i>=1 ⇒ <b><i>r</i>=1 是不稳定极限环</b>。</p>
+        <p>原点是唯一奇点，J(0,0)=[[−1,−1],[1,−1]]，λ=−1±i，稳定焦点；所有内部轨线螺线式趋向原点。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 14.2　奇点分类（线性化）</span>
+    <p>判断下列系统的奇点类型与稳定性：(1) <i>x</i>′=y, <i>y</i>′=−2<i>x</i>−3<i>y</i>；(2) <i>x</i>′=x+2y, <i>y</i>′=2x+y；(3) <i>x</i>′=−x+y, <i>y</i>′=−x−y。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">(1)</div><div class="e">:</div><div class="r">J=[[0,1],[−2,−3]]，λ²+3λ+2=0 ⇒ λ=−1,−2 ⇒ <b>稳定结点</b></div></div>
+          <div class="row"><div class="l">(2)</div><div class="e">:</div><div class="r">J=[[1,2],[2,1]]，λ²−2λ−3=0 ⇒ λ=3,−1（异号）⇒ <b>鞍点</b>（不稳定）</div></div>
+          <div class="row"><div class="l">(3)</div><div class="e">:</div><div class="r">J=[[−1,1],[−1,−1]]，λ²+2λ+2=0 ⇒ λ=−1±i ⇒ <b>稳定焦点</b></div></div>
+        </div>
+        <p>三题都只有原点一个奇点，且 Re λ≠0，线性化结论可直接用于原系统。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">例题 14.3　Lyapunov 函数（线性化失效的情形）</span>
+    <p>证明 <i>x</i>′=y−<i>x</i>(<i>x</i>²+y²), <i>y</i>′=−<i>x</i>−y(x²+y²) 的原点渐近稳定。</p>
+    <details class="fold">
+      <summary>看解答</summary>
+      <div class="body">
+        <p>注意 J(0,0)=[[0,1],[−1,0]]，特征值 ±i（中心），<b>线性化失效</b>。取 <i>V</i>=(x²+y²)/2：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>V</i>′</div><div class="e">=</div><div class="r"><i>x</i>[y−<i>x</i>(<i>x</i>²+y²)] + <i>y</i>[−x−<i>y</i>(x²+y²)] = −(x²+y²)²</div></div>
+        </div>
+        <p><i>V</i> 正定且 <i>V</i>′≤0，仅在原点为 0 ⇒ 原点<b>渐近稳定</b>（且因 <i>V</i>′(x,y)&lt;0 在除原点外处，吸引域为全平面）。若用极坐标：<i>r</i>′=−<i>r</i>³，同样得 <i>r</i>→0。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">极限环与 Poincaré–Bendixson（了解）</span>
+    极限环＝孤立闭轨，对应周期解：内/外两侧轨线都趋近它 → 稳定；都远离 → 不稳定；一侧一侧 → 半稳定。平面自治系统若轨线有界且不含奇点，则 ω-极限集或是奇点、或是闭轨（Poincaré–Bendixson），这是判断「一定存在极限环」的理论依据。
+  </div>
+
+  <div class="quiz">
+    <span class="tag">自测 14-1　（奇点类型）</span>
+    <p>判断 <i>x</i>′=−2<i>x</i>+y, <i>y</i>′=−<i>x</i>−2y 的原点类型与稳定性。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>J=[[−2,1],[−1,−2]]，λ²+4λ+5=0 ⇒ λ=−2±i，α=−2&lt;0 ⇒ <b>稳定焦点</b>。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 14-2　（奇点类型）</span>
+    <p>判断 <i>x</i>′=x+y, <i>y</i>′=x−y 的原点类型。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>J=[[1,1],[1,−1]]，λ²−2=0 ⇒ λ=±√2 异号 ⇒ <b>鞍点</b>（不稳定）。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 14-3　（V 函数）</span>
+    <p>用 Lyapunov 函数证明 <i>x</i>′=−<i>x</i>³, <i>y</i>′=−<i>y</i>³ 的原点渐近稳定。</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>取 <i>V</i>=x²+y²（正定）：<i>V</i>′=2x(−x³)+2y(−y³)=−2(x⁴+y⁴)&lt;0（除原点）⇒ 渐近稳定。</p>
+    </div>
+  </details>
+
+  <div class="quiz">
+    <span class="tag">自测 14-4　（极限环的稳定性）</span>
+    <p>系统 <i>r</i>′=r(1−r²), θ′=1 的单位圆是稳定还是不稳定极限环？</p>
+  </div>
+  <details class="fold">
+    <summary>看答案</summary>
+    <div class="body">
+      <p>r′=−r(r²−1)：0&lt;r&lt;1 时 r′&gt;0（向外）；r&gt;1 时 r′&lt;0（向内），两侧都趋向 r=1 ⇒ <b>稳定极限环</b>。（与例 14.1 的 r′=r(r²−1) 恰好方向相反，别记混：看 r=1 两侧 r′ 的符号！）</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 15 全真模拟 12 题 ================= -->
+<section class="chapter" id="ch15">
+  <div class="ch-head">
+    <span class="badge">15</span>
+    <h3>全真模拟 12 大题（每题 8–10 分）</h3>
+    <span class="heat">考前自测 · 按考试分值配</span>
+  </div>
+
+  <div class="note">
+    <span class="lbl">用法</span>
+    <b>先合上答案，限时 100 分钟整块做完，再对答案。</b>每题标了「对应考点」，做错就回到那一节重看例题。按 398 号板书：大题 12 个左右，每题 8–10 分，覆盖下面 12 个考点。
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-1（10 分）　齐次方程</span>
+    <p>求解 <i>y</i>′ = <span class="fr"><span><i>y</i></span><span><i>x</i></span></span> + tan<span class="fr"><span><i>y</i></span><span><i>x</i></span></span>，并求满足 <i>y</i>(1)=<span class="fr"><span>π</span><span>2</span></span> 的特解。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>令 <i>u</i>=<i>y</i>/<i>x</i>，则 <i>y</i>′=<i>u</i>+<i>xu</i>′，代入：<i>u</i>+<i>xu</i>′=<i>u</i>+tan <i>u</i> ⇒ <i>xu</i>′=tan <i>u</i>。分离变量：</p>
+        <div class="formula"><span class="fr"><span>cos <i>u</i></span><span>sin <i>u</i></span></span><i>du</i> = <span class="fr"><span><i>dx</i></span><span><i>x</i></span></span> ⇒ ln|sin <i>u</i>| = ln|<i>x</i>| + <i>C</i> ⇒ sin <span class="fr"><span><i>y</i></span><span><i>x</i></span></span> = <i>Cx</i></div>
+        <p>由 <i>y</i>(1)=π/2：sin(π/2)=<i>C</i> ⇒ <i>C</i>=1，特解 sin(<i>y</i>/<i>x</i>)=<i>x</i>，即 <i>y</i>=<i>x</i> arcsin <i>x</i>。（另 tan <i>u</i>=0 时 <i>y</i>=<i>kx</i> 也是解，含于 <i>C</i>=0。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-2（10 分）　恰当方程与积分因子</span>
+    <p>(a) 求解 (<i>y</i>cos <i>x</i>+2<i>xe<sup>y</sup></i>)<i>dx</i> + (sin <i>x</i>+<i>x</i>²<i>e<sup>y</sup></i>)<i>dy</i> = 0。<br>(b) 求方程 2<i>y dx</i> + (<i>x</i>+<span class="fr"><span>2<i>y</i></span><span><i>x</i></span></span>)<i>dy</i> = 0（<i>x</i>&gt;0）的积分因子 μ(<i>x</i>) 并求解。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>(a) <i>M<sub>y</sub></i>=cos <i>x</i>+2<i>xe<sup>y</sup></i>=<i>N<sub>x</sub></i> ⇒ 恰当。取 <i>u</i>=∫<i>M dx</i>=<i>y</i>sin <i>x</i>+<i>x</i>²<i>e<sup>y</sup></i>+φ(<i>y</i>)；由 <i>u<sub>y</sub></i>=<i>N</i> 得 φ′(<i>y</i>)=0。通解 <b><i>y</i>sin <i>x</i>+<i>x</i>²<i>e<sup>y</sup></i>=<i>C</i></b>。</p>
+        <p>(b) <i>M</i>=2<i>y</i>, <i>N</i>=<i>x</i>+2<i>y</i>/<i>x</i>，(<i>M<sub>y</sub></i>−<i>N<sub>x</sub></i>)/<i>N</i> = (2−(1−2<i>y</i>/<i>x</i>²))/(<i>x</i>+2<i>y</i>/<i>x</i>) = 1/<i>x</i>，故 μ=exp(∫<i>dx</i>/<i>x</i>)=<i>x</i>。乘 μ 得 2<i>xy dx</i>+(<i>x</i>²+2<i>y</i>)<i>dy</i>=0（恰当），通解 <b><i>x</i>²<i>y</i>+<i>y</i>²=<i>C</i></b>。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-3（10 分）　一阶线性与伯努利</span>
+    <p>(a) 求解 <i>y</i>′+<span class="fr"><span><i>y</i></span><span><i>x</i></span></span> = <span class="fr"><span>cos <i>x</i></span><span><i>x</i></span></span>。<br>(b) 求解 <i>y</i>′−<i>y</i>=<i>y</i>²。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>(a) 两边乘 <i>x</i>：<i>xy</i>′+<i>y</i>=cos <i>x</i> ⇒ (<i>xy</i>)′=cos <i>x</i> ⇒ <i>xy</i>=sin <i>x</i>+<i>C</i> ⇒ <b><i>y</i>=(sin <i>x</i>+<i>C</i>)/<i>x</i></b>。</p>
+        <p>(b) 伯努利（<i>n</i>=2）：令 <i>z</i>=1/<i>y</i>，则 <i>z</i>′=−<i>y</i>′/<i>y</i>²=−(<i>y</i>+<i>y</i>²)/<i>y</i>²=−<i>z</i>−1，即 <i>z</i>′+<i>z</i>=−1。乘 <i>e<sup>x</sup></i>：(<i>ze<sup>x</sup></i>)′=−<i>e<sup>x</sup></i> ⇒ <i>ze<sup>x</sup></i>=−<i>e<sup>x</sup></i>+<i>C</i> ⇒ <i>z</i>=<i>Ce</i><sup>−<i>x</i></sup>−1。故 <b><i>y</i> = 1/(<i>Ce</i><sup>−<i>x</i></sup>−1)</b>，另有常数解 <i>y</i>≡0。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-4（10 分）　Clairaut 方程与奇解</span>
+    <p>求解 <i>y</i>=<i>xy</i>′+<i>y</i>′²，并求其奇解，说明奇解的几何意义。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>这是 Clairaut 方程 <i>y</i>=<i>xp</i>+<i>p</i>²。两边对 <i>x</i> 求导：(<i>x</i>+2<i>p</i>)<i>p</i>′=0。</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>p</i>′=<i>C</i>′</div><div class="e">:</div><div class="r"><i>p</i>=<i>C</i> ⇒ 通解 <b><i>y</i>=<i>Cx</i>+<i>C</i>²</b>（一族直线）</div></div>
+          <div class="row"><div class="l"><i>x</i>+2<i>p</i>=0</div><div class="e">:</div><div class="r"><i>p</i>=−<i>x</i>/2 ⇒ 奇解 <b><i>y</i>=−<i>x</i>²/4</b></div></div>
+        </div>
+        <p>判别：把 <i>C</i> 当参数，<i>F</i>(<i>x</i>,<i>y</i>,<i>C</i>)=<i>Cx</i>+<i>C</i>²−<i>y</i>=0 与 <i>F<sub>C</sub></i>=<i>x</i>+2<i>C</i>=0 联立消去 <i>C</i> 得 <i>x</i>²+4<i>y</i>=0，即 <i>y</i>=−<i>x</i>²/4。奇解是直线族的<b>包络</b>（每点与一族中某条直线相切），不是通解取某个 <i>C</i> 得到的。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-5（10 分）　Picard 存在唯一性</span>
+    <p>叙述 Picard 存在唯一性定理。对初值问题 <i>y</i>′=x+y, <i>y</i>(0)=0，写出 Picard 迭代 <i>y</i><sub>0</sub>, <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub>, <i>y</i><sub>3</sub>，指出解的存在区间与精确解。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p><b>定理</b>：<i>f</i>(<i>x</i>,<i>y</i>) 在矩形 <i>R</i>:{|<i>x</i>−<i>x</i>₀|≤<i>a</i>, |<i>y</i>−<i>y</i>₀|≤<i>b</i>} 上连续，且关于 <i>y</i> 满足 Lipschitz 条件（|f(<i>x</i>,<i>y</i>₁)−f(<i>x</i>,<i>y</i>₂)|≤<i>L</i>|y₁−y₂|），则初值问题在 |<i>x</i>−<i>x</i>₀|≤<i>h</i>=min(<i>a</i>, <i>b</i>/<i>M</i>) 上有唯一解，<i>M</i>=max<sub>R</sub>|f|。</p>
+        <p>本题在 <i>R</i>:{|<i>x</i>|≤1, |<i>y</i>|≤1} 上 |<i>f</i>|≤2=<i>M</i>，<i>L</i>=1，<i>h</i>=min(1, 1/2)=1/2。</p>
+        <p>迭代公式 <i>y</i><sub><i>n</i>+1</sub>(<i>x</i>)=<i>y</i>₀+∫<sub>0</sub><sup><i>x</i></sup>(<i>t</i>+<i>y<sub>n</sub></i>(<i>t</i>))<i>dt</i>：</p>
+        <div class="fml">
+          <div class="row"><div class="l"><i>y</i>₀</div><div class="e">=</div><div class="r">0</div></div>
+          <div class="row"><div class="l"><i>y</i>₁</div><div class="e">=</div><div class="r">∫<sub>0</sub><sup><i>x</i></sup><i>t dt</i> = <span class="fr"><span><i>x</i>²</span><span>2</span></span></div></div>
+          <div class="row"><div class="l"><i>y</i>₂</div><div class="e">=</div><div class="r">∫<sub>0</sub><sup><i>x</i></sup>(<i>t</i>+<span class="fr"><span><i>t</i>²</span><span>2</span></span>)<i>dt</i> = <span class="fr"><span><i>x</i>²</span><span>2</span></span> + <span class="fr"><span><i>x</i>³</span><span>6</span></span></div></div>
+          <div class="row"><div class="l"><i>y</i>₃</div><div class="e">=</div><div class="r">∫<sub>0</sub><sup><i>x</i></sup>(<i>t</i>+<span class="fr"><span><i>t</i>²</span><span>2</span></span>+<span class="fr"><span><i>t</i>³</span><span>6</span></span>)<i>dt</i> = <span class="fr"><span><i>x</i>²</span><span>2</span></span> + <span class="fr"><span><i>x</i>³</span><span>6</span></span> + <span class="fr"><span><i>x</i>⁴</span><span>24</span></span></div></div>
+        </div>
+        <p>极限 <i>y</i>=<i>x</i>²/2+<i>x</i>³/6+<i>x</i>⁴/24+…=<b><i>e<sup>x</sup></i>−1−<i>x</i></b>（验证：<i>y</i>′=e<sup>x</sup>−1=x+y ✓，y(0)=0 ✓）。截断误差约为下一项 |x|⁵/120，在 |x|≤1/2 上非常小；再由唯一性，极限就是唯一解。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-6（10 分）　常系数齐次高阶</span>
+    <p>求解：(a) <i>y</i>″−4<i>y</i>′+4<i>y</i>=0；(b) <i>y</i>″+2<i>y</i>′+5<i>y</i>=0；(c) <i>y</i>‴−3<i>y</i>″+3<i>y</i>′−<i>y</i>=0。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <div class="fml">
+          <div class="row"><div class="l">(a)</div><div class="e">:</div><div class="r"><i>r</i>²−4<i>r</i>+4=(<i>r</i>−2)²=0 ⇒ <b><i>y</i>=(<i>C</i>₁+<i>C</i>₂<i>x</i>)<i>e</i><sup>2<i>x</i></sup></b></div></div>
+          <div class="row"><div class="l">(b)</div><div class="e">:</div><div class="r"><i>r</i>²+2<i>r</i>+5=0 ⇒ <i>r</i>=−1±2i ⇒ <b><i>y</i>=<i>e</i><sup>−<i>x</i></sup>(<i>C</i>₁cos 2<i>x</i>+<i>C</i>₂sin 2<i>x</i>)</b></div></div>
+          <div class="row"><div class="l">(c)</div><div class="e">:</div><div class="r"><i>r</i>³−3<i>r</i>²+3<i>r</i>−1=(<i>r</i>−1)³=0 ⇒ <b><i>y</i>=(<i>C</i>₁+<i>C</i>₂<i>x</i>+<i>C</i>₃<i>x</i>²)<i>e<sup>x</sup></i></b></div></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-7（10 分）　待定系数与常数变易</span>
+    <p>(a) 用待定系数法求 <i>y</i>″−<i>y</i>=<i>x</i>² 的通解。<br>(b) 用常数变易法求 <i>y</i>″+<i>y</i>=<span class="fr"><span>1</span><span>cos <i>x</i></span></span> 的通解。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>(a) 齐次：<i>r</i>²−1=0 ⇒ ȳ=<i>C</i>₁<i>e<sup>x</sup></i>+<i>C</i>₂<i>e</i><sup>−<i>x</i></sup>。设 <i>y</i>*=<i>Ax</i>²+<i>Bx</i>+<i>C</i>，代入 <i>y</i>*″−<i>y</i>*=−<i>Ax</i>²−<i>Bx</i>+(2<i>A</i>−<i>C</i>)=<i>x</i>²，得 <i>A</i>=−1, <i>B</i>=0, <i>C</i>=−2，<i>y</i>*=−<i>x</i>²−2。</p>
+        <div class="formula"><i>y</i> = <i>C</i>₁<i>e<sup>x</sup></i> + <i>C</i>₂<i>e</i><sup>−<i>x</i></sup> − <i>x</i>² − 2</div>
+        <p>(b) <i>y</i>₁=cos <i>x</i>, <i>y</i>₂=sin <i>x</i>, <i>W</i>=1。设 <i>y</i>*=<i>u</i>₁cos <i>x</i>+<i>u</i>₂sin <i>x</i>，</p>
+        <div class="formula"><i>u</i>₁′=−<i>y</i>₂<i>f</i>/<i>W</i>=−tan <i>x</i> ⇒ <i>u</i>₁=ln|cos <i>x</i>|；　<i>u</i>₂′=<i>y</i>₁<i>f</i>/<i>W</i>=1 ⇒ <i>u</i>₂=<i>x</i></div>
+        <div class="formula"><i>y</i> = <i>C</i>₁cos <i>x</i> + <i>C</i>₂sin <i>x</i> + cos <i>x</i>·ln|cos <i>x</i>| + <i>x</i>sin <i>x</i>　(cos <i>x</i>≠0)</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-8（10 分）　欧拉方程与降阶</span>
+    <p>(a) 求解 <i>x</i>²<i>y</i>″+<i>xy</i>′−4<i>y</i>=<i>x</i>²（<i>x</i>&gt;0）。<br>(b) 求解 <i>y</i>″=<span class="fr"><span><i>y</i>′</span><span><i>x</i></span></span>+<i>x</i>。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>(a) 欧拉方程，令 <i>x</i>=<i>e<sup>t</sup></i>：<i>Y</i>″−4<i>Y</i>=<i>e</i><sup>2<i>t</i></sup>。齐次 <i>r</i>²−4=0 ⇒ Ȳ=<i>C</i>₁<i>e</i><sup>2<i>t</i></sup>+<i>C</i>₂<i>e</i><sup>−2<i>t</i></sup>。λ=2 是单根，设 <i>Y</i>*=<i>Ate</i><sup>2<i>t</i></sup>，代入得 4<i>Ae</i><sup>2<i>t</i></sup>=<i>e</i><sup>2<i>t</i></sup> ⇒ <i>A</i>=1/4。换回：</p>
+        <div class="formula"><i>y</i> = <i>C</i>₁<i>x</i>² + <i>C</i>₂<i>x</i><sup>−2</sup> + <span class="fr"><span>1</span><span>4</span></span><i>x</i>²ln <i>x</i></div>
+        <p>(b) 缺 <i>y</i>：令 <i>p</i>=<i>y</i>′，则 <i>p</i>′−<i>p</i>/<i>x</i>=<i>x</i>。乘 1/<i>x</i>：(<i>p</i>/<i>x</i>)′=1 ⇒ <i>p</i>/<i>x</i>=<i>x</i>+<i>C</i>₁ ⇒ <i>p</i>=<i>x</i>²+<i>C</i>₁<i>x</i>，积分：</p>
+        <div class="formula"><i>y</i> = <span class="fr"><span><i>x</i>³</span><span>3</span></span> + <i>C</i>₁<span class="fr"><span><i>x</i>²</span><span>2</span></span> + <i>C</i>₂</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-9（10 分）　矩阵指数</span>
+    <div class="p">设 A=<span class="mat"><table><tr><td>0</td><td>1</td></tr><tr><td>−2</td><td>3</td></tr></table></span>，求 <i>e</i><sup>A<i>x</i></sup>。</div>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>det(λ<b>I</b>−A)=λ(λ−3)+2=(λ−1)(λ−2)，λ=1,2。</p>
+        <div class="fml">
+          <div class="row"><div class="l">λ=1</div><div class="e">:</div><div class="r">(A−<b>I</b>)<b>v</b>=<span class="mat"><table><tr><td>−1</td><td>1</td></tr><tr><td>−2</td><td>2</td></tr></table></span><b>v</b>=0 ⇒ <b>v</b>₁=(1,1)<sup>T</sup></div></div>
+          <div class="row"><div class="l">λ=2</div><div class="e">:</div><div class="r">(A−2<b>I</b>)<b>v</b>=<span class="mat"><table><tr><td>−2</td><td>1</td></tr><tr><td>−2</td><td>1</td></tr></table></span><b>v</b>=0 ⇒ <b>v</b>₂=(1,2)<sup>T</sup></div></div>
+        </div>
+        <div class="p">Φ(<i>x</i>)=<span class="mat"><table><tr><td><i>e<sup>x</sup></i></td><td><i>e</i><sup>2<i>x</i></sup></td></tr><tr><td><i>e<sup>x</sup></i></td><td>2<i>e</i><sup>2<i>x</i></sup></td></tr></table></span>，Φ(0)=[[1,1],[1,2]]，Φ<sup>−1</sup>(0)=[[2,−1],[−1,1]]，乘得</div>
+        <div class="formula"><i>e</i><sup>A<i>x</i></sup> = <span class="mat"><table><tr><td>2<i>e<sup>x</sup></i>−<i>e</i><sup>2<i>x</i></sup></td><td><i>e</i><sup>2<i>x</i></sup>−<i>e<sup>x</sup></i></td></tr><tr><td>2<i>e<sup>x</sup></i>−2<i>e</i><sup>2<i>x</i></sup></td><td>2<i>e</i><sup>2<i>x</i></sup>−<i>e<sup>x</sup></i></td></tr></table></span></div>
+        <p>核对：x=0 为 <b>I</b>；在 0 处求导得 [[0,1],[−2,3]]=A ✓。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-10（10 分）　非齐次方程组</span>
+    <div class="p">求解 <b>y</b>′=<span class="mat"><table><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table></span><b>y</b>+<span class="mat"><table><tr><td>0</td></tr><tr><td><i>e</i><sup>2<i>x</i></sup></td></tr></table></span>，<b>y</b>(0)=(1,1)<sup>T</sup>。</div>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <div class="p">由自测 12-1，<i>e</i><sup>A<i>x</i></sup>=[[<i>e<sup>x</sup></i>, <i>e</i><sup>2<i>x</i></sup>−<i>e<sup>x</sup></i>],[0, <i>e</i><sup>2<i>x</i></sup>]]，其逆 <i>e</i><sup>−A<i>s</i></sup>=<span class="mat"><table><tr><td><i>e</i><sup>−<i>s</i></sup></td><td>1−<i>e<sup>s</sup></i></td></tr><tr><td>0</td><td><i>e</i><sup>−2<i>s</i></sup></td></tr></table></span>。</div>
+        <div class="fml">
+          <div class="row"><div class="l"><i>e</i><sup>−A<i>s</i></sup><b>f</b>(<i>s</i>)</div><div class="e">=</div><div class="r">(1−<i>e<sup>s</sup></i>, 1)<sup>T</sup> ⇒ ∫<sub>0</sub><sup><i>x</i></sup> = (<i>x</i>−<i>e<sup>x</sup></i>+1, <i>x</i>)<sup>T</sup></div></div>
+          <div class="row"><div class="l"><i>e</i><sup>A<i>x</i></sup>·∫</div><div class="e">=</div><div class="r">(<i>e<sup>x</sup></i>−<i>e</i><sup>2<i>x</i></sup>+<i>xe</i><sup>2<i>x</i></sup>, <i>xe</i><sup>2<i>x</i></sup>)<sup>T</sup></div></div>
+        </div>
+        <p>又 <i>e</i><sup>A<i>x</i></sup><b>y</b>(0)=<i>e</i><sup>A<i>x</i></sup>(1,1)<sup>T</sup>=(<i>e</i><sup>2<i>x</i></sup>, <i>e</i><sup>2<i>x</i></sup>)<sup>T</sup>，相加：</p>
+        <div class="formula"><b>y</b>(<i>x</i>) = <span class="mat"><table><tr><td><i>e<sup>x</sup></i> + <i>xe</i><sup>2<i>x</i></sup></td></tr><tr><td>(1+<i>x</i>)<i>e</i><sup>2<i>x</i></sup></td></tr></table></span></div>
+        <p>核对初值 <b>y</b>(0)=(1,1) ✓，且满足第一式 (<i>e<sup>x</sup></i>+<i>xe</i><sup>2<i>x</i></sup>)′=e<sup>x</sup>+(1+2x)e^{2x}=y₁+y₂ ✓。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-11（10 分）　幂级数解法</span>
+    <p>求 <i>y</i>″−2<i>xy</i>′+2<i>y</i>=0 在 <i>x</i>=0 处的幂级数解（写出通解及 <i>a</i>₀ 支的前四项），并说明收敛半径。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p><i>x</i>=0 是常点，设 <i>y</i>=∑<i>a<sub>n</sub>x<sup>n</sup></i>。比较 <i>x<sup>k</sup></i> 系数：</p>
+        <div class="formula">(<i>k</i>+2)(<i>k</i>+1)<i>a</i><sub><i>k</i>+2</sub> − 2<i>ka<sub>k</sub></i> + 2<i>a<sub>k</sub></i> = 0 ⇒ <i>a</i><sub><i>k</i>+2</sub> = <span class="fr"><span>2(<i>k</i>−1)</span><span>(<i>k</i>+2)(<i>k</i>+1)</span></span><i>a<sub>k</sub></i></div>
+        <p><i>a</i>₂=−<i>a</i>₀，<i>a</i>₃=0，<i>a</i>₄=−<i>a</i>₀/6，<i>a</i>₅=0，<i>a</i>₆=−<i>a</i>₀/30，所以</p>
+        <div class="formula"><i>y</i> = <i>a</i>₀(1 − <i>x</i>² − <span class="fr"><span><i>x</i>⁴</span><span>6</span></span> − <span class="fr"><span><i>x</i>⁶</span><span>30</span></span> − …) + <i>a</i>₁<i>x</i></div>
+        <p>系数多项式 ⇒ 在全平面解析，收敛半径 <i>R</i>=∞。（验证 <i>y</i>=<i>x</i> 确实是解：0−2<i>x</i>·1+2<i>x</i>=0 ✓。）</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="eg">
+    <span class="tag">模拟 15-12（10 分）　相平面与极限环</span>
+    <p>系统 <i>x</i>′=−<i>y</i>+<i>x</i>(1−<i>x</i>²−<i>y</i>²), <i>y</i>′=x+<i>y</i>(1−<i>x</i>²−<i>y</i>²)。(a) 求奇点并判断类型；(b) 化极坐标，证明 <i>r</i>=1 是稳定极限环；(c) 说明轨线走向。</p>
+    <details class="fold">
+      <summary>看答案</summary>
+      <div class="body">
+        <p>(a) 奇点只有原点。J(0,0)=[[1,−1],[1,1]]，λ=1±i，α=1&gt;0 ⇒ <b>不稳定焦点</b>。</p>
+        <p>(b) 令 <i>x</i>=<i>r</i>cos θ, <i>y</i>=<i>r</i>sin θ，同上节算法：<i>r</i>′=<i>r</i>(1−<i>r</i>²)，θ′=1。分离变量得</p>
+        <div class="formula"><i>r</i>² = <span class="fr"><span>1</span><span>1+<i>Ce</i><sup>−2<i>t</i></sup></span></span></div>
+        <p>0&lt;<i>r</i>&lt;1 时 <i>r</i>′&gt;0（向外涨），<i>r</i>&gt;1 时 <i>r</i>′&lt;0（向内缩），两侧都趋于 <i>r</i>=1；<i>r</i>≡1 是周期解且孤立 ⇒ <b><i>r</i>=1 是稳定极限环</b>。</p>
+        <p>(c) 原点是不稳定焦点，轨线呈螺线向外、最终从内侧卷向单位圆；圆外轨线向内卷向单位圆；<i>t</i>→−∞ 时都从原点附近出发/从 ∞ 来，<i>t</i>→+∞ 时全部趋于单位圆。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 16 易错清单与速查 ================= -->
+<section class="chapter" id="ch16">
+  <div class="ch-head">
+    <span class="badge">16</span>
+    <h3>易错清单、公式速查与考前 10 分钟</h3>
+    <span class="heat">考前一天只看这一节</span>
+  </div>
+
+  <div class="warn">
+    <span class="lbl">高频翻车点（改卷老师最爱扣分的地方）</span>
+    <ol>
+      <li><b>丢常数解 / 丢奇解</b>：分离变量除 <i>y</i>、除 <i>p</i> 之前先看它是不是 0；Clairaut 题问「奇解」要单独写 <i>y</i>=−<i>x</i>²/4 并说明是包络。</li>
+      <li><b>积分因子符号记反</b>：只含 <i>x</i> 时 μ=exp∫<span class="fr"><span><i>M<sub>y</sub></i>−<i>N<sub>x</sub></i></span><span><i>N</i></span></span><i>dx</i>；只含 <i>y</i> 时 μ=exp∫<span class="fr"><span><i>N<sub>x</sub></i>−<i>M<sub>y</sub></i></span><span><i>M</i></span></span><i>dy</i>（分子顺序相反！）。</li>
+      <li><b>一阶线性公式里的负号</b>：<i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i> 时积分因子 <i>e</i><sup>∫<i>P dx</i></sup>，<i>y</i>=<i>e</i><sup>−∫<i>P</i></sup>(∫<i>Q e</i><sup>∫<i>P</i></sup><i>dx</i>+<i>C</i>)。</li>
+      <li><b>共振时乘 <i>x</i> 的次数不够</b>：<i>y</i>* 里 λ 是 <i>r</i> 重特征根就乘 <i>x<sup>r</sup></i>；<i>f</i>=<i>e</i><sup>α<i>x</i></sup>(<i>P</i>cos β<i>x</i>+<i>Q</i>sin β<i>x</i>) 时 α±iβ 是 <i>r</i> 重根乘 <i>x<sup>r</sup></i>。</li>
+      <li><b>常数变易符号搞错</b>：一阶线性用 (∫<i>Q</i>… )+<i>C</i>；二阶 <i>y</i>*=−<i>y</i>₁∫<i>y</i>₂<i>f</i>/<i>W</i>+<i>y</i>₂∫<i>y</i>₁<i>f</i>/<i>W</i>；公式和 <i>W=y₁y₂′−y₁′y₂</i> 别写反。</li>
+      <li><b>欧拉方程漏 ln|<i>x</i>|</b>：二重根乘 ln|<i>x</i>|；复根里是 cos(β ln|<i>x</i>|)；换元 <i>x</i>=<i>e<sup>t</sup></i> 后右端 <i>x</i><sup>k</sup> 要写成 <i>e</i><sup><i>kt</i></sup>。</li>
+      <li><b>e<sup>A<i>x</i></sup> 不是矩阵逐项取指数</b>：必须 <i>e</i><sup>A<i>x</i></sup>=Φ(<i>x</i>)Φ<sup>−1</sup>(0)，最后一定用「<i>x</i>=0 为 <b>I</b>、导数在 0 为 A」自检。</li>
+      <li><b>重根只找到特征向量就收工</b>：特征向量不够时解 (A−λ<b>I</b>)<b>v</b>₂=<b>v</b>₁ 补链，或用 A=λ<b>I</b>+N 的幂零展开。</li>
+      <li><b>幂级数指错位置</b>：在 <i>x</i>₀ 展开必须令 <i>t</i>=<i>x</i>−<i>x</i>₀；<i>x</i>₀ 是常点要检查分母；收敛半径说到最近奇点的距离。</li>
+      <li><b>Lyapunov 第二方法只算一半</b>：<i>V</i> 要正定、<i>V</i>′要 ≤0（或 &lt;0）；线性化遇到 ±i 或 0 特征值不能下结论，必须换 V 函数/极坐标。</li>
+      <li><b>极限环稳定方向判反</b>：看 <i>r</i>=1 里外两侧 <i>r</i>′ 的符号，两侧都指向它才叫稳定（<i>r</i>′=<i>r</i>(1−<i>r</i>²) 稳定，<i>r</i>′=<i>r</i>(<i>r</i>²−1) 不稳定）。</li>
+      <li><b>初值问题忘记定常数</b>：通解出来别急着收工，把 <i>x</i>₀、<i>y</i>₀ 代进去把 <i>C</i> 定出来再写特解。</li>
+    </ol>
+  </div>
+
+  <h4 class="sub">公式速查（进考场前扫一遍）</h4>
+  <table class="tb sm">
+    <thead><tr><th style="width:20%">类型</th><th style="width:38%">解法</th><th>答案形式 / 要点</th></tr></thead>
+    <tbody>
+      <tr><td>变量分离</td><td><i>f</i>(<i>y</i>)<i>dy</i>=<i>g</i>(<i>x</i>)<i>dx</i></td><td>∫<i>f dy</i>=∫<i>g dx</i>+<i>C</i>；别丢使 <i>f</i>(<i>y</i>)=0 的常数解</td></tr>
+      <tr><td>齐次</td><td><i>y</i>″=φ(<i>y</i>/<i>x</i>)，令 <i>u</i>=<i>y</i>/<i>x</i></td><td><i>xu</i>′=φ(<i>u</i>)−<i>u</i> 分离变量；<i>y</i>=<i>ux</i></td></tr>
+      <tr><td>一阶线性</td><td><i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)</td><td><i>y</i>=<i>e</i><sup>−∫<i>P</i></sup>[∫<i>Qe</i><sup>∫<i>P</i></sup><i>dx</i>+<i>C</i>]</td></tr>
+      <tr><td>伯努利</td><td><i>y</i>′+<i>P</i>(<i>x</i>)<i>y</i>=<i>Q</i>(<i>x</i>)<i>y<sup>n</sup></i></td><td><i>z</i>=<i>y</i><sup>1−<i>n</i></sup> 化为线性；另加 <i>y</i>≡0（<i>n</i>&gt;0）</td></tr>
+      <tr><td>恰当方程</td><td><i>M dx</i>+<i>N dy</i>=0, <i>M<sub>y</sub></i>=<i>N<sub>x</sub></i></td><td>∫<i>M dx</i>+∫(<i>N</i>−∂<sub><i>y</i></sub>∫<i>M dx</i>)<i>dy</i>=<i>C</i></td></tr>
+      <tr><td>Clairaut</td><td><i>y</i>=<i>xp</i>+<i>f</i>(<i>p</i>)</td><td>通解 <i>y</i>=<i>Cx</i>+<i>f</i>(<i>C</i>)；奇解由 <i>x</i>+<i>f</i>′(<i>p</i>)=0 消去 <i>p</i></td></tr>
+      <tr><td>高阶：缺 <i>y</i> / 缺 <i>x</i></td><td><i>p</i>=<i>y</i>′</td><td>缺 <i>y</i>：<i>p</i>′=<i>f</i>(<i>x</i>,<i>p</i>)；缺 <i>x</i>：<i>p</i><span class="fr"><span><i>dp</i></span><span><i>dy</i></span></span>=<i>f</i>(<i>y</i>,<i>p</i>)</td></tr>
+      <tr><td>常系数齐次</td><td>特征方程 <i>P</i>(<i>r</i>)=0</td><td>相异根→<i>e</i><sup><i>rx</i></sup>；重根→<i>x<sup>k</sup>e</i><sup><i>rx</i></sup>；复根 α±iβ→<i>e</i><sup>α<i>x</i></sup>cos/sin β<i>x</i></td></tr>
+      <tr><td>待定系数</td><td><i>f</i>=<i>e</i><sup>λ<i>x</i></sup><i>P<sub>m</sub></i>(<i>x</i>) 或 <i>e</i><sup>α<i>x</i></sup>(<i>P</i>cos β<i>x</i>+<i>Q</i>sin β<i>x</i>)</td><td>设 <i>y</i>*=<i>x<sup>r</sup>e</i><sup>λ<i>x</i></sup><i>R<sub>m</sub></i>；<i>r</i>=λ 作为特征根的重数</td></tr>
+      <tr><td>欧拉方程</td><td><i>x</i>²<i>y</i>″+<i>a</i>₁<i>xy</i>′+<i>a</i>₂<i>y</i>=<i>f</i></td><td><i>y</i>=<i>x<sup>m</sup></i> 或 <i>x</i>=<i>e<sup>t</sup></i>：<i>xy</i>′=<i>Dy</i>, <i>x</i>²<i>y</i>″=<i>D</i>(<i>D</i>−1)<i>y</i></td></tr>
+      <tr><td>线性方程组</td><td><b>y</b>′=A<b>y</b>+<b>f</b></td><td><b>y</b>=Φ<b>C</b>+Φ∫Φ<sup>−1</sup><b>f</b>；<i>W</i>=<i>W</i>₀e<sup>∫trA</sup></td></tr>
+      <tr><td>常系数方程组</td><td><i>e</i><sup>A<i>x</i></sup>=Φ(<i>x</i>)Φ<sup>−1</sup>(0)</td><td>相异特征值 <b>P</b>diag(<i>e</i><sup>λ<i>x</i></sup>)<b>P</b><sup>−1</sup>；重根幂零展开；复根取实/虚部</td></tr>
+      <tr><td>幂级数</td><td>常点 <i>x</i>₀：<i>y</i>=∑<i>a<sub>n</sub></i>(<i>x</i>−<i>x</i>₀)<sup><i>n</i></sup></td><td>比较同次幂得递推；<i>a</i>₀,<i>a</i>₁ 自由；半径 ≥ 到最近奇点</td></tr>
+      <tr><td>稳定性</td><td>J 的特征值；或 <i>V</i>(<i>x</i>,<i>y</i>)</td><td>结点（同号）、鞍点（异号）、焦点（α±iβ）、中心（±iβ）；<i>V</i>&gt;0, <i>V</i>′≤0 稳定，&lt;0 渐近稳定</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <span class="lbl">六句口诀（考前默念）</span>
+    <p>① 一阶先看能不能<b>分离</b>，不能就凑<b>恰当</b>，不恰当找<b>积分因子</b>，线性直接套<b>公式</b>。<br>
+    ② 高阶先看<b>系数是否常</b>：常系数写<b>特征方程</b>，变系数想<b>降阶</b>，像欧拉就<b>换 <i>x</i>=<i>e<sup>t</sup></i></b>。<br>
+    ③ 非齐次记住：<b>齐次通解 + 一个特解</b>；右端是指数/多项式就<b>待定系数</b>，否则<b>常数变易</b>。<br>
+    ④ 方程组三件套：<b>特征值 → 特征向量（重根补链、复根取实虚部）→ ΦΦ<sup>−1</sup>(0)</b>。<br>
+    ⑤ 幂级数四步：<b>判常点、设级数、对齐次幂、递推系数</b>。<br>
+    ⑥ 定性题：<b>找奇点、算 J、看特征值</b>；实部有 0 就用 <b>V 函数/极坐标</b>。</p>
+  </div>
+
+  <div class="tip">
+    <span class="lbl">考前 10 分钟检查清单</span>
+    ① 所有通解是否含<b>任意常数</b>、个数是否等于阶数；② 特解/初值是否回代检验；③ 积分因子、常数变易有没有<b>符号</b>错；④ 矩阵乘法和 Φ<sup>−1</sup>(0) 是否验算 <b>I</b> 与 A；⑤ 幂级数下标是否从 0 开始、有没有漏项；⑥ Clairaut 奇解是否写；⑦ 欧拉方程 <i>x</i>&lt;0 用 |<i>x</i>|；⑧ <i>e</i><sup>A<i>x</i></sup> 的最后自检；⑨ 极限环里外方向；⑩ 答题卡题号与单位（度/弧度、ln 里加绝对值）。
+  </div>
+
+  <div class="note">
+    <span class="lbl">最后一句</span>
+    常微分方程期末考的不是「记多少公式」，而是<b>看到方程先分类</b>：它是哪种类型？属于哪一节？该用哪件武器？把这本笔记的 16 节标题串成一条线——<b>基本概念 → 初等积分 → 存在唯一 → 高阶线性 → 方程组 → 幂级数 → 定性理论</b>，每做一道题都问自己「这题落在链条哪一环」，大题就稳了。
+  </div>
+</section>
+
+<div class="foot">
+  <span>常微分方程 · 期末复习笔记 · 依据丁同仁、李承治《常微分方程教程》（第三版）第 1–8 章、2016 手写笔记与 47 张课堂板书（2026-12-29）整理</span>
+  <span>浙江工业大学 · 2026 秋</span>
+</div>
+
+</main>
+</div>
+
+<button class="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+<script>
+
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 140, idx = 0;
+    for (var i=0;i<secs.length;i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+    var t = document.querySelector('.totop');
+    if (t) t.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  document.querySelectorAll('.side nav a').forEach(function(a){
+    a.addEventListener('click', function(){ document.querySelector('.side').classList.remove('open'); });
+  });
+
+  /* 一键展开 / 收起全部答案 */
+  var btn = document.getElementById('toggleAns');
+  var shown = false;
+  if (btn) btn.addEventListener('click', function(){
+    shown = !shown;
+    document.querySelectorAll('details.fold').forEach(function(d){ d.open = shown; });
+    btn.textContent = shown ? '收起全部答案' : '展开全部答案';
+  });
+
+  /* 打印时强制展开，保证答案能打出来 */
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details.fold').forEach(function(d){
+      if (!d.open){ d.dataset.tmp = '1'; d.open = true; }
+    });
+  });
+  window.addEventListener('afterprint', function(){
+    document.querySelectorAll('details.fold[data-tmp]').forEach(function(d){
+      d.open = false; delete d.dataset.tmp;
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

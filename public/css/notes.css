@@ -1,0 +1,289 @@
+/* ==========================================================
+   复习笔记阅读器 · 沿用复古纸张笔记视觉语言，按药水主色切换
+   ========================================================== */
+.notes-shell{position:fixed;inset:0;z-index:55;overflow-y:auto;background:var(--paper)}
+.notes-shell .note-app{min-height:100vh}
+.note-app{
+  --paper:#F2E8D5;--paper-2:#EADCBF;--paper-3:#E3D3B2;--ink:#2C2721;--ink-soft:#5B5145;--ink-faint:#8A7C68;
+  --blue:#2F5068;--blue-soft:#5A7F99;--olive:#67744A;--gold:#B08442;--line:#CBB68F;--line-soft:#DCCBAB;
+  --leather:#26323E;--leather-2:#334452;--cream:#FBF6EA;--warm:#C4762F;--cool:#5E7A86;--plum:#7A4A52;--shadow:rgba(74,58,38,.13);
+  display:flex;min-height:100vh;align-items:flex-start;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+  background-image:radial-gradient(circle at 15% 10%,rgba(176,132,66,.07) 0%,transparent 42%),radial-gradient(circle at 88% 78%,color-mix(in srgb,var(--blue) 6%,transparent) 0%,transparent 38%),repeating-linear-gradient(0deg,rgba(139,116,80,.022) 0px,rgba(139,116,80,.022) 1px,transparent 1px,transparent 3px);
+  text-align:left;position:relative;
+}
+.note-app *{box-sizing:border-box}
+.note-app h1,.note-app h2,.note-app h3,.note-app h4,.note-app h5,.note-app p,.note-app ul,.note-app ol,.note-app table{margin:0;padding:0}
+.note-app button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;padding:0}
+.note-app a{color:inherit}
+
+/* 侧边栏 */
+.note-side{
+  width:270px;flex:0 0 270px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;
+  background:linear-gradient(178deg,var(--leather) 0%,var(--leather-2) 100%);color:#E8DCC5;padding:20px 0 34px;
+  box-shadow:inset -12px 0 24px -12px rgba(0,0,0,.5);scrollbar-width:thin;scrollbar-color:rgba(203,182,143,.35) transparent;z-index:6;
+}
+.note-side::-webkit-scrollbar{width:6px}
+.note-side::-webkit-scrollbar-thumb{background:rgba(203,182,143,.3);border-radius:3px}
+.note-side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 13px;margin-bottom:10px;border-bottom:1px solid rgba(203,182,143,.2)}
+.ns-back{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#D9C8A7;padding:6px 9px;border:1px solid rgba(203,182,143,.25);border-radius:2px;transition:.15s;letter-spacing:.03em}
+.ns-back:hover{background:rgba(242,232,213,.1);border-color:var(--gold);color:#fff3dc}
+.ns-tools{display:flex;gap:5px}
+.ns-tool{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(203,182,143,.22);border-radius:2px;color:#C9BAA0;transition:.15s}
+.ns-tool:hover{background:rgba(242,232,213,.1);color:#fff3dc;border-color:var(--gold)}
+.ns-tool svg{width:15px;height:15px}
+.ns-tool.agent{width:auto;padding:0 9px;gap:5px;display:inline-flex;align-items:center;font-size:11.5px;color:#F3E4C5;border-color:rgba(194,154,88,.55);background:rgba(194,154,88,.16)}
+.ns-tool.agent:hover{background:rgba(194,154,88,.3)}
+.note-side-brand{padding:0 22px 16px;border-bottom:1px solid rgba(203,182,143,.22);margin-bottom:10px}
+.note-side-brand h1{font-size:20px;letter-spacing:.12em;font-weight:600;color:#F2E4C8;font-family:"Kaiti SC","STKaiti",serif;line-height:1.35;overflow-wrap:anywhere}
+.note-side-brand .sub{font-size:10.5px;letter-spacing:.18em;color:#B7A688;margin-top:5px;font-family:var(--mono);line-height:1.6}
+.note-side-brand .exam{margin-top:9px;font-size:11px;color:#B9A785;letter-spacing:.03em;line-height:1.65}
+.note-side-sec{font-size:9.5px;letter-spacing:.24em;color:#8F8069;padding:15px 22px 5px;font-family:var(--mono)}
+.note-side-nav{padding:0 11px;display:flex;flex-direction:column}
+.note-side-nav a{
+  display:flex;align-items:baseline;gap:8px;padding:6px 10px;color:#C9BAA0;text-decoration:none;font-size:12.5px;
+  border-radius:3px;border-left:2px solid transparent;transition:background .16s,color .16s,border-color .16s;line-height:1.5;
+}
+.note-side-nav a:hover{background:rgba(242,232,213,.08);color:#F5EAD4}
+.note-side-nav a.active{background:rgba(176,132,66,.2);color:#FBF3E2;border-left-color:var(--gold)}
+.note-side-nav a .num{font-family:var(--mono);font-size:10px;color:#9C8C73;flex:0 0 20px;letter-spacing:.02em}
+.note-side-nav a.active .num{color:var(--gold)}
+.note-side-nav a.extra{color:#A99A83;font-size:11.5px}
+.note-side-foot{margin:18px 20px 0;padding-top:12px;border-top:1px solid rgba(203,182,143,.16);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#8B7C67;line-height:1.8}
+
+/* 主区 */
+.note-main{flex:1;min-width:0;max-width:1010px;padding:0 clamp(20px,4vw,62px) 110px;margin:0 auto}
+.note-menu-btn{display:none}
+.note-cover{padding:62px 0 36px;border-bottom:3px double var(--line);margin-bottom:8px;position:relative}
+.note-cover .nc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note-cover .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--blue);margin-bottom:16px;text-transform:uppercase}
+.note-seal{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--blue);
+  border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);padding:4px 10px;border-radius:2px;margin-bottom:16px;background:color-mix(in srgb,var(--blue) 6%,transparent);
+}
+.note-seal i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block}
+.note-cover h2{font-size:clamp(32px,5.2vw,52px);line-height:1.16;font-weight:700;letter-spacing:.02em;color:#241F19;margin-bottom:6px;font-family:"Songti SC",Georgia,serif}
+.note-cover h2 .light{color:var(--blue);font-weight:400}
+.note-cover .tagline{font-size:15.5px;color:var(--ink-soft);margin-top:16px;max-width:660px;line-height:1.9}
+.note-cover .meta{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink-faint)}
+.note-cover .meta b{display:block;font-size:18px;color:var(--ink);font-weight:600;letter-spacing:.02em;line-height:1.4}
+.note-cover .meta .meta-btn{align-self:center}
+.note-cover .meta .meta-btn button{font-size:12.5px;color:var(--blue);background:var(--cream);border:1px solid var(--blue);border-radius:2px;padding:5px 11px}
+.note-cover .meta .meta-btn button:hover{background:color-mix(in srgb,var(--blue) 9%,var(--cream))}
+
+/* 章节 */
+.note-chapter{margin-top:60px;scroll-margin-top:18px}
+.note-ch-head{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0 10px;margin-bottom:22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.note-ch-head .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:2px;flex:0 0 auto;transform:translateY(-2px)}
+.note-ch-head h3{font-size:clamp(21px,2.7vw,27px);font-weight:700;letter-spacing:.03em;font-family:"Kaiti SC","STKaiti",serif;line-height:1.35}
+.note-ch-head .heat{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--blue);border:1px solid var(--blue);padding:2px 8px;border-radius:2px;white-space:nowrap}
+.note-app h4.sub{font-size:17px;margin:30px 0 12px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.03em;font-weight:700;color:#33291f;line-height:1.5}
+.note-app h5.minor{font-size:14.5px;margin:19px 0 8px;color:var(--blue);letter-spacing:.05em;font-weight:700}
+.note-app p{margin:10px 0;line-height:1.88}
+.note-app .lead{color:var(--ink-soft)}
+.note-app b{color:#241f19}
+.note-app .math{font-family:"Times New Roman",Georgia,serif;font-style:italic;letter-spacing:.01em}
+.note-app sub,.note-app sup{font-size:.72em;font-style:normal;line-height:0;position:relative;vertical-align:baseline}
+.note-app sup{top:-.42em}.note-app sub{bottom:-.25em}
+
+/* 卡片与提示框 */
+.note-app .card{background:linear-gradient(175deg,var(--cream) 0%,#F6EFDF 100%);border:1px solid var(--line-soft);border-radius:3px;padding:16px 19px;margin:16px 0;box-shadow:0 1px 0 #fff inset,0 2px 9px -5px var(--shadow)}
+.note-app .note,.note-app .warn,.note-app .tip{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);padding:12px 16px;margin:14px 0;border-radius:0 3px 3px 0;font-size:14.5px;line-height:1.82}
+.note-app .warn{border-left-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.note-app .tip{border-left-color:var(--olive);background:color-mix(in srgb,var(--olive) 9%,transparent)}
+.note-app .note .lbl,.note-app .warn .lbl,.note-app .tip .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;display:block;margin-bottom:5px;font-weight:700}
+.note-app .note .lbl{color:var(--gold)}.note-app .warn .lbl{color:var(--blue)}.note-app .tip .lbl{color:var(--olive)}
+.note-app .analogy{border:1px dashed var(--gold);background:color-mix(in srgb,var(--warm) 7%,transparent);border-radius:3px;padding:12px 16px;margin:14px 0;font-size:14.5px;line-height:1.85}
+.note-app .analogy .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--warm);display:block;margin-bottom:5px;font-weight:700}
+.note-app .exam{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:1px 6px;border-radius:2px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);vertical-align:1px;margin-left:4px;white-space:nowrap;font-style:normal}
+
+/* 公式 */
+.note-app .formula{
+  font-family:"Times New Roman",Georgia,serif;background:color-mix(in srgb,var(--line) 18%,transparent);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  padding:12px 20px;margin:13px 0;text-align:center;font-size:17px;line-height:2;overflow-x:auto;display:block;font-style:italic;
+}
+.note-app .formula.left{text-align:left;padding-left:24px}
+.note-app .formula .anno{font-family:"Songti SC",serif;font-style:normal;font-size:.72em;color:var(--ink-faint);margin-left:8px}
+.note-app .fml{
+  display:grid;grid-template-columns:minmax(0,max-content) 2em minmax(0,1fr);column-gap:.3em;row-gap:.1em;align-items:baseline;
+  font-family:"Times New Roman",Georgia,serif;font-size:16.5px;line-height:1.95;background:color-mix(in srgb,var(--line) 15%,transparent);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:10px 19px;margin:13px 0;overflow-x:auto;
+}
+.note-app .fml .row{display:contents}
+.note-app .fml .l{text-align:right;white-space:nowrap}
+.note-app .fml .e{text-align:center;color:var(--ink-soft);font-style:normal;white-space:nowrap}
+.note-app .fml .r{text-align:left}
+.note-app .fml .cm{font-family:"Songti SC",serif;font-style:normal;font-size:.72em;color:var(--ink-faint);margin-left:.6em}
+.note-app .fml .tag{font-family:"Songti SC",serif;font-style:normal;font-size:.72em;color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);border-radius:2px;padding:0 .4em;margin-right:.6em;white-space:nowrap}
+.formula-card{margin:14px 0;border:1px solid var(--line-soft);border-radius:3px;background:color-mix(in srgb,var(--cream) 70%,transparent);overflow:hidden}
+.formula-card .fc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:color-mix(in srgb,var(--blue) 8%,transparent);border-bottom:1px solid var(--line-soft)}
+.formula-card .fc-head b{font-size:13.5px;color:var(--blue);letter-spacing:.04em}
+.formula-card .fc-head span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-faint);white-space:nowrap}
+.formula-card .fc-main{padding:12px 18px;text-align:center;font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:18px;line-height:1.9;overflow-x:auto;background:color-mix(in srgb,var(--line) 13%,transparent);border-bottom:1px solid var(--line-soft)}
+.formula-card .fc-lines{padding:9px 16px 4px;display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--line-soft)}
+.formula-card .fc-line{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline;font-family:"Times New Roman",Georgia,serif;font-size:15px;line-height:1.8;overflow-x:auto}
+.formula-card .fc-line em{font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.formula-card .fc-anno{font-family:"Songti SC",serif;font-style:normal;font-size:12px;color:var(--ink-faint);margin-left:8px;line-height:1.7}
+.formula-card .fc-note{padding:8px 16px 10px;font-size:13px;color:var(--ink-soft);line-height:1.78}
+.formula-card .fc-note b{color:var(--blue);margin-right:5px}
+
+/* 表格 */
+.note-app table.tb{width:100%;border-collapse:collapse;margin:15px 0;font-size:13.8px;background:var(--cream)}
+.note-app table.tb th{background:color-mix(in srgb,var(--leather) 9%,transparent);font-weight:700;letter-spacing:.04em;border-bottom:1.5px solid var(--ink);padding:9px 11px;text-align:left;font-size:12.5px}
+.note-app table.tb td{border-bottom:1px solid var(--line-soft);padding:8px 11px;vertical-align:top;line-height:1.75}
+.note-app table.tb tr:last-child td{border-bottom:none}
+.note-app table.tb td.c,.note-app table.tb th.c{text-align:center}
+.note-app table.tb .hl{background:color-mix(in srgb,var(--blue) 7%,transparent);font-weight:600}
+
+/* 步骤 */
+.note-app .steps{counter-reset:s;list-style:none;margin:12px 0;padding:0}
+.note-app .steps li{counter-increment:s;position:relative;padding:7px 0 7px 40px;border-bottom:1px dashed var(--line-soft);font-size:14.3px;line-height:1.8}
+.note-app .steps li:last-child{border-bottom:none}
+.note-app .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:25px;height:25px;border:1.4px solid var(--blue);color:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;background:color-mix(in srgb,var(--blue) 5%,transparent)}
+
+/* 折叠 / 例题 / 自测 */
+.note-app details.fold{border:1px solid var(--line-soft);border-radius:3px;margin:12px 0;background:color-mix(in srgb,var(--cream) 65%,transparent)}
+.note-app details.fold summary{cursor:pointer;padding:10px 15px;font-weight:700;font-size:13.5px;color:var(--blue);letter-spacing:.03em;list-style:none;display:flex;align-items:center;gap:8px}
+.note-app details.fold summary::-webkit-details-marker{display:none}
+.note-app details.fold summary::before{content:"▸";font-size:11px;transition:transform .2s;display:inline-block}
+.note-app details.fold[open] summary::before{transform:rotate(90deg)}
+.note-app details.fold[open] summary{border-bottom:1px solid var(--line-soft)}
+.note-app details.fold .body{padding:12px 17px 14px}
+.note-app .eg{border:1px solid var(--line-soft);border-left:3px solid var(--olive);background:color-mix(in srgb,var(--cream) 78%,transparent);padding:13px 17px;margin:15px 0;border-radius:0 3px 3px 0}
+.note-app .eg .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--olive);display:block;margin-bottom:6px;font-weight:700}
+.note-app .eg .eg-q{font-size:14.8px;line-height:1.85}
+.note-app .eg details.fold{margin:11px 0 0;background:color-mix(in srgb,var(--cream) 88%,transparent)}
+.note-app .eg details.fold summary{padding:8px 13px;font-size:12.5px;color:var(--gold)}
+.note-app .eg .answer-box{border-top:1px dashed var(--line-soft);margin-top:8px;padding-top:9px}
+.note-app .eg .final-answer{display:inline-block;background:color-mix(in srgb,var(--olive) 12%,transparent);border:1px solid color-mix(in srgb,var(--olive) 40%,transparent);color:#3d4a2a;padding:4px 10px;border-radius:2px;font-weight:700;font-size:14px;margin:4px 0 6px}
+.note-app .quiz{border:1px solid var(--line-soft);border-left:3px solid var(--plum);background:color-mix(in srgb,var(--plum) 5%,transparent);padding:12px 16px;margin:13px 0;border-radius:0 3px 3px 0;font-size:14.3px}
+.note-app .quiz .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--plum);display:block;margin-bottom:5px;font-weight:700}
+.note-app .quiz details.fold{margin:8px 0 0;background:color-mix(in srgb,var(--cream) 75%,transparent)}
+.note-app .quiz details.fold summary{padding:7px 12px;font-size:12.5px;color:var(--plum)}
+.note-app .pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.note-app .pill{font-size:11.5px;padding:3px 10px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink-soft);font-family:var(--mono);letter-spacing:.02em;line-height:1.6}
+.note-app .pill.b{border-color:color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.note-app .pill.g{border-color:color-mix(in srgb,var(--olive) 45%,transparent);color:var(--olive);background:color-mix(in srgb,var(--olive) 7%,transparent)}
+.note-app .must-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.note-app .must-card{padding:10px 13px;border:1px solid var(--line-soft);border-left:2px solid var(--gold);background:color-mix(in srgb,var(--cream) 65%,transparent);border-radius:0 3px 3px 0}
+.note-app .must-card b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.note-app .must-card p{font-size:13.2px;margin:0;color:var(--ink-soft);line-height:1.75}
+.note-app .memorize-card{border:1px solid var(--line-soft);border-radius:3px;background:color-mix(in srgb,var(--cream) 72%,transparent);margin:13px 0;overflow:hidden}
+.note-app .memorize-card .mc-quote{padding:13px 18px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 6%,transparent);font-family:"Kaiti SC","STKaiti",serif;font-size:16.5px;line-height:1.95;color:#30251a}
+.note-app .memorize-card .mc-use{padding:9px 16px 11px;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+.note-app .memorize-card .mc-use b{color:var(--warm);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;margin-right:6px}
+.note-app .memorize-card .mc-tip{display:block;margin-top:5px;font-size:12.5px;color:var(--ink-faint)}
+.note-app .foot{margin-top:76px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;line-height:1.8}
+.note-app .totop{position:fixed;right:24px;bottom:24px;width:40px;height:40px;border:1px solid var(--line);background:var(--cream);color:var(--blue);border-radius:50%;font-size:15px;display:none;align-items:center;justify-content:center;box-shadow:0 3px 12px -4px var(--shadow);z-index:50;font-family:serif}
+.note-app .totop.show{display:flex}
+.note-app .note-menu-btn{display:none}
+
+/* ---------------- 藏宝图 ---------------- */
+.map-wrap{
+  position:relative;margin:18px 0 16px;padding:12px;border-radius:3px;border:1px solid #b69761;
+  background:radial-gradient(ellipse at 30% 20%,#f3e5c4 0%,#e7d2a8 55%,#d9bf90 100%);
+  box-shadow:inset 0 0 0 4px rgba(255,247,227,.4),inset 0 0 46px rgba(104,71,28,.28),0 12px 28px -18px rgba(52,35,14,.65);
+}
+.map-wrap::before{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background-image:var(--noise);opacity:.5;mix-blend-mode:multiply}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;position:relative;z-index:2;flex-wrap:wrap}
+.map-head .mh-title{font-family:"Kaiti SC","STKaiti",serif;font-size:19px;letter-spacing:.12em;color:#4c3318;font-weight:700}
+.map-head .mh-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:#89683c}
+.map-scroll{overflow-x:auto;position:relative;z-index:2;scrollbar-width:thin;scrollbar-color:#b79b6c transparent}
+.treasure-map{display:block;width:100%;min-width:760px;height:auto;user-select:none}
+.tm-node{cursor:pointer;outline:none}
+.tm-node .tm-halo{transition:opacity .2s,transform .2s;transform-box:fill-box;transform-origin:center}
+.tm-node:hover .tm-halo,.tm-node:focus-visible .tm-halo{opacity:.55;transform:scale(1.12)}
+.tm-node:hover .tm-name,.tm-node:focus-visible .tm-name{fill:#7b2f24}
+.tm-node .tm-name{pointer-events:none}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;position:relative;z-index:2;font-size:10.5px;color:#7a5d37}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #8e5c31;background:#f1dfb9}
+.map-legend i.hot{background:#9d4a34;border-color:#733222}
+.map-legend i.treasure{background:#c29a44;border-color:#7b5a20;border-radius:2px;transform:rotate(45deg)}
+.map-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0 4px}
+.mi-item{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line-soft);border-radius:3px;background:color-mix(in srgb,var(--cream) 64%,transparent);
+  cursor:pointer;transition:border-color .16s,background .16s,transform .16s;text-align:left;width:100%;
+}
+.mi-item:hover{border-color:var(--blue);background:var(--cream);transform:translateY(-1px)}
+.mi-num{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;border:1.3px solid var(--blue);color:var(--blue);font-family:var(--mono);font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.mi-main{min-width:0;flex:1;line-height:1.45}
+.mi-main b{display:block;font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-main small{display:block;font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-stars{flex:0 0 auto;font-size:9px;color:var(--gold);letter-spacing:-1px;white-space:nowrap}
+
+/* 冲刺表、考情、速查 */
+.note-app .intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.note-app .intel-item{padding:10px 13px;border:1px solid var(--line-soft);border-radius:3px;background:color-mix(in srgb,var(--cream) 58%,transparent)}
+.note-app .intel-item small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--ink-faint);margin-bottom:2px}
+.note-app .intel-item b{font-size:13.8px;color:var(--ink);line-height:1.65;font-weight:600}
+.note-app .chapter-nav{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:14px;border-top:1px dashed var(--line-soft);font-size:12.5px}
+.note-app .chapter-nav a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+.note-app .chapter-nav a:hover{color:var(--warm);border-color:var(--warm)}
+.note-app .source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.note-app .source-item{display:block;padding:9px 11px;border:1px solid var(--line-soft);border-radius:3px;background:color-mix(in srgb,var(--cream) 55%,transparent);text-decoration:none;line-height:1.55}
+.note-app .source-item:hover{border-color:var(--blue)}
+.note-app .source-item b{display:block;font-size:12.8px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-app .source-item small{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px}
+.note-app .source-item .su{display:block;font-family:var(--mono);font-size:8.5px;color:var(--ink-faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-app .review-timer{
+  display:flex;align-items:center;gap:16px;padding:12px 16px;margin:16px 0;border:1px solid var(--line);border-radius:3px;
+  background:linear-gradient(175deg,var(--cream),color-mix(in srgb,var(--paper-2) 65%,var(--cream)));
+}
+.note-app .review-timer .rt-num{font-family:"Times New Roman",Georgia,serif;font-size:31px;color:var(--blue);line-height:1;white-space:nowrap}
+.note-app .review-timer .rt-copy{font-size:12.5px;color:var(--ink-soft);line-height:1.65}
+.note-app .review-timer .rt-copy b{display:block;font-size:13.5px;color:var(--ink)}
+.note-app .plan-phase{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:1px 6px;border-radius:2px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent);white-space:nowrap}
+.note-app .empty-note{font-size:13px;color:var(--ink-faint);font-style:italic;padding:6px 0}
+
+/* ---------------- 响应式 ---------------- */
+@media(max-width:960px){
+  .note-side{position:fixed;left:-286px;top:0;transition:left .25s;z-index:80;width:270px}
+  .note-side.open{left:0}
+  .note-side-scrim{position:fixed;inset:0;background:rgba(10,10,8,.45);z-index:75;display:none}
+  .note-side.open+.note-side-scrim{display:block}
+  .note-main{max-width:100%;padding:0 18px 86px}
+  .note-app .note-menu-btn{
+    display:flex;position:fixed;left:14px;top:14px;z-index:70;width:40px;height:40px;border:1px solid var(--line);background:var(--cream);
+    border-radius:3px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:17px;box-shadow:0 4px 14px -6px var(--shadow);
+  }
+  .note-cover{padding-top:66px}
+  .note-app .fml{font-size:15px;grid-template-columns:minmax(0,max-content) 1.6em minmax(0,1fr)}
+  .note-app .must-grid{grid-template-columns:1fr}
+  .note-app .intel-grid,.note-app .source-list{grid-template-columns:1fr}
+  .map-index{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .note-app .review-timer{flex-direction:column;align-items:flex-start;gap:6px}
+  .note-cover h2{font-size:31px}
+  .note-ch-head .heat{margin-left:0}
+  .formula-card .fc-line{grid-template-columns:1fr;gap:0}
+}
+
+/* ---------------- 打印 / 导出 PDF ---------------- */
+@media print{
+  body.note-standalone{background:#fff!important}
+  .note-app{background:#fff!important;font-size:10.5pt;line-height:1.6;display:block!important}
+  .note-side,.note-app .totop,.note-app .note-menu-btn,.note-app .ns-tool,.map-scroll{display:none!important}
+  .note-main{max-width:100%!important;padding:0!important;margin:0!important}
+  .note-chapter{page-break-inside:auto;margin-top:24px}
+  .note-ch-head{page-break-after:avoid}
+  .note-app .card,.note-app details.fold,.note-app .note,.note-app .warn,.note-app .tip,.note-app .formula,.note-app .fml,.note-app .formula-card,.note-app .eg,.note-app .quiz,.note-app .steps li,.map-wrap,.note-app .memorize-card{page-break-inside:avoid}
+  .note-app details.fold .body{display:block!important}
+  .note-app details.fold::details-content{content-visibility:visible!important;block-size:auto!important}
+  .note-app details.fold{display:block}
+  .note-app details.fold summary::before{display:none}
+  .note-cover{padding-top:0}
+  .map-wrap{box-shadow:none;background:#f4ead4}
+  .treasure-map{min-width:0}
+}
+
+
+/* ---------------- 阅读器补充 ---------------- */
+.note-app{
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.note-standalone{background:var(--paper,#F2E8D5)}
+@media (prefers-reduced-motion:reduce){
+  .note-app *{scroll-behavior:auto!important}
+}
