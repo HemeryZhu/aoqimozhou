@@ -2017,10 +2017,10 @@ function bindAgent() {
 }
 
 /* ============================================================
-   药水柜预设：首次打开时放入数值分析 / 常微分方程 / 大学物理三瓶示例药水
+   药水柜预设：首次打开时放入数值分析 / 概率论 / 常微分方程 / 大学物理四瓶示例药水
    ============================================================ */
 async function seedPresetPotions() {
-  const flagKey = 'aoqimozhou.presets.seeded.v1';
+  const flagKey = 'aoqimozhou.presets.seeded.v2';
   try { if (localStorage.getItem(flagKey) === '1') return; } catch { return; }
   try {
     for (const preset of PRESET_POTIONS) {
